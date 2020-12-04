@@ -1,0 +1,8 @@
+sphinx
+sphinx-autobuild
+nbsphinx
+sphinxcontrib-blockdiag
+sphinx-rtd-theme
+
+jupyter
+flake8
