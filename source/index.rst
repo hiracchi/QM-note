@@ -20,6 +20,7 @@ QM note
    :maxdepth: 2
    :caption: Contents:
    :glob:
+   :numbered:
 
    QM/*
    sample

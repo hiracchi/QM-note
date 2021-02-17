@@ -14,6 +14,7 @@
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
 
+import sphinx_rtd_theme
 
 # -- Project information -----------------------------------------------------
 
@@ -34,6 +35,9 @@ extensions = [
     "nbsphinx",
     "sphinx.ext.mathjax",
     "sphinx.ext.todo",
+    "sphinxcontrib.blockdiag",
+    "sphinxcontrib.actdiag",
+    "sphinx.ext.graphviz",
     "sphinx_rtd_theme"
 ]
 
@@ -61,6 +65,7 @@ exclude_patterns = ['_build', '**.ipynb_checkpoints']
 # html_theme = 'alabaster'
 # html_theme = "bizstyle"
 html_theme = "sphinx_rtd_theme"
+html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,

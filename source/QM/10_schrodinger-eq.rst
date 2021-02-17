@@ -15,7 +15,7 @@
     \Psi(r, R) = \Psi^{elec}(r, R) X^{nuc}(R)
 
 
-- 定常状態の電子のシュレーディンガー方程式:  (atomic unit)
+- 定常状態の電子のSchrödinger方程式:  (atomic unit)
  
 .. math::
 
@@ -210,10 +210,10 @@ Kohn-Sham-Roothaan方程式
 
 
 基底関数
-========
+--------
 
 Slater型
---------
+^^^^^^^^
 
 .. math::
 
@@ -221,7 +221,7 @@ Slater型
 
 
 Gauss型
--------
+^^^^^^^
 
 .. math::
 
@@ -229,8 +229,57 @@ Gauss型
 
 
 縮約基底関数
-------------
+^^^^^^^^^^^^
 
 .. math::
 
     \phi(r) = \sum_{i=1}^{N}d_{i} exp(-\alpha_{i} r^{2})
+
+
+第三世代密度汎関数計算法(3G DFT)
+--------------------------------
+
+
+.. math::
+
+    V^{ERI}_{pq,rs} = \langle pq | rs \rangle \approx \sum_{K=1}^{M}{L^{ERI}_{K,pq} L^{ERI}_{K,rs}}
+
+.. math::
+
+    J_{pq} = \sum_{rs}{P_{rs} \langle pq | rs \rangle} \approx \sum_{rs}\sum_{I}{L_{I,pq} L_{I,rs} P_{rs}}
+
+
+.. math::
+
+    K_{pq} &= - \frac{1}{2} \sum_{rs}{P_{rs} \langle pr | qs \rangle} \approx - \frac{1}{2} \sum_{I}\sum_{i}{X_{I,pi} X_{I,qi}} 
+
+    X_{I,pi} &= \sum_{r} {L^{ERI}_{I,pr} Q_{ri}}
+
+    P_{rs} &= \sum_{i}{Q_{ri} Q_{si}}
+
+
+.. math::
+
+    \left| \langle pq | rs \rangle - \sum_{K=1}^{M}{L_{K,pq} L_{K,rs}} \right| \leq \delta
+
+
+.. math::
+
+    \langle pq | pq \rangle \ge \tau
+
+
+Schwarzの不等式
+---------------
+
+.. math::
+
+    \langle pq | rs \rangle \leqq \sqrt{\langle pq | pq \rangle}\sqrt{\langle rs | rs \rangle}
+
+
+
+各MOごとのAOの割合
+------------------
+
+.. math::
+
+    \frac{C_{1} S_{12} C_{2}}{{C_{1}}^{2} + 2 C_{1}C_{2} + {C_{2}}^{2}}

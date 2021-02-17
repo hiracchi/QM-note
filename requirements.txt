@@ -2,6 +2,7 @@ sphinx
 sphinx-autobuild
 nbsphinx
 sphinxcontrib-blockdiag
+sphinxcontrib-actdiag
 sphinx-rtd-theme
 
 jupyter
