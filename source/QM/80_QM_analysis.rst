@@ -2,4 +2,4 @@
 解析方法
 **************
 
-include:: analysis/*.rst
+.. include:: analysis/82_interaction-frontier-orbitals.rst

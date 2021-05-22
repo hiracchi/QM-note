@@ -1,0 +1,24 @@
+Resolution of Identity (RI)法
+=============================
+
+
+分子軌道の基底関数展開と同様に、電子密度 :math:`\rho(\boldsymbol{r})` も
+補助基底関数( :math:`g^{\rho}_{\alpha}(\boldsymbol{r}); \alpha = 1, 2, \cdots, N_{\alpha}` )を
+導入して表現する。
+
+.. math::
+
+    \rho(\boldsymbol{r}) \approx \tilde{\rho}(\boldsymbol{r}) = \sum_{\alpha}{\rho_{\alpha} g^{\rho}_{\alpha}(\boldsymbol{r})}
+
+ここで :math:`\rho_{\alpha}` は電子密度展開係数である。
+たいてい電子密度の補助基底関数 :math:`g^{\rho}_{\alpha}(\boldsymbol{r})` には、
+分子軌道の基底関数と同様にGauss型関数を用いる。
+
+シミュレーションの精度を保つために、補助基底関数の総数 :math:`N_{\alpha}` は、
+分子の基底関数の総数 :math:`N_{bf}` の2~3倍程度必要になることが経験的に知られている。
+
+電子密度補助基底関数の軌道指数は、電子密度が分子軌道の2乗であることから、
+分子軌道の軌道指数の2倍の値を持つことが多い[cf. basisset order form]。
+
+電子密度の補助基底関数の展開係数 :math:`\rho_{\alpha}` を求めるために
+

@@ -63,8 +63,8 @@ exclude_patterns = ['_build', '**.ipynb_checkpoints']
 # a list of builtin themes.
 #
 # html_theme = 'alabaster'
-# html_theme = "bizstyle"
-html_theme = "sphinx_rtd_theme"
+html_theme = "bizstyle"
+# html_theme = "sphinx_rtd_theme"
 html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 
 # Add any paths that contain custom static files (such as style sheets) here,
