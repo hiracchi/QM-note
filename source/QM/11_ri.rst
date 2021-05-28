@@ -2,6 +2,10 @@ Resolution of Identity (RI)法
 =============================
 
 
+
+クーロン項に対するRI法
+----------------------
+
 分子軌道の基底関数展開と同様に、電子密度 :math:`\rho(\boldsymbol{r})` も
 補助基底関数( :math:`g^{\rho}_{\alpha}(\boldsymbol{r}); \alpha = 1, 2, \cdots, N_{\alpha}` )を
 導入して表現する。
@@ -9,6 +13,43 @@ Resolution of Identity (RI)法
 .. math::
 
     \rho(\boldsymbol{r}) \approx \tilde{\rho}(\boldsymbol{r}) = \sum_{\alpha}{\rho_{\alpha} g^{\rho}_{\alpha}(\boldsymbol{r})}
+
+
+.. math::
+
+    \rho_{\alpha} = \sum_{\beta}^{N_{\alpha}} \langle \alpha \beta \rangle ^{-1} \int \rho(r) g^{\rho}_{\beta}(r) dr
+
+.. math::
+
+    \langle \alpha \beta \rangle \equiv \int g^{\rho}_{\alpha}(r) g^{\rho}_{\beta}(r) dr
+
+
+Dunlapのフィッティング
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. note::
+
+.. math::
+
+    \int (\rho(r) - \tilde{\rho}(r)) \frac{1}{|r-r'|} (\rho(r) - \tilde{\rho}(r))drdr'
+
+
+.. math::
+
+    \sum_{rs} P_{rs} \langle pq|rs \rangle 
+    = \sum_{\alpha \beta} \langle \alpha | \beta \rangle^{-1}
+    \sum_{rs} P_{rs} \langle pq | \alpha \rangle \langle \beta | rs \rangle
+
+
+.. math::
+
+    \langle \alpha | \beta \rangle \equiv \int \int g^{\rho}_{\alpha}(r) \frac{1}{|r-r'|} g^{\rho}_{\beta}(r') dr dr'
+
+
+.. math::
+
+    \int \rho(r) dr = \int \sum_{\alpha} \rho_{\alpha} g^{\rho}_{\alpha}(r) dr = N_{elec}
+
 
 ここで :math:`\rho_{\alpha}` は電子密度展開係数である。
 たいてい電子密度の補助基底関数 :math:`g^{\rho}_{\alpha}(\boldsymbol{r})` には、
