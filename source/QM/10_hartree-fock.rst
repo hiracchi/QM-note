@@ -482,7 +482,8 @@ Rootaan法(LCAO)
 
 .. math::
 
-    \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} 
+    \langle pq|rs \rangle = \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} 
+
 
 .. math::
 
@@ -534,118 +535,3 @@ Rootaan法(LCAO)
 
 である。
 
-
-基底関数
---------
-
-Slater型
-^^^^^^^^
-
-.. math::
-
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} exp[-\zeta (r - R)]
-
-
-Gauss型
-^^^^^^^
-
-.. math::
-
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} exp[-\zeta (r - R)^{2}]
-
-
-縮約基底関数
-^^^^^^^^^^^^
-
-.. math::
-
-    \phi(r) = \sum_{i=1}^{N}d_{i} exp(-\alpha_{i} r^{2})
-
-
-Roothaan方程式の解法
---------------------
-
-基底関数はふつう規格化されているが、直交化はしていないため、重なり積分 :math:`S` は単位行列ではない。
-そこで :math:`S` の直交化行列 :math:`X` を求める。
-直交化行列 :math:`X` は、 :math:`S` を対角化するユニタリ行列 :math:`U` を使って以下のように求められる。
-
-.. math::
-
-    U^{*} S U = s
-
-    X = U s^{-\frac{1}{2}}
-
-
-ここで :math:`s` は :math:`S` の固有値を対角要素にもつ対角行列である。
-:math:`-\frac{1}{2}` 乗は対角要素の逆数の平方根をとることを意味する。
-直交化行列 :math:`X` により :math:`X^{*}SX = I` となる。
-この直交化行列 :math:`X` を用いてKohn-Sham-Roothaan方程式を変換する。
-
-.. math::
-
-    FC = SC\epsilon 
-
-.. math::
-
-    X^{*}F(XX^{-1})C = X^{*} S(XX^{-1})C\epsilon
-
-
-ここで :math:`F^{'} = X^{*}FX` および :math:`C^{'} = X^{-1}C` とおくと
-
-.. math::
-
-    F^{'}C^{'} = C^{'}\epsilon
-
-となり、通常の固有値問題に帰結する。
-得られた直交化基底の係数行列 :math:`C^{'}` は :math:`C = XC^{'}` により原子軌道基底の係数行列 :math:`C` に変換できる。
-
-
-
-
-第三世代密度汎関数計算法(3G DFT)
---------------------------------
-
-
-.. math::
-
-    V^{ERI}_{pq,rs} = \langle pq | rs \rangle \approx \sum_{K=1}^{M}{L^{ERI}_{K,pq} L^{ERI}_{K,rs}}
-
-.. math::
-
-    J_{pq} = \sum_{rs}{P_{rs} \langle pq | rs \rangle} \approx \sum_{rs}\sum_{I}{L_{I,pq} L_{I,rs} P_{rs}}
-
-
-.. math::
-
-    K_{pq} &= - \frac{1}{2} \sum_{rs}{P_{rs} \langle pr | qs \rangle} \approx - \frac{1}{2} \sum_{I}\sum_{i}{X_{I,pi} X_{I,qi}} 
-
-    X_{I,pi} &= \sum_{r} {L^{ERI}_{I,pr} Q_{ri}}
-
-    P_{rs} &= \sum_{i}{Q_{ri} Q_{si}}
-
-
-.. math::
-
-    \left| \langle pq | rs \rangle - \sum_{K=1}^{M}{L_{K,pq} L_{K,rs}} \right| \leq \delta
-
-
-.. math::
-
-    \langle pq | pq \rangle \ge \tau
-
-
-Schwarzの不等式
----------------
-
-.. math::
-
-    \langle pq | rs \rangle \leqq \sqrt{\langle pq | pq \rangle}\sqrt{\langle rs | rs \rangle}
-
-
-
-各MOごとのAOの割合
-------------------
-
-.. math::
-
-    \frac{C_{1} S_{12} C_{2}}{{C_{1}}^{2} + 2 C_{1}C_{2} + {C_{2}}^{2}}

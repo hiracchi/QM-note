@@ -239,12 +239,19 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 カットオフ法
 -------------
 
-シュワルツの不等式で数学的に上限値を抑えられる。
+Schwarzの不等式で数学的に上限値を抑えられる。
 
 .. math::
 
     \langle pq|rs \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle rs|rs \rangle} \\
     \langle pq|\alpha \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle \alpha|\alpha \rangle} = \sqrt{\langle pq|pq \rangle}
+
+
+.. math::
+
+    \langle pq | rs \rangle \leqq \sqrt{\langle pq | pq \rangle}\sqrt{\langle rs | rs \rangle}
+
+
 
 
 参考文献
