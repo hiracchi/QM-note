@@ -1,0 +1,104 @@
+Roothaan方程式の解法
+====================
+
+基底関数の規格直交化
+--------------------
+
+閉殻系のKohn-Sham-Roothaan方程式は次の通りである。
+
+.. math::
+    :label: rks-eq
+
+    FC = SC\epsilon
+
+その行列要素は
+
+.. math::
+
+    F_{pq} = h_{pq} + J_{pq} + \alpha K_{pq} + \beta \mu^{XC}_{pq}
+
+と記述できる。
+:math:`\alpha` 、:math:`\beta` は係数である。
+:math:`\alpha=1, \beta=0` のときHartree-Fock法、
+:math:`\alpha=0, \beta=1` のとき純粋密度汎関数法であり、
+:math:`\alpha\ne0, \beta\ne0` のときハイブリッド密度汎関数法となる。
+1電子項 :math:`h` 、クーロン項 :math:`J` 、Fock交換項 :math:`K`、そして交換相関項 :math:`\mu^{XC}` は
+それぞれ以下のとおりである。
+
+.. math::
+
+    h_{pq} &= \int \phi^{*}_{p}(r) \left[ -\frac{1}{2} \Delta -\sum_{A}^{N_{atom}} \frac{Z_{A}}{|r-R_{A}|}  \right] \phi_{q}(r) dr \\
+    J_{pq} &= \sum_{rs} P_{rs} \langle pq|rs \rangle \\
+    K_{pq} &= -\frac{1}{2} \sum_{rs} P_{rs} \langle pr|qs \rangle \\
+    S_{pq} &= \int \phi^{*}_{p}(r) \phi_{q}(r)dr \\
+    \mu^{XC}_{pq} &= \int \phi^{*}_{p}(r) \mu^{XC}(\rho) \phi_{q}(r)dr
+
+また、4中心2電子積分 :math:`\langle pq|rs \rangle` および密度行列 :math:`P` は次の通りである。
+
+.. math::
+
+    \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} \\
+    P_{pq} &= 2 \sum_{i} C^{*}_{pi} C_{qi}
+
+
+基底関数の規格直交化
+--------------------
+
+基底関数は直交していないため、重なり積分 :math:`S` は単位行列にならない。
+そこで :math:`S` を対角化するユニタリ行列 :math:`U` を使い、直交化行列 :math:`X` をつくる。
+
+.. math::
+
+    U^{\dagger} S U = s \\
+    X = U s^{-\frac{1}{2}}
+
+:math:`s` は :math:`S` の固有値を対角要素にもつ対角行列であり、-1/2乗はその対角要素の平方根の逆数をとることを意味する。
+したがって 直交化行列 :math:`X` は以下の式を満たす。
+
+.. math::
+
+    X^{\dagger} S X = I
+
+
+式 :eq:`rks-eq` の両辺に左から :math:`X^{\dagger}` をかける。
+
+.. math::
+
+    X^{\dagger} F (X X^{-1}) C = X^{\dagger} S (X X^{-1}) C \epsilon
+
+ここで :math:`F' = X^{\dagger} F X` 、 :math:`C' = X^{-1} C` とすると 
+
+.. math::
+
+        F' C' = C' \epsilon
+
+が得られる。
+これで一般的な固有値問題として解くことができた。
+新しい係数行列 :math:`C` は得られた :math:`C'` から :math:`C = XC'` の変換により得られる。
+この係数行列 :math:`C` から密度行列を計算することで新しい全エネルギーが求められる。
+
+
+.. math::
+
+    E = \sum_{pq}P_{pq}h_{pq} 
+    + \frac{1}{2} \sum_{pq} P_{pq} \left( J_{pq} + \alpha K_{pq} \right)
+    + \beta E^{XC} 
+    + \sum_{A}^{N_{atom}} \sum_{B}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
+
+
+線形従属性の排除
+----------------
+
+基底関数の張る空間は線型独立でなければならない。
+しかし、巨大分子系で大きな基底関数セットを用いるにつれて線形従属の問題が生じ、
+Rootaan方程式の解が一意に決まらなくなる懸念が起こる。
+
+線形従属性の簡単な排除法は、重なり積分 :math:`S` の固有値を使うことである。
+重なり積分 :math:`S` の固有値が0に近い固有ベクトルは重要度が低い。
+具体的には、 :math:`S` の固有値が閾値よりも小さい固有ベクトルを取り除く [ref:orb-cut]_。
+
+
+参考文献
+--------
+
+.. [ref:orb-cut] T. Inaba, F. Sato, J. Chem. Phys., 28, p.984 (2007)

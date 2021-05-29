@@ -1,5 +1,8 @@
+分子軌道法
+==========
+
 (時間に依存しない; 定常状態の)Schrödinger方程式
-===============================================
+-----------------------------------------------
 
 時間を含むSchrödinger方程式は以下のとおりである。
 
@@ -295,8 +298,8 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
     & = \left[ \sum_{i=1}^{N_{elec}} \langle \delta \psi_{i} | \boldsymbol{h} | \psi_{i} \rangle + \sum_{ij}^{N_{elec}}\{ \langle \delta ij | ij \rangle - \langle \delta ij | ji \rangle \} + (c.c.) \right] 
     - \left[ \sum_{ij} \epsilon_{ji} \langle \delta \psi_{j} | \psi_{i} \rangle + (c.c.) \right]
 
-が0となる条件を求める。
-任意の :math:`delta \psi_{i}` において :math:`\delta I = 0` であるから
+が0となる条件を求める(c.c.は複素共役(complex conjugate)をあらわす)。
+任意の :math:`\delta \psi_{i}` において :math:`\delta I = 0` であるから
 
 .. math::
 
@@ -446,94 +449,90 @@ Rootaan法(LCAO)
 :math:`C^{\sigma}_{pi}` は展開係数であり、LCAO(Linear Combination of Atomic Orbitals)係数とよばれる。
 
 
-Hartree-Fock-Rootaan方程式は、
-式 :eq:`hartree-fock-spin-eq` に式 :eq:`lcao` を代入し、
-両辺に左から :math:`\langle \mathrm{g}_{p}(r)|` をかけると得られる。
+ここからRootaan法に基づくHartree-Fock-Rootaan方程式を求める。
+まず式 :eq:`hartree-fock-spin-eq` の
+両辺に左から :math:`\langle \mathrm{g}_{p}|` をかける。
 
 .. math::
 
-    \langle \mathrm{g}_{p}(r) | 
-    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|} + \int\frac{\rho(r')}{|r-r'|dr' + \mu_{X}^{\sigma}} \right]
+    \langle \mathrm{g}_{p} | 
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
      |\phi^{\sigma}_{i} \rangle
-    = \langle \mathrm{g}_{p}(r) | \epsilon^{\sigma}_{i} | \phi^{\sigma}_{i} \rangle
+    = \langle \mathrm{g}_{p} | \epsilon^{\sigma}_{i} | \phi^{\sigma}_{i} \rangle
 
-
-Kohn-Sham方程式
----------------
+つぎに式 :eq:`lcao` を代入する。
 
 .. math::
 
-    E = \sum_{pq}P_{pq}h_{pq} + \sum_{pqrs}P_{pq}P_{rs}\langle pq|rs \rangle + E^{XC} + V_{nn}
+    \sum_{q}^{N_{bf}} C^{\sigma}_{qi} \langle \mathrm{g}_{p} | 
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
+     | \mathrm{g}_{q} \rangle
+    = \epsilon^{\sigma}_{i} \sum_{q}^{N_{bf}} \langle \mathrm{g}_{p} | \mathrm{g}_{q} \rangle C^{\sigma}_{qi}
 
-
-.. math::
-
-    V_{nn} = \sum_{A}^{N_{atom}} \sum_{B}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
-
-
-Kohn-Sham-Roothaan方程式
-------------------------
+ここで1電子項(左辺 第1項と第2項)を 1電子積分(またはコアハミルトニアン) :math:`h` であらわす。
 
 .. math::
 
-    FC = SC\epsilon
+    h_{pq} \equiv 
+    \langle \mathrm{g}_{p} |
+    -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|}
+    | \mathrm{g}_{q} \rangle
 
-
-.. math::
-
-    F_{pq} = H^{core}_{pq} + J_{pq} + \alpha K_{pq} + \beta \mu^{XC}_{pq}
-
-
-.. math::
-
-    H^{core}_{pq} &= T_{pq} + V^{nucl}_{pq}
-
-    T_{pq} &= \int \phi^{*}_{p}(r_{1}) [ -\frac{1}{2} \Delta ] \phi_{q}(r_{1}) dr_{1}
-
-    V^{nucl}_{pq} &= - \sum_{C}^{N_{atom}}Z_{C}V^{C}_{pq} 
-
-    V^{C}_{pq} &= \int \phi^{*}_{p}(r_{1}) \frac{1}{|r_{1} - C|} \phi_{q}(r_{1}) dr_{1}
-
-    J_{pq} &= \sum_{pq} P_{pq} \langle pq|rs \rangle
-
-    K_{pq} &= -\frac{1}{2} \sum_{pq} P_{pq} \langle pr|qs \rangle
-
-    S_{pq} &= \int \phi^{*}_{p}(r_{1}) \phi_{q}(r_{1})dr_{1}
-
-    \mu^{XC}_{pq} &= \int \phi^{*}_{p}(r_{1}) \mu^{XC}(\rho) \phi_{q}(r_{1})dr_{1}
-
-
-密度行列
---------
+また、4中心2電子積分(:math:`\langle pq|rs \rangle` )と密度行列(:math:`P` ) を導入して
 
 .. math::
 
-    P^{\sigma}{pq} = 2 \sum_{i}{N_{elec} / 2} C^{\sigma}_{pi} C^{\sigma *}_{qi}
-
-
-電荷密度行列
-^^^^^^^^^^^^
+    \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} 
 
 .. math::
 
-    P_{pq} = P^{\alpha}_{pq} + P^{\beta}_{pq}
+    P^{\sigma}_{rs} = \sum_{j} C^{\sigma *}_{rj} C^{\sigma}_{sj}
 
-
-スピン密度行列
-^^^^^^^^^^^^^^
+左辺 第1項と第2項を次のようにあらわすことができる。
 
 .. math::
 
-    ^{s}P_{pq} = P^{\alpha}_{pq} - P^{\beta}_{pq}
-
-
-4中心2電子反発積分
-------------------
+    & \langle \mathrm{g}_{p} | \int\frac{\rho(r')}{|r-r'|}dr' | \mathrm{g}_{q} \rangle \\
+    &= \sum_{rs}\sum_{j} \int \frac{\langle \mathrm{g}_{p} \langle \mathrm{g}_{r}(r') | C^{\alpha *}_{rj} C^{\alpha}_{sj} + C^{\beta *}_{rj} C^{\beta}_{sj}| \mathrm{g}_{s}(r') \rangle \mathrm{g}_{q} \rangle }{|r-r'|} dr' \\
+    &= \sum_{rs}(P^{\alpha}_{rs} + P^{\beta}_{rs}) \langle pq|rs \rangle
 
 
 .. math::
 
-    \langle pq|rs \rangle = \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{2}) \frac{1}{r_{12}} \phi_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2}
+    & \langle \mathrm{g}_{p} | \mu^{X \sigma} | \mathrm{g}_{q} \rangle \\
+    &= -\sum_{rs} \sum_{j} \int \frac{\langle \mathrm{g}_{p} \langle \mathrm{g}_{r}(r') | C^{\sigma *}_{rj} C^{\sigma}_{sj}| \mathrm{g}_{s} \rangle \mathrm{g}_{q}(r') \rangle}{|r-r'|} dr' \\
+    &= -\sum_{rs} P^{\sigma}_{rs} \langle pr|sq \rangle
+
+右辺には重なり積分 :math:`S` を導入する。
+
+.. math::
+
+    S_{pq} \equiv \langle \mathrm{g}_{p} | \mathrm{g}_{q} \rangle \equiv \langle pq \rangle
+
+以上の記号を導入すると、Hartree-Fock-Rootaan方程式は、
+つぎのような行列表現であらわすことができる。
+
+.. math::
+
+    F^{\sigma} C^{\sigma} = S C^{\sigma} \epsilon^{\sigma}
+
+このときの行列要素は
+
+.. math::
+
+    \sum_{q}^{N_{bf}} F^{\sigma}_{pq} C^{\sigma}_{qi} = \epsilon^{\sigma}_{i} \sum_{q}^{N_{bf}} S^{\sigma}_{pq} C^{\sigma}_{qi}
+
+.. math::
+
+    F^{\sigma}_{pq} = h_{pq} + \sum_{rs} \left( P_{rs} \langle pq|rs \rangle - P^{\sigma}_{rs} \langle pr|qs \rangle \right)
+
+ただし、電荷密度行列 :math:`P_{rs}` は
+
+.. math::
+
+    P_{rs} = P^{\alpha}_{rs} + P^{\beta}_{rs}
+
+である。
 
 
 基底関数
