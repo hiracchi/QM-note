@@ -1,8 +1,8 @@
 Roothaan方程式の解法
 ====================
 
-基底関数の規格直交化
---------------------
+閉殻系のKohn-Sham-Roothaan方程式
+--------------------------------
 
 閉殻系のKohn-Sham-Roothaan方程式は次の通りである。
 
@@ -39,6 +39,7 @@ Roothaan方程式の解法
 
     \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} \\
     P_{pq} &= 2 \sum_{i} C^{*}_{pi} C_{qi}
+
 
 
 基底関数の規格直交化
@@ -97,6 +98,47 @@ Rootaan方程式の解が一意に決まらなくなる懸念が起こる。
 線形従属性の簡単な排除法は、重なり積分 :math:`S` の固有値を使うことである。
 重なり積分 :math:`S` の固有値が0に近い固有ベクトルは重要度が低い。
 具体的には、 :math:`S` の固有値が閾値よりも小さい固有ベクトルを取り除く [ref:orb-cut]_。
+
+
+自己無撞着場(self-consistent field; SCF)計算
+--------------------------------------------
+
+Kohn-Sham-Roothaan方程式 (式 :eq:`rks-eq` )において、
+Kohn-Sham行列 :math:`F` は 密度行列 :math:`P` を経由して LCAO係数行列 :math:`C` に依存している。
+つまり、固有値問題を解くことで得られる、出力としてのLCAO係数行列 :math:`C` と
+Kohn-Sham行列 :math:`F` を作る、入力としてのLCAO係数行列 :math:`C` は同じでなくてはならない。
+この問題の解の公式は知られていないため、
+矛盾が無いように解くために繰り返し計算する。
+これを自己無撞着(SCF)計算とよぶ。
+
+1. 分子構造、基底関数、その他計算条件を読み込む。
+2. 1電子積分(コアハミルトニアン) :math:`h` と重なり積分 :math:`S` を計算する。
+3. 規格直交化行列 :math:`X` を求める。
+4. 密度汎関数法の場合はグリッドとその重みを生成する。
+5. SCF繰り返し計算の初期値として、電子密度を作成する。LCAO係数や密度行列が与えて、それを初期値としてもよい。
+6. 電子密度を元に分子積分・数値積分を行い、Kohn-Sham(またはFock)行列を作成する。
+7. Kohn-Sham(またはFock)行列を規格直交化する。
+8. 固有値問題を解く。
+9. 直交化基底のLCAO行列を元の非直交基底に戻す。
+10. LCAO行列から密度行列やエネルギー、その他物理量を計算する。
+11. 収束の判定を行う。収束した場合は、繰り返し計算を終了する。収束しなかった場合は、新しい電子密度を作成して6に戻る。
+
+.. blockdiag::
+
+    blockdiag {
+        orientation = portrait
+        node_width = 256;  // default value is 128
+
+        "start" [shape = flowchart.terminator];
+        "converged?" [shape = flowchart.condition];
+        "end" [shape = flowchart.terminator];
+
+        "start" -> "calculate core Hamiltonian" -> "calculate and store ERIs" -> "setup density matrix"
+        -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integraion" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"
+        -> "converged?";
+        "converged?" -> "end" [label = "yes"];
+        "converged?" -> "setup density matrix" [label = "no"];
+    }
 
 
 参考文献

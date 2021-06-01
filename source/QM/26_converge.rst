@@ -1,0 +1,185 @@
+======
+収束法
+======
+
+damping法
+=========
+
+
+.. math::
+    
+    X^{damped (n)} = (1−α) X^{(n)} + \alpha X^{(n−1)}
+ 
+
+
+DIIS法
+======
+
+新しい :math:`X^{(n)}` は過去の :math:`X^{(n-i)}` の線型結合で得られると過程する。
+
+.. math::
+
+    X^{(n)} = \sum_{i}^{M} c_{i}X^{(n-1)}
+
+ここで
+
+.. math::
+
+    \sum_{i}^{M} c_{i} = 1
+
+である。この条件のもと、残差ベクトル :math:`\pmb{r}^{(n-i)}` において
+
+.. math::
+
+    \left| \sum_{i}^{M} c_{i} r^{(n-i)} \right| 
+
+が最小となるよう最小二乗法で :math:`c_{i}` を求める方法がDIIS法である。
+すなわちノルム
+
+.. math::
+
+    || \pmb{r} || = \sum_{ij}^{M} c_{i} c_{j} \left(\pmb{r}^{(n-i)}, \pmb{r}^{(n-j)} \right)
+
+を最小にする。
+具体的には
+
+.. math::
+
+    B_{ij} = \left( {r}^{(n-i)}, {r}^{(n-j)} \right)
+
+としてラグランジュの未定乗数法を使い、
+
+.. math::
+
+    \pmb{F} = \pmb{c}^{\dagger} \pmb{B} \pmb{c} - \lambda \left( \sum_{i}^{M} c_{i} -1 \right)
+
+の極小値を求める。これは以下の連立一次方程式を解くことと同義である。
+
+.. math::
+
+    \left(
+    \begin{array}{ccccc}
+    B_{m, m}   & B_{m, m+1}   & \ldots & B_{m, M}   & -1 \\
+    B_{m+1, m} & B_{m+1, m+1} & \ldots & B_{m+1, M} & -1 \\
+    \vdots     & \vdots       & \ddots & \vdots     & -1 \\
+    B_{M, m}   & B_{M, m+1}   & \ldots & B_{M, M}   & -1 \\
+    1          & 1            & \ldots & 1          & 0  \\
+    \end{array}
+    \right)
+    \left(
+    \begin{array}{c}
+    c_{m}   \\
+    c_{m+1} \\
+    \vdots  \\
+    c_{M}   \\
+    \lambda \\
+    \end{array}
+    \right)
+    = 
+    \left(
+    \begin{array}{c}
+    0      \\
+    0      \\
+    \vdots \\
+    0      \\
+    1      \\
+    \end{array}
+    \right)
+
+
+一般に残差ベクトルには以下を用いる。
+
+.. math::
+
+    \pmb{r}^{(n-i)} \equiv e^{(n-i)} = \pmb{F}^{(n-i)}\pmb{P}^{(n-i)}\pmb{S}-\pmb{S}\pmb{P}^{(n-i)}\pmb{F}^{(n-i)}
+
+
+射影法
+======
+
+.. math::
+
+    | \phi^{(n-1)}_{k} \rangle = \sum_{p} C^{(n-1)}_{p,k} | g_{p} \rangle 
+
+    | \phi^{(n)}_{k}   \rangle = \sum_{p} C^{(n  )}_{p,k} | g_{p} \rangle
+
+:math:`\pmb{C}^{(n-1)}` 、 :math:`\pmb{C}^{(n)}` はそれぞれ :math:`n-1` 回、:math:`n` 回目のLCAO係数である。
+
+
+閉殻軌道を射影する射影演算子 :math:`\pmb{p}_{c}` を次のように定義する。
+
+.. math::
+
+    \pmb{p}_{c} &\equiv \sum_{k} | \psi^{(n-1)}_{k} \rangle \langle \psi^{(n-1)}_{k} | \\
+    &= \sum_{p} \sum_{q} \sum_{k} C^{(n-1)}_{pk} C^{(n-1)}_{qk} | g_{p} \rangle \langle g_{q} \rangle \\
+    &= \sum_{p} \sum_{q} P^{(n-1)}_{c, pq}| g_{p} \rangle \langle g_{q} \rangle
+
+ここで
+
+.. math::
+
+    P^{(n-1)}_{c, pq} = \sum_{k} C^{(n-1)}_{pk} C^{(n-1)}_{qk}
+
+であり、つまりは閉殻の密度行列の半分である。
+
+射影演算子 :math:`\pmb{p}_{c}` の左右から、これから分別したい :math:`n` 回目の分子軌道 :math:`\phi^{(n)}_{i}` をかける。
+
+.. math::
+
+    I_{c} &\equiv \langle \phi^{(n)} | \pmb{p}_{c} | \psi^{(n)}_{i} \rangle \\
+    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \langle g_{r} |\pmb{p}_{c}| g_{s} \rangle \\
+    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \sum_{p} \sum_{q} P^{(n-1)}_{c, pq} \langle g_{r} |g_{p} \rangle \langle g_{q} \rangle| g_{s} \rangle \\
+    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \sum_{p} \sum_{q} P^{(n-1)}_{c, pq} S_{rp} S_{qs} \\
+    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} (\pmb{S} \pmb{P}^{(n-1)}_{c} \pmb{S})_{rs} 
+
+ここで :math:`\pmb{S}` は重なり積分である。指標 :math:`I_{c}` は :math:`0 \leq I_{c} \leq 1` の値をとる。
+:math:`\phi^{(n)}_{i}` が完全に :math:`\phi^{(n-1)}_{i}` の張る空間にあれば1、完全に外ならば 0となる。
+
+
+軌道重なり法
+============
+
+.. math::
+
+    M_{ij} &= \langle \phi^{(n)}_{i} | \phi^{(n-1)}_{j} \rangle \\
+    &= \sum_{p} \sum_{q} C^{(n)}_{pi} C^{(n-1)}_{qj} \langle g_{p} | g_{q} \rangle \\
+    &= \sum_{p} \sum_{q} C^{(n)}_{pi} C^{(n-1)}_{qj} S_{pq} \\
+    &= \left( C^{(n)\dagger} S C^{(n-1)} \right)_{ij}
+
+行列要素 :math:`M_{ij}` は :math:`0 \leq |M_{pq}| \leq 1` の値をとる。
+:math:`|M_{pq}|` の値が1に近いほど :math:`\phi^{(n)}_{i}` と :math:`\phi^{(n-1)}_{j}` の形が近いことを示す。
+
+
+level shift法
+=============
+
+つぎのようなHartree-Fock(Kohn-Sham)方程式を考える。
+
+.. math::
+
+    \pmb{F}|\phi_{i}\rangle = \epsilon_{i}|\phi_{i}\rangle
+
+このとき、つぎのような射影演算子を定義する。
+
+.. math::
+
+    \pmb{L} = \sum_{j} \beta_{j} | \phi_{j} \rangle \langle \phi_{j} |
+
+ここで :math:`\beta_{j}` は任意の実数である。
+:math:`\pmb{F}` に :math:`\pmb{L}` を加えると
+
+.. math::
+
+    (\pmb{F} + \pmb{L})|\phi_{i}\rangle &= \epsilon_{i}|\phi_{i}\rangle + \sum_{j} \beta_{j} | \phi_{j} \rangle \langle \phi_{j} | \phi_{i}\rangle \\
+    &= \epsilon_{i}|\phi_{i}\rangle + \sum_{j} \beta_{j} | \phi_{j} \rangle  \delta_{ij} \\
+    &= (\epsilon_{i} + \beta_{i} )|\phi_{i}\rangle
+
+となり、固有関数 :math:`|\phi_{i}\rangle` を変化させずにその軌道エネルギー :math:`\epsilon_{i}` を :math:`\beta_{i}` だけずらすことができる。
+:math:`\pmb{L}` をレベルシフト演算子、 :math:`\beta_{i}` をレベルシフト値とよぶ。
+
+
+Pseudo-Fractional Occupation Number Method (pFON)
+=================================================
+
+
+https://manual.q-chem.com/5.3/sect_pFNO.html

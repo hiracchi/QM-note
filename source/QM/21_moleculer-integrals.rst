@@ -25,8 +25,8 @@ Gauss型関数の性質
 
 .. math::
 
-     \exp{\left[ -\alpha (\boldsymbol{r} - \boldsymbol{A})^{2} \right]} \times \exp{\left[ -\beta (\boldsymbol{r} - \boldsymbol{B})^{2} \right]} 
-    = \kappa_{AB} \exp{ \left[ -\zeta (\boldsymbol{r} - \boldsymbol{P})^{2} \right]}
+     \exp{\left[ -\alpha (\pmb{r} - \pmb{A})^{2} \right]} \times \exp{\left[ -\beta (\pmb{r} - \pmb{B})^{2} \right]} 
+    = \kappa_{AB} \exp{ \left[ -\zeta (\pmb{r} - \pmb{P})^{2} \right]}
 
 
 .. math::
@@ -36,11 +36,11 @@ Gauss型関数の性質
 
 .. math::
 
-    \boldsymbol{P} = \frac{\alpha \boldsymbol{A} + \beta \boldsymbol{B}}{\zeta} 
+    \pmb{P} = \frac{\alpha \pmb{A} + \beta \pmb{B}}{\zeta} 
 
 .. math::
 
-    \kappa_{AB} = \exp{\left[ -\frac{\alpha \beta}{\zeta} (\boldsymbol{A} - \boldsymbol{B})^{2} \right]}
+    \kappa_{AB} = \exp{\left[ -\frac{\alpha \beta}{\zeta} (\pmb{A} - \pmb{B})^{2} \right]}
 
 
 積分の種類
@@ -82,8 +82,8 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
 .. math::
 
-    \frac{\partial}{\partial R_{x}} \exp{\left[ -\alpha (\boldsymbol{r} - \boldsymbol{R})^{2} \right]}
-    = -2 \alpha (x-R_{x}) \exp{\left[ - \alpha (\boldsymbol{r} - \boldsymbol{R})\right]}
+    \frac{\partial}{\partial R_{x}} \exp{\left[ -\alpha (\pmb{r} - \pmb{R})^{2} \right]}
+    = -2 \alpha (x-R_{x}) \exp{\left[ - \alpha (\pmb{r} - \pmb{R})\right]}
 
 
 この性質を用いることにより、 :math:`s` 軌道から  :math:`p` 軌道、  :math:`d` 軌道、…と
@@ -92,71 +92,71 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
 .. math::
 
-    \langle \boldsymbol{0} \boldsymbol{0}|\boldsymbol{0} \boldsymbol{0} \rangle^{(m)} = (\zeta_{a} + \zeta_{b} + \zeta_{c} + \zeta_{d})^{\frac{1}{2}} K_{AB} K_{CD} F_{m}(T)
+    \langle \pmb{0} \pmb{0}|\pmb{0} \pmb{0} \rangle^{(m)} = (\zeta_{a} + \zeta_{b} + \zeta_{c} + \zeta_{d})^{\frac{1}{2}} K_{AB} K_{CD} F_{m}(T)
 
 .. math::
 
-    K_{AB} = \sqrt{2} \pi^{\frac{5}{4}} \frac{1}{\zeta_{a} + \zeta_{b}} \exp{ \left[ - \frac{\zeta_{a} \zeta_{b}}{\zeta_{a} + \zeta_{b}} (\boldsymbol{A} - \boldsymbol{B})^{2} \right]}
+    K_{AB} = \sqrt{2} \pi^{\frac{5}{4}} \frac{1}{\zeta_{a} + \zeta_{b}} \exp{ \left[ - \frac{\zeta_{a} \zeta_{b}}{\zeta_{a} + \zeta_{b}} (\pmb{A} - \pmb{B})^{2} \right]}
 
 .. math::
 
-    K_{CD} = \sqrt{2} \pi^{\frac{5}{4}} \frac{1}{\zeta_{c} + \zeta_{d}} \exp{ \left[ - \frac{\zeta_{c} \zeta_{d}}{\zeta_{c} + \zeta_{d}} (\boldsymbol{C} - \boldsymbol{D})^{2} \right]}
+    K_{CD} = \sqrt{2} \pi^{\frac{5}{4}} \frac{1}{\zeta_{c} + \zeta_{d}} \exp{ \left[ - \frac{\zeta_{c} \zeta_{d}}{\zeta_{c} + \zeta_{d}} (\pmb{C} - \pmb{D})^{2} \right]}
 
 .. math::
 
-    T = \frac{(\alpha + \beta)(\gamma + \delta)}{\alpha + \beta + \gamma + \delta} (\boldsymbol{P} - \boldsymbol{Q})^{2}
+    T = \frac{(\alpha + \beta)(\gamma + \delta)}{\alpha + \beta + \gamma + \delta} (\pmb{P} - \pmb{Q})^{2}
 
 .. math::
 
-    \boldsymbol{P} = \frac{\zeta_{a} \boldsymbol{A} + \zeta_{b} \boldsymbol{B}}{\alpha + \beta} \\
-    \boldsymbol{Q} = \frac{\zeta_{c} \boldsymbol{C} + \zeta_{d} \boldsymbol{D}}{\gamma + \delta}
+    \pmb{P} = \frac{\zeta_{a} \pmb{A} + \zeta_{b} \pmb{B}}{\alpha + \beta} \\
+    \pmb{Q} = \frac{\zeta_{c} \pmb{C} + \zeta_{d} \pmb{D}}{\gamma + \delta}
 
 .. math::
 
-    \boldsymbol{1}_{i} = (\delta_{ix}, \delta_{iy}, \delta_{iz})
+    \pmb{1}_{i} = (\delta_{ix}, \delta_{iy}, \delta_{iz})
 
 
 漸化式は
 
 .. math::
 
-    \left[ (\boldsymbol{a} + \boldsymbol{1})_{i} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    &= (P_{i} - A_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    - (W_{i} - P_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \\
-    &+ \frac{a_{i}}{2 \zeta} \left\{ \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+ \frac{b_{i}}{2 \zeta} \left\{ \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+\frac{1}{2(\zeta+\eta)} \left\{ c_{i} \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m+1)} + d_{i} \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m+1)} \right\}
+    \left[ (\pmb{a} + \pmb{1})_{i} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} 
+    &= (P_{i} - A_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} 
+    - (W_{i} - P_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \\
+    &+ \frac{a_{i}}{2 \zeta} \left\{ \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \right\} \\
+    &+ \frac{b_{i}}{2 \zeta} \left\{ \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m+1)} \right\} \\
+    &+\frac{1}{2(\zeta+\eta)} \left\{ c_{i} \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m+1)} + d_{i} \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m+1)} \right\}
 
 .. math::
 
-    \left[ \boldsymbol{a} (\boldsymbol{b} + \boldsymbol{1})_{i}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    &= (P_{i} - B_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    - (W_{i} - P_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \\
-    &+ \frac{a_{i}}{2 \zeta} \left\{ \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+ \frac{b_{i}}{2 \zeta} \left\{ \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+\frac{1}{2(\zeta+\eta)} \left\{ c_{i} \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m+1)} + d_{i} \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m+1)} \right\}
+    \left[ \pmb{a} (\pmb{b} + \pmb{1})_{i}, \pmb{c} \pmb{d} \right]^{(m)} 
+    &= (P_{i} - B_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} 
+    - (W_{i} - P_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \\
+    &+ \frac{a_{i}}{2 \zeta} \left\{ \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \right\} \\
+    &+ \frac{b_{i}}{2 \zeta} \left\{ \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m)} -\frac{\rho}{\zeta} \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m+1)} \right\} \\
+    &+\frac{1}{2(\zeta+\eta)} \left\{ c_{i} \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m+1)} + d_{i} \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m+1)} \right\}
 
 .. math::
 
-    \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} + \boldsymbol{1})_{i} \boldsymbol{d} \right]^{(m)} 
-    &= (Q_{i} - C_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    - (W_{i} - Q_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \\
-    &+ \frac{c_{i}}{2 \eta } \left\{ \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\eta } \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+ \frac{d_{i}}{2 \eta } \left\{ \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m)} -\frac{\rho}{\eta } \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m+1)} \right\} \\
-    &+\frac{1}{2(\zeta+\eta)} \left\{ a_{i} \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} + b_{i} \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\}
+    \left[ \pmb{a} \pmb{b}, (\pmb{c} + \pmb{1})_{i} \pmb{d} \right]^{(m)} 
+    &= (Q_{i} - C_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} 
+    - (W_{i} - Q_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \\
+    &+ \frac{c_{i}}{2 \eta } \left\{ \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m)} -\frac{\rho}{\eta } \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m+1)} \right\} \\
+    &+ \frac{d_{i}}{2 \eta } \left\{ \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m)} -\frac{\rho}{\eta } \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m+1)} \right\} \\
+    &+\frac{1}{2(\zeta+\eta)} \left\{ a_{i} \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} + b_{i} \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m+1)} \right\}
 
 .. math::
 
-    \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} + \boldsymbol{1})_{i} \right]^{(m)} 
-    &= (Q_{i} - D_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m)} 
-    - (W_{i} - Q_{i}) \left[ (\boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \\
-    &+ \frac{c_{i}}{2 \eta } \left\{ \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m)} -\frac{\rho}{\eta } \left[ \boldsymbol{a} \boldsymbol{b}, (\boldsymbol{c} -\boldsymbol{1}_{i}) \boldsymbol{d} \right]^{(m+1)} \right\} \\
-    &+ \frac{d_{i}}{2 \eta } \left\{ \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m)} -\frac{\rho}{\eta } \left[ \boldsymbol{a} \boldsymbol{b}, \boldsymbol{c} (\boldsymbol{d} -\boldsymbol{1}_{i}) \right]^{(m+1)} \right\} \\
-    &+\frac{1}{2(\zeta+\eta)} \left\{ a_{i} \left[ (\boldsymbol{a} -\boldsymbol{1}_{i}) \boldsymbol{b}, \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} + b_{i} \left[ \boldsymbol{a} (\boldsymbol{b} -\boldsymbol{1}_{i}), \boldsymbol{c} \boldsymbol{d} \right]^{(m+1)} \right\}
+    \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} + \pmb{1})_{i} \right]^{(m)} 
+    &= (Q_{i} - D_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m)} 
+    - (W_{i} - Q_{i}) \left[ (\pmb{a} \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} \\
+    &+ \frac{c_{i}}{2 \eta } \left\{ \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m)} -\frac{\rho}{\eta } \left[ \pmb{a} \pmb{b}, (\pmb{c} -\pmb{1}_{i}) \pmb{d} \right]^{(m+1)} \right\} \\
+    &+ \frac{d_{i}}{2 \eta } \left\{ \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m)} -\frac{\rho}{\eta } \left[ \pmb{a} \pmb{b}, \pmb{c} (\pmb{d} -\pmb{1}_{i}) \right]^{(m+1)} \right\} \\
+    &+\frac{1}{2(\zeta+\eta)} \left\{ a_{i} \left[ (\pmb{a} -\pmb{1}_{i}) \pmb{b}, \pmb{c} \pmb{d} \right]^{(m+1)} + b_{i} \left[ \pmb{a} (\pmb{b} -\pmb{1}_{i}), \pmb{c} \pmb{d} \right]^{(m+1)} \right\}
 
 .. math::
 
-    \boldsymbol{W} = \frac{\zeta \boldsymbol{P} + \eta \boldsymbol{Q}}{\zeta + \eta}
+    \pmb{W} = \frac{\zeta \pmb{P} + \eta \pmb{Q}}{\zeta + \eta}
 
 
 :math:`F_{m}(T)` は補助積分とよばれる。

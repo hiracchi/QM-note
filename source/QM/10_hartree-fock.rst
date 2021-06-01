@@ -9,24 +9,24 @@
 .. math::
     :label: timedependent-wavefunction
 
-    i\hbar \frac{\partial}{\partial t} \Phi = \boldsymbol{H} \Phi
+    i\hbar \frac{\partial}{\partial t} \Phi = \pmb{H} \Phi
 
-ここで :math:`\Psi(\boldsymbol{r}, \boldsymbol{R}; t)` は全波動関数をあらわしており、
-電子の座標 :math:`\boldsymbol{r}`、原子核の座標 :math:`\boldsymbol{R}`、および時間 :math:`t` に依存する。
+ここで :math:`\Psi(\pmb{r}, \pmb{R}; t)` は全波動関数をあらわしており、
+電子の座標 :math:`\pmb{r}`、原子核の座標 :math:`\pmb{R}`、および時間 :math:`t` に依存する。
 :math:`i` は虚数、:math:`\hbar` はDirac定数である。
-:math:`\boldsymbol{H}` は全系のハミルトニアンで外場がない場合は以下のようになる。
+:math:`\pmb{H}` は全系のハミルトニアンで外場がない場合は以下のようになる。
 
 .. math::
     :label: hamiltonian-all
     
-    \boldsymbol{H} = - \sum_{A=1}^{N_{atom}}{\frac{\hbar^{2}}{2M_{A}} \Delta(R_{A})} - \sum_{i=1}^{N_{elec}}{\frac{\hbar^{2}}{2m} \Delta(r_{i})}
+    \pmb{H} = - \sum_{A=1}^{N_{atom}}{\frac{\hbar^{2}}{2M_{A}} \Delta(R_{A})} - \sum_{i=1}^{N_{elec}}{\frac{\hbar^{2}}{2m} \Delta(r_{i})}
     - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{A} e^{2}}{|r_{i} - R_{A}|}} \\
     + \sum_{i=1}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{e^{2}}{|r_{i} - r_{j}|}} 
     + \sum_{A=1}^{N_{atom}}\sum_{B>A}^{N_{atom}}{\frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}}
 
 ここで :math:`N_{atom}`、 :math:`N_{elec}` はそれぞれ原子核、電子の総数である。
-:math:`M_{A}`、:math:`Z_{A}`、および :math:`\boldsymbol{R}_{A}` はそれぞれ原子核 :math:`A` における質量、電荷、座標であり、
-同様に :math:`m`、:math:`e`、および :math:`\boldsymbol{r}_{i}` は電子 :math:`i` の質量、電荷、座標である。
+:math:`M_{A}`、:math:`Z_{A}`、および :math:`\pmb{R}_{A}` はそれぞれ原子核 :math:`A` における質量、電荷、座標であり、
+同様に :math:`m`、:math:`e`、および :math:`\pmb{r}_{i}` は電子 :math:`i` の質量、電荷、座標である。
 
 ハミルトニアンの第1項と第2項は、それぞれ全原子核の運動エネルギー、全電子の運動エネルギーである。
 そして第3項から第5項はクーロン相互作用エネルギーであり、
@@ -36,27 +36,27 @@
 
 .. math::
 
-    \Phi(\boldsymbol{r}, \boldsymbol{R}; t) = \Psi(\boldsymbol{r}, \boldsymbol{R}) f(t)
+    \Phi(\pmb{r}, \pmb{R}; t) = \Psi(\pmb{r}, \pmb{R}) f(t)
 
 これを :eq:`timedependent-wavefunction` に代入する。
 
 .. math::
     
-    i\hbar \frac{\partial}{\partial t} (\Psi f) = \boldsymbol{H} \Psi f
+    i\hbar \frac{\partial}{\partial t} (\Psi f) = \pmb{H} \Psi f
 
 
-左辺の :math:`\Psi` は時間 :math:`t` に依存せず、また右辺 :math:`f` は :math:`\boldsymbol{H}` (座標)に依存しないので
+左辺の :math:`\Psi` は時間 :math:`t` に依存せず、また右辺 :math:`f` は :math:`\pmb{H}` (座標)に依存しないので
 
 .. math::
 
-    i\hbar \Psi \frac{\partial}{\partial t} (f) = f \boldsymbol{H} \Psi
+    i\hbar \Psi \frac{\partial}{\partial t} (f) = f \pmb{H} \Psi
 
 
 それぞれを移項すると
 
 .. math::
 
-    i\hbar \frac{1}{f} \frac{\partial}{\partial t} (f) = \frac{1}{\Psi} \boldsymbol{H} \Psi
+    i\hbar \frac{1}{f} \frac{\partial}{\partial t} (f) = \frac{1}{\Psi} \pmb{H} \Psi
 
 
 となり、座標と時間の変数分離が達成される。左辺と右辺、それぞれを定数 :math:`E` で書き表せば
@@ -132,21 +132,21 @@ Slater行列式の線形結合
 ----------------------
 
 電子は半整数のスピンを持つフェルミ粒子である。
-したがって :math:`i` 番目の電子の座標(空間スピン座標) :math:`\boldsymbol{x}_{i}` は
-空間座標 :math:`\boldsymbol{r}_{i}` とスピン座標 :math:`\omega_{i}` であらわされる(区別される)。
+したがって :math:`i` 番目の電子の座標(空間スピン座標) :math:`\pmb{x}_{i}` は
+空間座標 :math:`\pmb{r}_{i}` とスピン座標 :math:`\omega_{i}` であらわされる(区別される)。
 
 .. math::
 
-    \boldsymbol{x}_{i} \equiv \left\{\boldsymbol{r}_{i}, \omega_{i} \right\}
+    \pmb{x}_{i} \equiv \left\{\pmb{r}_{i}, \omega_{i} \right\}
 
 
-全電子波動関数 :math:`\Psi(\boldsymbol{x}_{1}, \boldsymbol{x}_{2}, \cdots, \boldsymbol{x}_{N_{elec}})` は
-任意の :math:`\boldsymbol{x}_{i}` と :math:`\boldsymbol{x}_{j}` (ただし :math:`i \ne j` )の交換に対して反対称である。
+全電子波動関数 :math:`\Psi(\pmb{x}_{1}, \pmb{x}_{2}, \cdots, \pmb{x}_{N_{elec}})` は
+任意の :math:`\pmb{x}_{i}` と :math:`\pmb{x}_{j}` (ただし :math:`i \ne j` )の交換に対して反対称である。
 
 .. math::
 
-    \Psi(\cdots, \boldsymbol{x}_{i}, \cdots, \boldsymbol{x}_{j}, \cdots, \boldsymbol{x}_{N_{elec}}) 
-    = - \Psi(\cdots, \boldsymbol{x}_{j}, \cdots, \boldsymbol{x}_{i}, \cdots, \boldsymbol{x}_{N_{elec}})
+    \Psi(\cdots, \pmb{x}_{i}, \cdots, \pmb{x}_{j}, \cdots, \pmb{x}_{N_{elec}}) 
+    = - \Psi(\cdots, \pmb{x}_{j}, \cdots, \pmb{x}_{i}, \cdots, \pmb{x}_{N_{elec}})
 
 
 ここで、全電子のSchrödinger方程式 :eq:`schrodinger-eq-elec-1` は線形演算子のみで表される線型方程式である。
@@ -218,7 +218,7 @@ Hartree-Fock近似(平均場近似)
 Hartree-Fock近似では、試行波動関数として式 :eq:`slater-determinant-1` の規格直交化された一つのSlater行列式のみを用いる。
 
 以下、Hartree-Fock近似のもと、式 :eq:`expectation-value-of-the-Hamiltonian` のエネルギー期待値を求める。
-まず式 :eq:`schrodinger-eq-elec-2` のうち、電子のインデックスが1つである1電子項 (the one-electron core Hamiltonian; :math:`\boldsymbol{h}` )を考える。
+まず式 :eq:`schrodinger-eq-elec-2` のうち、電子のインデックスが1つである1電子項 (the one-electron core Hamiltonian; :math:`\pmb{h}` )を考える。
 
 .. math::
 
@@ -243,8 +243,8 @@ Hartree-Fock近似では、試行波動関数として式 :eq:`slater-determinan
 
     & \langle \psi | \sum_{i=1}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{1}{|r_{i} - r_{j}|}} | \psi \rangle \\
     &= \sum_{i=1}^{N_{elec}} \sum_{j>i}^{N_{elec}} \left\{ \langle \psi_{i}\psi_{j} | {\frac{1}{|r_{i} - r_{j}|}} | \psi_{i}\psi_{j} \rangle - \langle \psi_{i}\psi_{j} | {\frac{1}{|r_{i} - r_{j}|}} | \psi_{j}\psi_{i} \rangle \right\} \\
-    &= \sum_{i=1}^{N_{elec}} \sum_{j>i}^{N_{elec}} \left\{ \int \psi_{i}^{*}(\boldsymbol{x_{1}})\psi_{j}^{*}(\boldsymbol{x_{2}}) | {\frac{1}{|r_{1} - r_{2}|}} | \psi_{i}(\boldsymbol{x_{1}})\psi_{j}(\boldsymbol{x_{2}}) d\boldsymbol{x_{1}}d\boldsymbol{x_{2}} 
-                                                         - \int \psi_{i}^{*}(\boldsymbol{x_{1}})\psi_{j}^{*}(\boldsymbol{x_{2}}) | {\frac{1}{|r_{1} - r_{2}|}} | \psi_{j}(\boldsymbol{x_{1}})\psi_{i}(\boldsymbol{x_{2}}) d\boldsymbol{x_{1}}d\boldsymbol{x_{2}} \right\} \\
+    &= \sum_{i=1}^{N_{elec}} \sum_{j>i}^{N_{elec}} \left\{ \int \psi_{i}^{*}(\pmb{x_{1}})\psi_{j}^{*}(\pmb{x_{2}}) | {\frac{1}{|r_{1} - r_{2}|}} | \psi_{i}(\pmb{x_{1}})\psi_{j}(\pmb{x_{2}}) d\pmb{x_{1}}d\pmb{x_{2}} 
+                                                         - \int \psi_{i}^{*}(\pmb{x_{1}})\psi_{j}^{*}(\pmb{x_{2}}) | {\frac{1}{|r_{1} - r_{2}|}} | \psi_{j}(\pmb{x_{1}})\psi_{i}(\pmb{x_{2}}) d\pmb{x_{1}}d\pmb{x_{2}} \right\} \\
     &= \sum_{i=1}^{N_{elec}} \sum_{j>i}^{N_{elec}} \left\{ \langle ij|ij \rangle - \langle ij|ji \rangle \right\} \\
     &\equiv \frac{1}{2} \sum_{i=1}^{N_{elec}} \sum_{j=1}^{N_{elec}} \left\{ J_{ij} - K_{ij} \right\}
 
@@ -295,7 +295,7 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
 .. math::
 
     \delta I &= I(\psi_{i} + \delta \psi_{i}) - I(\psi_{i}) \\
-    & = \left[ \sum_{i=1}^{N_{elec}} \langle \delta \psi_{i} | \boldsymbol{h} | \psi_{i} \rangle + \sum_{ij}^{N_{elec}}\{ \langle \delta ij | ij \rangle - \langle \delta ij | ji \rangle \} + (c.c.) \right] 
+    & = \left[ \sum_{i=1}^{N_{elec}} \langle \delta \psi_{i} | \pmb{h} | \psi_{i} \rangle + \sum_{ij}^{N_{elec}}\{ \langle \delta ij | ij \rangle - \langle \delta ij | ji \rangle \} + (c.c.) \right] 
     - \left[ \sum_{ij} \epsilon_{ji} \langle \delta \psi_{j} | \psi_{i} \rangle + (c.c.) \right]
 
 が0となる条件を求める(c.c.は複素共役(complex conjugate)をあらわす)。
@@ -408,7 +408,7 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
     \mu_{X} \psi_{i}(x) = - \int \frac{\rho(x,x') \psi_{i}{x'}}{|r-r'|} dx'
 
 さらに、スピン関数の規格直交性を使って空間部分とスピン部分の積分を分離し、
-空間軌道 :math:`\phi^{\alpha}_{i}(\boldsymbol{r})` 、 :math:`\phi^{\beta}_{i}(\boldsymbol{r})` についての
+空間軌道 :math:`\phi^{\alpha}_{i}(\pmb{r})` 、 :math:`\phi^{\beta}_{i}(\pmb{r})` についての
 正準Hartree-Fock方程式を得ることができる。
 これら空間軌道は(分子系であれば)分子軌道ともよばれる。
 
@@ -515,7 +515,7 @@ Rootaan法(LCAO)
 
 .. math::
 
-    F^{\sigma} C^{\sigma} = S C^{\sigma} \epsilon^{\sigma}
+    \pmb{F}^{\sigma} \pmb{C}^{\sigma} = \pmb{S} \pmb{C}^{\sigma} \pmb{\epsilon}^{\sigma}
 
 このときの行列要素は
 
