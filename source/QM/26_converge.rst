@@ -94,6 +94,13 @@ DIIS法
     \pmb{r}^{(n-i)} \equiv e^{(n-i)} = \pmb{F}^{(n-i)}\pmb{P}^{(n-i)}\pmb{S}-\pmb{S}\pmb{P}^{(n-i)}\pmb{F}^{(n-i)}
 
 
+- energy-DIIS(EDIIS)[12]
+- augmented Roothaan-Hall energy-DIIS(ADIIS) [13]
+
+[12]	K. N. Kudin, G. E. Scuseria, and E. Cances, “A  black-box self-consistent field convergence algorithm: One step closer”, J.Chem.Phys., 116, 8255(2002).
+[13]	X. Hu and W. Yang, “Accelerating self-consistent field convergence with the augmented Roothaan-Hall energy function”, J.Chem.Phys., 132, 054109(2010).
+
+
 射影法
 ======
 
