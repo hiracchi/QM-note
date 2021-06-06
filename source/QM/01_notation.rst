@@ -158,6 +158,16 @@ Russel-Saunders結合(Russel-Saunders coupling)
 鏡映に対する分子波動関数の振る舞いを示すために+または-を右上に添える。
 
 
+化学式のテスト
+====================
+
+.. math::
+
+   \require{mhchem}
+   \ce{E + S <=> ES -> ES* -> E + P}
+
+
+
 参考文献
 =====================
 

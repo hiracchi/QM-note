@@ -91,3 +91,72 @@ Taylor級数
     [x_{i}, P_{j}] = \alpha \delta_{i,j} \\
     \frac{\partial}{\partial x_{i}}A = - \frac{1}{\alpha}[P_{i}, A] \\
     \frac{\partial}{\partial P_{i}}A =  \frac{1}{\alpha}[x_{i}, A] 
+
+
+Legendre陪関数
+================
+
+.. math::
+
+    P^{|m|}_{l}(x) = (1-x^{2})^{|m|/2} \frac{d^{|m|}}{dx^{|m|}}P_{l}(x)
+
+
+.. math::
+
+    P^{0}_{0}(x) &= 1
+
+    P^{0}_{1}(x) &= x = \cos \theta
+
+    P^{1}_{1}(x) &= (1-x^{2})^{1/2} = \sin \theta
+
+    P^{0}_{2}(x) &= \frac{1}{2}(3x^{2} -1) = \frac{1}{2} (3 \cos^{2} \theta -1)
+
+    P^{1}_{2}(x) &= 3x(1-x^{2})^{1/2} = 3 \cos \theta \sin \theta
+
+    P^{2}_{2}(x) &= 3x(1-x^{2})       = 3 \sin^{2} \theta
+
+    P^{0}_{3}(x) &= \frac{1}{2}(5x^{3} -3x) = \frac{1}{2} (5 \cos^{3} \theta -3 \cos \theta)
+
+    P^{1}_{3}(x) &= \frac{3}{2}(5x^{2} -1)(1-x^{2})^{1/2} = \frac{3}{2} (5 \cos^{2} \theta -1) \sin \theta
+
+    P^{2}_{3}(x) &= 15x(1-x^{2}) = 15 \cos \theta \sin^{2} \theta
+
+    P^{3}_{3}(x) &= 15x(1-x^{2})^{3/2} = 15 \sin^{3} \theta
+
+
+
+球面調和関数
+================
+
+
+.. math::
+
+    Y^{m}_{l}(\theta, \phi) = \left[ \frac{(2l+1)}{4\pi} \frac{(l-|m|)!}{(l+|m|)!} \right]^{1/2} P^{|m|}_{l} (\cos \theta) e^{im\phi}
+
+:math:`Y^{m}_{l}(\theta, \phi)` は規格直交系を形成する。
+すなわち
+
+.. math::
+
+    \int_{0}^{\pi} d\theta \sin \theta \int_{0}^{2\pi} d\phi Y^{m}_{l}(\theta, \phi) \cdot Y^{k}_{n}(\theta, \phi) = \delta_{ln} \delta_{mk}
+
+
+.. math::
+
+    Y^{ 0}_{0}  &= \left( \frac{ 1}{ 4\pi} \right)^{1/2}
+
+    Y^{ 0}_{1}  &= \left( \frac{ 3}{ 4\pi} \right)^{1/2}
+
+    Y^{ 1}_{1}  &= \left( \frac{ 3}{ 8\pi} \right)^{1/2} \sin \theta e^{ i \phi}
+
+    Y^{-1}_{1}  &= \left( \frac{ 3}{ 8\pi} \right)^{1/2} \sin \theta e^{-i \phi}
+
+    Y^{ 0}_{2}  &= \left( \frac{ 5}{16\pi} \right)^{1/2} (3 \cos^{2} \theta -1)
+
+    Y^{ 1}_{2}  &= \left( \frac{15}{ 8\pi} \right)^{1/2} \sin \theta \cos \theta e^{ i \phi}
+
+    Y^{-1}_{2}  &= \left( \frac{15}{ 8\pi} \right)^{1/2} \sin \theta \cos \theta e^{-i \phi}
+
+    Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{ 2i \phi}
+
+    Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{-2i \phi}
