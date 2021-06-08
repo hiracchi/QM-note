@@ -2,6 +2,25 @@
 Fragment Molecular Orbital (FMO)法
 ===================================
 
+.. math::
+
+    \pmb{F}^{\lambda} \pmb{C}^{\lambda} = \pmb{S}^{\lambda} \pmb{C}^{\lambda} \pmb{\epsilon}^{\lambda}
+
+    \pmb{F}^{\lambda} = \pmb{H}^{\lambda} + \pmb{G}^{\lambda}
+
+    H^{\lambda}_{kl} = H^{core, \lambda}_{kl} + V^{\lambda}_{kl} + \sum_{i} B_{i} \langle k | \theta_{i} \rangle \langle \theta_{i} | l \rangle
+
+    V^{\lambda}_{kl} = \sum_{K \ne lambda}(\mu^{K}_{kl} + \nu^{K}_{kl})
+
+    \mu^{K}_{kl} = \sum_{A \in K} \langle k |\frac{-Z_{A}}{|\pmb{r}-\pmb{R}_{A}|}| l \rangle
+
+    \nu^{K}_{kl} = \sum_{m,n \in K} P^{K}_{mn} \langle km|ln \rangle
+
+    P^{\lambda}_{kl} = 2\sum_{j}^{N_{occ.}} C^{\lambda *}_{kj} C^{\lambda}_{lj} 
+
+    G^{\lambda}_{kl} = \sum_{m,n \in \lambda} P^{\lambda}_{mn} \left\{ \langle kl|mn\rangle -\frac{1}{2} \langle km|ln \rangle \right\}
+
+
 FMO2法
 =============================
 
@@ -84,8 +103,38 @@ FMO2法における全体の電子のエネルギーを以下のように書き�
 FMO計算の高速化
 =============================
 
+esp-aoc近似
+-----------------------------
+
+フラグメント :math:`\lambda` から比較的近い距離 :math:`R_{min}(\lambda, K)` にある
+フラグメントKの電子からの静電ポテンシャルを以下のように近似する。
+
+.. math::
+
+    \nu^{K}_{kl} \approx \sum_{m \in K} (\pmb{P}^{K} \pmb{S}^{K})_{mn} \langle km|lm \rangle \quad (R_{min}(\lambda, K) \geq L_{aoc})
+
+閾値となる距離 :math:`L_{aoc}` を適切に設定する必要がある。
+
+
+esp-ptc近似
+-----------------------------
+
+フラグメント :math:`\lambda` とK の距離 :math:`R_{min}(\lambda, K)` がさらに遠い場合には、
+フラグメントK 内の原子A に対するMulliken電荷を用いて静電ポテンシャルを以下のように近似する。
+
+.. math::
+
+    Q_{A} = \sum_{m \in A} (\pmb{P}^{K} \pmb{S}^{K})_{mm}
+
+    \nu^{K}_{kl} \approx \sum_{A \in K} \langle k | \frac{Q_{A}}{|\pmb{r}-\pmb{R}_{A}|}| l\rangle \quad (R_{min}(\lambda, K) \geq L_{ptc})
+
+閾値となる距離 :math:`L_{ptc}` を適切に設定する必要がある。
+
+
 dimer-es近似
 -----------------------------
+
+離れたフラグメントペア間のエネルギーを静電相互作用により近似する。
 
 .. math::
 
