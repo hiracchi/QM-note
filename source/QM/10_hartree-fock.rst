@@ -215,7 +215,7 @@ Hartree-Fock近似(平均場近似)
 上記の方法では、1電子や特殊な2電子系以外は解析的に解くことができない。
 実際には、式 :eq:`slater-determinant-1` を有限項で展開を打ち切る。
 
-Hartree-Fock近似では、試行波動関数として式 :eq:`slater-determinant-1` の規格直交化された一つのSlater行列式のみを用いる。
+Hartree-Fock近似では、試行波動関数として式 :eq:`slater-determinant-1` の規格直交化された1つのSlater行列式のみを用いる。
 
 以下、Hartree-Fock近似のもと、式 :eq:`expectation-value-of-the-Hamiltonian` のエネルギー期待値を求める。
 まず式 :eq:`schrodinger-eq-elec-2` のうち、電子のインデックスが1つである1電子項 (the one-electron core Hamiltonian; :math:`\pmb{h}` )を考える。
@@ -489,7 +489,7 @@ Rootaan法(LCAO)
 
     P^{\sigma}_{rs} = \sum_{j} C^{\sigma *}_{rj} C^{\sigma}_{sj}
 
-左辺 第1項と第2項を次のようにあらわすことができる。
+したがって、左辺 第3項と第4項は次のようにあらわすことができる。
 
 .. math::
 

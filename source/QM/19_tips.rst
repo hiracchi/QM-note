@@ -1,8 +1,9 @@
+=============================
 SCF解の性質
-=============
+=============================
 
 the orthonormality of the MOs
------------------------------- 
+=============================
 
 .. math::
 
@@ -23,7 +24,7 @@ the orthonormality of the MOs
     &= \delta_{qp} \delta_{pq} = \pmb{I} 
 
 Hermiticity
-------------
+=============================
 
 .. math::
 
@@ -40,7 +41,7 @@ Hermiticity
 
 
 N-representability
--------------------
+=============================
 
 .. math::
 
@@ -57,7 +58,7 @@ N-representability
 
 
 Idempotency
------------
+=============================
 
 .. math::
 
@@ -89,7 +90,7 @@ Idempotency
 
 
 Dirac commutator/SCF condition Commutator [ref:commutator]_
-------------------------------------------------------------
+=============================================================
 
 .. math::
 
@@ -129,6 +130,6 @@ Hartree-Fock-Rootaan(Kohn-Sham-Rootaan)方程式とその共役を考える。
 
 
 参考文献
---------
+=============================
 
 .. [ref:commutator] Dirac PAM. Note on the interpretation of the den- sity matrix in the many-electron problem. Math Proc Camb Philos Soc 1931, 27:240–243.

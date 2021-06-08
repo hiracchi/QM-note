@@ -1,38 +1,40 @@
-Resolution of Identity (RI)法
-=============================
-
+========================================
+Resolution of Identity (RI; 恒等変換)法
+========================================
 
 
 クーロン項に対するRI法
-----------------------
+=============================
 
-分子軌道の基底関数展開と同様に、電子密度 :math:`\rho(\boldsymbol{r})` も
-補助基底関数( :math:`g^{\rho}_{\alpha}(\boldsymbol{r}); \alpha = 1, 2, \cdots, N_{\alpha}` )を
+分子軌道の基底関数展開と同様に、電子密度 :math:`\rho(\pmb{r})` も
+補助基底関数( :math:`g^{\rho}_{\alpha}(\pmb{r}); \alpha = 1, 2, \cdots, N_{\alpha}` )を
 導入して表現する。
 
 .. math::
 
-    \rho(\boldsymbol{r}) \approx \tilde{\rho}(\boldsymbol{r}) = \sum_{\alpha}{\rho_{\alpha} g^{\rho}_{\alpha}(\boldsymbol{r})}
+    \rho(\pmb{r}) \approx \tilde{\rho}(\pmb{r}) = \sum_{\alpha}{\rho_{\alpha} g^{\rho}_{\alpha}(\pmb{r})}
 
 
 .. math::
 
-    \rho_{\alpha} = \sum_{\beta}^{N_{\alpha}} \langle \alpha \beta \rangle ^{-1} \int \rho(r) g^{\rho}_{\beta}(r) dr
+    \rho_{\alpha} = \sum_{\beta}^{N_{\alpha}} \langle \alpha \beta \rangle ^{-1} \int \rho(\pmb{r}) g^{\rho}_{\beta}(\pmb{r}) d\pmb{r}
 
 .. math::
 
-    \langle \alpha \beta \rangle \equiv \int g^{\rho}_{\alpha}(r) g^{\rho}_{\beta}(r) dr
+    \langle \alpha \beta \rangle \equiv \int g^{\rho}_{\alpha}(\pmb{r}) g^{\rho}_{\beta}(\pmb{r}) d\pmb{r}
 
 
 Dunlapのフィッティング
 ^^^^^^^^^^^^^^^^^^^^^^
 
-.. note::
+Dunlapはクーロンエネルギーの誤差が最小になるようにフィッティングする方法を提案した。[ref:dunlap]_
+すなわち、以下の式を最小にする。
 
 .. math::
 
-    \int (\rho(r) - \tilde{\rho}(r)) \frac{1}{|r-r'|} (\rho(r) - \tilde{\rho}(r))drdr'
+    \int \left(\rho(\pmb{r} ) - \tilde{\rho}(\pmb{r}) \right) \frac{1}{|\pmb{r} - \pmb{r}'|} \left( \rho(\pmb{r}) - \tilde{\rho}(\pmb{r}) \right) d\pmb{r}d\pmb{r}'
 
+これは、クーロン項を以下のように展開することと等価である。
 
 .. math::
 
@@ -40,20 +42,36 @@ Dunlapのフィッティング
     = \sum_{\alpha \beta} \langle \alpha | \beta \rangle^{-1}
     \sum_{rs} P_{rs} \langle pq | \alpha \rangle \langle \beta | rs \rangle
 
+ここで
 
 .. math::
 
-    \langle \alpha | \beta \rangle \equiv \int \int g^{\rho}_{\alpha}(r) \frac{1}{|r-r'|} g^{\rho}_{\beta}(r') dr dr'
+    \langle \alpha | \beta \rangle \equiv \int \int g^{\rho}_{\alpha}(\pmb{r}) \frac{1}{|\pmb{r}-\pmb{r}'|} g^{\rho}_{\beta}(\pmb{r}') d\pmb{r} d\pmb{r}'
 
+である。
+
+実際にフィッティング係数を求めるには、
+電子密度を全空間で積分すると全電子数になるので
 
 .. math::
 
     \int \rho(r) dr = \int \sum_{\alpha} \rho_{\alpha} g^{\rho}_{\alpha}(r) dr = N_{elec}
 
 
-ここで :math:`\rho_{\alpha}` は電子密度展開係数である。
-たいてい電子密度の補助基底関数 :math:`g^{\rho}_{\alpha}(\boldsymbol{r})` には、
+の拘束条件のもと、電子密度展開係数( :math:`\rho_{\alpha}` )をLagurangeの未定乗数法によって解く。
+
+.. math::
+
+    \rho_{\alpha} = \sum_{\beta} \langle \alpha | \beta \rangle^{-1} \left\{ \sum_{pq}P_{pq} \langle pq | \beta \rangle - \Lambda \left( \int g^{\rho}_{\beta}(\pmb{r}) d\pmb{r} \right) \right\}
+
+
+たいてい電子密度の補助基底関数 :math:`g^{\rho}_{\alpha}(\pmb{r})` には、
 分子軌道の基底関数と同様にGauss型関数を用いる。
+
+
+.. math::
+
+    \langle pq | \alpha \rangle \equiv \int \int g_{p}(\pmb{r}) g_{q}(\pmb{r}) \frac{1}{|\pmb{r}-\pmb{r}'|} g^{\rho}_{\alpha}(\pmb{r}') d\pmb{r}d\pmb{r}'
 
 シミュレーションの精度を保つために、補助基底関数の総数 :math:`N_{\alpha}` は、
 分子の基底関数の総数 :math:`N_{bf}` の2~3倍程度必要になることが経験的に知られている。
@@ -61,5 +79,65 @@ Dunlapのフィッティング
 電子密度補助基底関数の軌道指数は、電子密度が分子軌道の2乗であることから、
 分子軌道の軌道指数の2倍の値を持つことが多い[cf. basisset order form]。
 
-電子密度の補助基底関数の展開係数 :math:`\rho_{\alpha}` を求めるために
 
+交換相関項に対するRI法
+=============================
+
+クーロン項に対するRI法と同様に、
+交換相関ポテンシャル( :math:`\mu^{XC}(\pmb{r})` )と交換相関エネルギー( :math:`\epsilon^{XC}(\pmb{r})` )にも
+補助基底関数( :math:`g^{\mu}_{\gamma}(\pmb{r})` )を導入する。
+
+.. math::
+
+    \mu^{XC}(\pmb{r}) \approx \tilde{\mu}^{XC}(\pmb{r}) = \sum_{\gamma} \mu^{XC}_{\gamma} g^{\mu}_(\gamma)(\pmb{r})
+
+    \epsilon^{XC}(\pmb{r}) \approx \tilde{\epsilon}^{XC}(\pmb{r}) = \sum_{\gamma} \epsilon^{XC}_{\gamma} g^{\mu}_(\gamma)(\pmb{r})
+
+ここで :math:`\mu^{XC}_{\gamma}` および :math:`\epsilon^{XC}_{\gamma}` はそれぞれ交換相関ポテンシャル、交換相関エネルギーの展開係数である。
+
+交換相関ポテンシャル、交換相関エネルギーの展開係数は、
+それぞれ(grid法で求められる)元の量に近づくように最適化される。
+
+.. math::
+
+    \mu^{XC}_{\gamma} = \sum_{\gamma}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \mu^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
+
+    \epsilon^{XC}_{\gamma} = \sum_{\gamma}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \epsilon^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
+
+    \langle \gamma \delta \rangle \equiv \int g^{\mu}_{\gamma} g^{\mu}_{\delta} d\pmb{r}
+
+
+Kohn-Sham行列の交換項は次のようにあらわされる。
+
+.. math::
+
+    \mu^{XC}_{pq} &= \int g_{p}(\pmb{r}) \mu^{XC}(\pmb{r}) g_{q}(\pmb{r}) d\pmb{r} \\
+    &= \sum_{\gamma} \mu_{\gamma} \int g_{p}(\pmb{r}) g_{q}(\pmb{r}) g^{\mu}_{\gamma}(\pmb{r}) d\pmb{r} \\
+    &\equiv \sum_{\gamma} \langle pq \gamma \rangle
+
+
+.. math::
+
+    \langle pq \gamma \rangle \equiv \int g_{p}(\pmb{r}) g_{q}(\pmb{r}) g^{\mu}_{\gamma}(\pmb{r}) d\pmb{r}
+
+
+したがって Kohn-Sham行列は
+
+.. math::
+
+    F_{pq} = h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \alpha \rangle + \sum_{\gamma} \langle pq\gamma \rangle
+
+となり、全エネルギーは
+
+.. math::
+
+    E = \sum_{pq} P_{pq} \left( h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \rho_{\alpha} \rangle + \sum_{\gamma} \epsilon^{XC}_{\gamma} \langle pq\gamma \rangle \right)
+    - \frac{1}{2} \sum_{\alpha \beta} \rho_{alpha} \rho_{\beta} \langle \alpha|\beta \rangle + \sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
+
+となる。
+
+
+参考文献
+=============================
+
+.. [ref:dunlap] B.I. Dunlap, J.W.D. Connolly, J.R. Sabin, J. Chem. Phys., 71, 3396 (1979)
