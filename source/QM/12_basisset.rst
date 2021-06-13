@@ -13,7 +13,7 @@ Slater型
 
 .. math::
 
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} exp[-\zeta (r - R)]
+    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta (r - R)]
 
 
 Gauss型
@@ -27,7 +27,7 @@ Gauss型(Gauss type orbital; GTO)関数は分子積分が容易なため、基�
 
 .. math::
 
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} exp[-\zeta (r - R)^{2}]
+    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta (r - R)^{2}]
 
 :math:`N` は規格化定数である。
 
@@ -57,7 +57,7 @@ GTOの線型結合で原子軌道を表現する。
 
 Roothaan法の展開にしたがってGTOの係数を決めても良いが、
 内殻の係数は固定してまとめて1つの基底関数として扱っても全エネルギーやその他にあまり変化がない。
-基底関数の数が大幅に減るので、大規模分子の計算では標準的に用いられている。
+内殻の係数を固定することで基底関数の数が大幅に減るので、大規模分子の計算では標準的に用いられている。
 これを縮約基底関数(contract GTO)とよび、元のGTOを原始基底関数(primitive GTO)とよぶ。
 
 .. math::

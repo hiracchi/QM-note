@@ -5,12 +5,12 @@ Roothaan方程式の解法
 閉殻系のKohn-Sham-Roothaan方程式
 ================================
 
-閉殻系のKohn-Sham-Roothaan方程式は次の通りである。
+閉殻系のKohn-Sham-Roothaan (Hartree-Fock-Roothaan) 方程式は次の通りである。
 
 .. math::
     :label: rks-eq
 
-    FC = SC\epsilon
+    \pmb{F} \pmb{C} = \pmb{S} \pmb{C} \pmb{\epsilon}
 
 その行列要素は
 
