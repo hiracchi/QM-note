@@ -10,7 +10,7 @@ Fragment Molecular Orbital (FMO)法
 
     H^{\lambda}_{kl} = H^{core, \lambda}_{kl} + V^{\lambda}_{kl} + \sum_{i} B_{i} \langle k | \theta_{i} \rangle \langle \theta_{i} | l \rangle
 
-    V^{\lambda}_{kl} = \sum_{K \ne lambda}(\mu^{K}_{kl} + \nu^{K}_{kl})
+    V^{\lambda}_{kl} = \sum_{K \ne \lambda}(\mu^{K}_{kl} + \nu^{K}_{kl})
 
     \mu^{K}_{kl} = \sum_{A \in K} \langle k |\frac{-Z_{A}}{|\pmb{r}-\pmb{R}_{A}|}| l \rangle
 

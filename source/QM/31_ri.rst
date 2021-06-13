@@ -132,7 +132,7 @@ Kohn-Sham行列の交換項は次のようにあらわされる。
 .. math::
 
     E = \sum_{pq} P_{pq} \left( h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \rho_{\alpha} \rangle + \sum_{\gamma} \epsilon^{XC}_{\gamma} \langle pq\gamma \rangle \right)
-    - \frac{1}{2} \sum_{\alpha \beta} \rho_{alpha} \rho_{\beta} \langle \alpha|\beta \rangle + \sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
+    - \frac{1}{2} \sum_{\alpha \beta} \rho_{\alpha} \rho_{\beta} \langle \alpha|\beta \rangle + \sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
 
 となる。
 
