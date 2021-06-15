@@ -54,7 +54,7 @@ HSAB理論における硬さ :math:`\eta` は次式で得られる。
 
 .. math::
 
-    \sigma = \frac{1}{\sigma}
+    \sigma = \frac{1}{\eta}
 
 
 Klopmanの反応性予測
