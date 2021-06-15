@@ -9,7 +9,7 @@
 
 .. math::
 
-    \gamma^{\sigma, \sigma'}(r) = \nabla \rho^{\sigma}(\boldsymbol{r}) \cdot \nabla \rho^{\sigma'}(\boldsymbol{r})
+    \gamma^{\sigma, \sigma'}(r) = \nabla \rho^{\sigma}(\pmb{r}) \cdot \nabla \rho^{\sigma'}(\pmb{r})
 
 
 文献によっては :math:`\gamma` の代わりに :math:`x` が使われることもある。
@@ -24,11 +24,11 @@
 
     x^{\alpha}x^{\beta} 
     &= \frac{\sqrt{\gamma^{\alpha \alpha}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\beta \beta}}}{\rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\alpha}\left(\boldsymbol{r}\right)} 
-    \sqrt{\nabla\rho^{\beta}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)}}
+    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\alpha}\left(\pmb{r}\right)} 
+    \sqrt{\nabla\rho^{\beta}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)}}
     {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)} 
-    \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)}}
+    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)} 
+    \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)}}
     {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
     &= \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\beta \frac{4}{3}}} 
 
@@ -42,16 +42,16 @@
 
 と読み替える。
 
-Kohn-Sham-Rootaan方程式において、
+Kohn-Sham-Roothaan方程式において、
 局所密度近似(local density approximation; LDA)を含む密度勾配近似(generalized gradient approximation; GGA)の交換相関項は
-以下のように求められる [ref:XC-GGA-calc]_。
+以下のように求められる [ref:Johnson]_。
 
 
 .. math::
     :label: xc-gga-calc
 
     F^{XC, \alpha}_{pq} = \int \left[ \frac{\partial f}{\partial \rho^{\alpha}} \phi^{*}_{p}\phi_{q} 
-    + \left\{ 2\frac{\partial f}{\partial\gamma^{\alpha\alpha}} \nabla\rho^{\alpha} + \frac{\partial f}{\partial\gamma^{\alpha\beta}} \nabla\rho^{\beta} \right\} \cdot \nabla\left( \phi^{*}_{p}\phi_{q} \right)  \right] d\boldsymbol{r}
+    + \left\{ 2\frac{\partial f}{\partial\gamma^{\alpha\alpha}} \nabla\rho^{\alpha} + \frac{\partial f}{\partial\gamma^{\alpha\beta}} \nabla\rho^{\beta} \right\} \cdot \nabla\left( \phi^{*}_{p}\phi_{q} \right)  \right] d\pmb{r}
 
 
 grid法
@@ -72,17 +72,17 @@ grid法
 
 .. math::
 
-    I = \int f(\boldsymbol{r}) d\boldsymbol{r}
+    I = \int f(\pmb{r}) d\pmb{r}
 
 多中心積分のままでは扱いにくいので、多中心積分を1中心積分に置き換える。
 
 .. math::
 
-    I &= \sum_{A}^{N_{atom}} \int w_{A}(\boldsymbol{r}) f(\boldsymbol{r}) d\boldsymbol{r} \\
+    I &= \sum_{A}^{N_{atom}} \int w_{A}(\pmb{r}) f(\pmb{r}) d\pmb{r} \\
     &\equiv \sum_{A}^{N_{atom}} I_{A}
 
-ここで :math:`w_{A}(\boldsymbol{r})` は重み関数であり、
-原子核座標 :math:`\boldsymbol{R}_{A}` から作られるVoronoi多面体 :math:`\Omega_{A}` で領域分割する [ref:Voronoi]_。
+ここで :math:`w_{A}(\pmb{r})` は重み関数であり、
+原子核座標 :math:`\pmb{R}_{A}` から作られるVoronoi多面体 :math:`\Omega_{A}` で領域分割する [ref:Satoko]_。
 
 .. math::
 
@@ -98,7 +98,7 @@ grid法
 
     \sum_{A}{\omega_{A} (r)} = 1
 
-これにより、原子核座標 :math:`\boldsymbol{R}_{A}` 近傍の領域とそれ以外に分けられる。
+これにより、原子核座標 :math:`\pmb{R}_{A}` 近傍の領域とそれ以外に分けられる。
 Voronoi多面体は以下のようにして作ることができる。
 
 
@@ -125,7 +125,7 @@ Voronoi多面体は以下のようにして作ることができる。
 このままでは、領域境界の重みが階段状になってしまうため
 連続性が失われ、計算精度に問題がある。
 
-そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:fuzzy-cell]_ 。
+そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:Becke]_ 。
 
 .. math::
 
@@ -144,12 +144,12 @@ Voronoi多面体は以下のようにして作ることができる。
 つぎに原子核座標 :math:`R_{A}` を中心とした球積分を求める。
 1中心積分は動径積分と球面積分から構成される。
 一般的には、動径方向にはGauss-Legendre型やEuler-Maclaurin型の求積法が、
-球面積分にはLevedev求積法が用いられる。
+球面積分にはLebedev求積法が用いられる。
 これらの組み合わせから積分評価点 :math:`\{r_{Ai}\}` と重み係数 :math:`\{C_{i}\}` により求められる。
 
 .. math::
 
-    I_{A} \approx \sum_{i}^{N_{grid}} C_{i} f_{A}(\boldsymbol{r}_{Ai})
+    I_{A} \approx \sum_{i}^{N_{grid}} C_{i} f_{A}(\pmb{r}_{Ai})
 
 この1中心積分とファジーセル法を組み合わせて、積分値 :math:`I` が求められる。
 
@@ -166,38 +166,84 @@ grid-free法
 AZ法
 ^^^^
 
+grid-free法はZhengとAlmlöfによって開発された [ref:Zheng1]_ [ref:Zheng2]_ 。
+その後、Glaesemannらにより、改良されている [ref:Glaesemann1]_ [ref:Glaesemann2]_ [ref:Glaesemann3]_。
+まず、密度の表現行列 :math:`\pmb{M} \left[ \rho \right]` を考える。
+
 .. math::
 
-    M_{pq} \left[ \rho \right] = \sum_{rs}P_{rs} \langle pq|rs \rangle \\
-    \langle pq|rs \rangle = \int 
-        \mathrm{g}^{*}_{p}\left(\boldsymbol{r}\right) 
-        \mathrm{g}^{*}_{q}\left(\boldsymbol{r}\right) 
-        \mathrm{g}_{r}\left(\boldsymbol{r}\right) 
-        \mathrm{g}_{s}\left(\boldsymbol{r}\right) 
-        d\boldsymbol{r} \\
-    \tilde{\boldsymbol{M}} \left[ \rho \right] = \boldsymbol{V^{\dagger}} \boldsymbol{M} \left[ \rho \right] \boldsymbol{V} \\
-    \tilde{\boldsymbol{M}} \left[ \rho \right] = \boldsymbol{U} \boldsymbol{\lambda} \boldsymbol{U^{\dagger}} \\
-    \tilde{\boldsymbol{M}} \left[ f\left(\rho\right) \right] = \boldsymbol{U} f \left(\lambda\right) \ \boldsymbol{U^{\dagger}} \\
-    \boldsymbol{M} \left[ f\left(\rho\right) \right] = \boldsymbol{SVU} f \left(\lambda\right) \left(\boldsymbol{SVU}\right)^{\dagger} 
+    M_{pq} \left[ \rho \right] = \sum_{rs}P_{rs} \langle pqrs \rangle 
+
+ここで :math:`\langle pqrs \rangle` は4中心重なり積分である。
+
+.. math::
+
+    \langle pqrs \rangle \equiv \int 
+        \mathrm{g}^{*}_{p}\left(\pmb{r}\right) 
+        \mathrm{g}^{*}_{q}\left(\pmb{r}\right) 
+        \mathrm{g}_{r}\left(\pmb{r}\right) 
+        \mathrm{g}_{s}\left(\pmb{r}\right) 
+        d\pmb{r} 
+
+この密度の表現行列 :math:`\pmb{M} \left[ \rho \right]` に対して
+直交化行列 :math:`\pmb{V}` によって直交基底に変換する。
+
+.. math::
+
+    \tilde{\pmb{M}} \left[ \rho \right] = \pmb{V^{\dagger}} \pmb{M} \left[ \rho \right] \pmb{V} 
+
+    \pmb{V^{\dagger}} \pmb{S} \pmb{V} = \pmb{I}
+
+直交基底の密度の表現行列 :math:`\pmb{M}\left[\rho\right]` は、
+エルミート行列になるのでユニタリ行列 :math:`\pmb{U}` で対角化が可能である。
+
+.. math::
+
+    \tilde{\pmb{M}} \left[ \rho \right] = \pmb{U} \pmb{\lambda} \pmb{U^{\dagger}} 
+
+ここで :math:`\pmb{\lambda}` は固有値を対角要素とする対角行列である。
+これにより密度の関数の行列表現が得られる。
+
+.. math::
+
+    \tilde{\pmb{M}} \left[ f\left(\rho\right) \right] = \pmb{U} \pmb{f} \left(\pmb{\lambda} \right) \ \pmb{U^{\dagger}} 
+
+:math:`\pmb{f}\left(\pmb{\lambda}\right)` は関数値 :math:`f\left(\lambda_i\right)` を対角要素に持つ対角行列である。
+
+.. math::
+
+    \pmb{M} \left[ f\left(\rho\right) \right] = \pmb{SVU} f \left(\lambda\right) \left(\pmb{SVU}\right)^{\dagger} 
 
 
 高精度化
 ^^^^^^^^
 
+AZ法の基底関数には、Roothaan方程式で使う基底関数が用いられる。
+しかし、そのままではシミュレーション精度が悪いことがわかっている。
+そこで、密度の表現行列用に別の基底関数セットを用いることで
+シミュレーション精度を向上させる。
+2つの基底関数セットを利用する考え方は、dual-level DFT法 ([ref:Nakajima]_) の考え方である。
+
 .. math::
 
-    M^{'}_{pq} \left[ \rho \right] = \sum_{rs}P_{rs} \langle p'q'|rs \rangle \\
-    \langle p'q'|rs \rangle = \int 
-        \mathrm{g}^{*}_{p'}\left(\boldsymbol{r}\right) 
-        \mathrm{g}^{*}_{q'}\left(\boldsymbol{r}\right) 
-        \mathrm{g}_{r}\left(\boldsymbol{r}\right) 
-        \mathrm{g}_{s}\left(\boldsymbol{r}\right) 
-        d\boldsymbol{r} \\
-    \tilde{\boldsymbol{M'}} \left[ \rho \right] = \boldsymbol{{V'}^{\dagger}} \boldsymbol{M'} \left[ \rho \right] \boldsymbol{V'} \\
-    \tilde{\boldsymbol{M'}} \left[ \rho \right] = \boldsymbol{U'} \boldsymbol{\lambda'} \boldsymbol{{U'}^{\dagger}} \\
-    \tilde{\boldsymbol{M'}} \left[ f\left(\rho\right) \right] = \boldsymbol{U'} f' \left(\lambda \right) \ \boldsymbol{{U'}^{\dagger}} \\
-    \boldsymbol{M} \left[ f\left(\rho\right) \right] = \boldsymbol{S'V'U'} f \left(\lambda'\right) \left(\boldsymbol{S'V'U'}\right)^{\dagger} \\
-    {S'}_{pq'} = \int \mathrm{g}_{p}\left( \boldsymbol{r} \right) \mathrm{g}_{q'}\left( \boldsymbol{r} \right) d\boldsymbol{r} 
+    M^{'}_{pq} \left[ \rho \right] = \sum_{rs}P_{rs} \langle p'q'rs \rangle 
+
+.. math::
+
+    \langle p'q'rs \rangle = \int 
+        \mathrm{g}^{*}_{p'}\left(\pmb{r}\right) 
+        \mathrm{g}^{*}_{q'}\left(\pmb{r}\right) 
+        \mathrm{g}_{r}\left(\pmb{r}\right) 
+        \mathrm{g}_{s}\left(\pmb{r}\right) 
+        d\pmb{r} 
+
+.. math::
+
+    \tilde{\pmb{M'}} \left[ \rho \right] = \pmb{{V'}^{\dagger}} \pmb{M'} \left[ \rho \right] \pmb{V'} \\
+    \tilde{\pmb{M'}} \left[ \rho \right] = \pmb{U'} \pmb{\lambda'} \pmb{{U'}^{\dagger}} \\
+    \tilde{\pmb{M'}} \left[ f\left(\rho\right) \right] = \pmb{U'} f' \left(\lambda \right) \ \pmb{{U'}^{\dagger}} \\
+    \pmb{M} \left[ f\left(\rho\right) \right] = \pmb{S'V'U'} f \left(\lambda'\right) \left(\pmb{S'V'U'}\right)^{\dagger} \\
+    {S'}_{pq'} = \int \mathrm{g}_{p}\left( \pmb{r} \right) \mathrm{g}_{q'}\left( \pmb{r} \right) d\pmb{r} 
 
 
 
@@ -237,7 +283,7 @@ AZ法
 
 .. math::
 
-    \int \psi_{p} \left(\frac{\nabla \rho}{\rho^{4/3}} \right) \psi_{q} d\boldsymbol{r} = 3 \left[\int \psi_{p} \rho^{1/3} \nabla \psi_{q} d\boldsymbol{r} - \int \psi_{p} \nabla(\rho^{1/3}  \psi_{q}) d\boldsymbol{r} \right]
+    \int \psi_{p} \left(\frac{\nabla \rho}{\rho^{4/3}} \right) \psi_{q} d\pmb{r} = 3 \left[\int \psi_{p} \rho^{1/3} \nabla \psi_{q} d\pmb{r} - \int \psi_{p} \nabla(\rho^{1/3}  \psi_{q}) d\pmb{r} \right]
 
 
 force
@@ -276,7 +322,7 @@ grid法でのエネルギー微分
 
 .. math::
 
-    \nabla_A E^{XC_{\alpha}} = -2 \sum_{\mu}{}'\sum_{\nu}{P^{\alpha}_{\mu \nu} \int \left\{  \frac{\partial f}{\partial \rho_{\alpha}}\phi_{\mu}\nabla\phi{\nu} + X_{\mu \nu}\left\{ 2\frac{\partial f}{\partial \gamma_{\alpha \alpha}} \nabla\rho_{\alpha} + \frac{\partial f}{\partial \gamma_{\alpha \beta}}\nabla\rho_{\beta} \right\} \right\} d \boldsymbol{r} }
+    \nabla_A E^{XC_{\alpha}} = -2 \sum_{\mu}{}'\sum_{\nu}{P^{\alpha}_{\mu \nu} \int \left\{  \frac{\partial f}{\partial \rho_{\alpha}}\phi_{\mu}\nabla\phi{\nu} + X_{\mu \nu}\left\{ 2\frac{\partial f}{\partial \gamma_{\alpha \alpha}} \nabla\rho_{\alpha} + \frac{\partial f}{\partial \gamma_{\alpha \beta}}\nabla\rho_{\beta} \right\} \right\} d \pmb{r} }
 
 
 .. math::
@@ -324,9 +370,12 @@ grid法でのエネルギー微分
 参考文献
 --------
 
-.. [ref:XC-GGA-calc] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The preformance of a family of density functional methods", J. Chem. Phys., 98, p.5612 (1993).
-.. [ref:Voronoi] C. Satoko, Phys. Rev. B, 30, p.1754 (1984)
-.. [ref:fuzzy-cell] A.D. Becke, J. Chem. Phys., 88, p.2547 (1988)
-.. [ref:1] Y. C. Zheng and J. Almlöf, J. Mol. Struct.: THEOCHEM 288, 277 1996
-.. [ref:2] K. R. Glaesemann, M. S. Gordon, J. Chem. Phys. 110, 6580 (1999); doi: 10.1063/1.478559
-.. [ref:3] K. R. Glaesemann, M. S. Gordon, J. Chem. Phys. 112, 10738 (2000); doi: 10.1063/1.481763
+.. [ref:Johnson] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The preformance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
+.. [ref:Satoko] C. Satoko, "Force and virial formula in the linear combination of atomic orbitals Xα method and its application to oxygen chemisorption on the Al(111) and Mg(0001) surfaces", Phys. Rev. B, 30, 1754 (1984); https://doi.org/10.1103/PhysRevB.30.1754
+.. [ref:Becke] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88, 2547 (1988); https://doi.org/10.1063/1.454033
+.. [ref:Zheng1] Y.C. Zheng, J. Almlöf, "Density functionals without meshes and grids", Chem. Phys. Lett., 214, 397-401 (1993); https://doi.org/10.1016/0009-2614(93)85656-9
+.. [ref:Zheng2] Y.C. Zheng, J. Almlöf, "A grid-free DFT implementation of non-local functionals and analytical energy derivatives", J. Mol. Struct. (Theochem), 388, 277-284 (1996); https://doi.org/10.1016/S0166-1280(96)80040-6
+.. [ref:Glaesemann1] K.R. Glaesemann, M.S. Gordon, "Investigation of a grid-free density functional theory (DFT) approach", J. Chem. Phys., 108, 9959-9969 (1998); https://doi.org/10.1063/1.476494
+.. [ref:Glaesemann2] K.R. Glaesemann, M.S. Gordon, "Evaluation of gradient corrections in grid-free density functional theory", J. Chem. Phys. 110, 6580 (1999); https://doi.org/10.1063/1.478559
+.. [ref:Glaesemann3] K.R. Glaesemann, M.S. Gordon, "Auxiliary basis sets for grid-free density functional theory", J. Chem. Phys. 112, 10738 (2000); https://doi.org/10.1063/1.481763
+.. [ref:Nakajima] T. Nakajima, K. Hirao, "A dual-level approach to density-functional theory", J. Chem. Phys., 124, 184108 (2006); https://doi.org/10.1063/1.2198529

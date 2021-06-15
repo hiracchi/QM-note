@@ -47,7 +47,7 @@ DIIS法
 
     B_{ij} = \left( {r}^{(n-i)}, {r}^{(n-j)} \right)
 
-としてラグランジュの未定乗数法を使い、
+としてLagrangeの未定乗数法を使い、
 
 .. math::
 

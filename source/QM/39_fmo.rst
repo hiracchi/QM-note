@@ -2,28 +2,15 @@
 Fragment Molecular Orbital (FMO)法
 ===================================
 
-.. math::
-
-    \pmb{F}^{\lambda} \pmb{C}^{\lambda} = \pmb{S}^{\lambda} \pmb{C}^{\lambda} \pmb{\epsilon}^{\lambda}
-
-    \pmb{F}^{\lambda} = \pmb{H}^{\lambda} + \pmb{G}^{\lambda}
-
-    H^{\lambda}_{kl} = H^{core, \lambda}_{kl} + V^{\lambda}_{kl} + \sum_{i} B_{i} \langle k | \theta_{i} \rangle \langle \theta_{i} | l \rangle
-
-    V^{\lambda}_{kl} = \sum_{K \ne \lambda}(\mu^{K}_{kl} + \nu^{K}_{kl})
-
-    \mu^{K}_{kl} = \sum_{A \in K} \langle k |\frac{-Z_{A}}{|\pmb{r}-\pmb{R}_{A}|}| l \rangle
-
-    \nu^{K}_{kl} = \sum_{m,n \in K} P^{K}_{mn} \langle km|ln \rangle
-
-    P^{\lambda}_{kl} = 2\sum_{j}^{N_{occ.}} C^{\lambda *}_{kj} C^{\lambda}_{lj} 
-
-    G^{\lambda}_{kl} = \sum_{m,n \in \lambda} P^{\lambda}_{mn} \left\{ \langle kl|mn\rangle -\frac{1}{2} \langle km|ln \rangle \right\}
+FMO法は巨大系を小さなフラグメントに分割し、
+並列計算することで全系のエネルギーおよびフラグメント間の相互作用を求める方法である [ref:Kitaura1]_ [ref:Kitaura2]_ [ref:Nakano1]_ [ref:Fedrov1]_ [ref:Tanaka]_ 。
+FMO2法では、46残基のcrambinの全エネルギーの精度が 1 kcal/mol 以下の精度で得られることが報告されている [ref:Nakano2]_ 。
 
 
 FMO2法
 =============================
 
+FMO2法 [ref:Tanaka]_ において、
 フラグメント・モノマー(I)、フラグメント・ダイマー(IJ)のハミルトニアン演算子を以下のようにあらわす。
 
 .. math::
@@ -53,6 +40,49 @@ FMO2法では、全体の電子のエネルギーと電子密度は以下のよ�
     E \approx \sum_{I>J}E_{IJ} - (N_{f} - 2)\sum_{I}E_{I}
 
     \rho_{\pmb{r}} \approx \sum_{I>J}\rho_{IJ}(\pmb{r}) - (N_{f} - 2)\sum_{I}\rho(\pmb{r})
+
+
+閉殻系のHartree-Fock-Roothaan方程式は以下のようになる。
+
+.. math::
+
+    \pmb{F}^{\lambda} \pmb{C}^{\lambda} = \pmb{S}^{\lambda} \pmb{C}^{\lambda} \pmb{\epsilon}^{\lambda}
+
+ここで :math:`\lambda` は計算領域( :math:`\lambda=I, IJ` )をあらわす。
+Fock行列は以下のようにあらわされる。
+
+.. math::
+
+    \pmb{F}^{\lambda} = \pmb{H}^{\lambda} + \pmb{G}^{\lambda}
+
+行列要素は以下の通りである。
+
+.. math::
+
+    H^{\lambda}_{pq} = H^{core, \lambda}_{pq} + V^{\lambda}_{pq} + \sum_{i} B_{i} \langle p | \theta_{i} \rangle \langle \theta_{i} | q \rangle
+
+    H^{core, \lambda}_{pq} = \int \phi^{*}_{p}(\pmb{r}) \hat{h} \phi_{q}(\pmb{r}) d\pmb{r} = \langle p|\pmb{h}|q\rangle
+
+    V^{\lambda}_{pq} = \sum_{K \ne \lambda}(\mu^{K}_{pq} + \nu^{K}_{pq})
+
+    \mu^{K}_{pq} = \sum_{A \in K} \langle p |\frac{-Z_{A}}{|\pmb{r}-\pmb{R}_{A}|}| q \rangle
+
+    \nu^{K}_{pq} = \sum_{r,s \in K} P^{K}_{rs} \langle pq|rs \rangle
+
+    P^{\lambda}_{pq} = 2\sum_{i}^{N_{occ.}} C^{\lambda *}_{pi} C^{\lambda}_{qi} 
+
+    G^{\lambda}_{pq} = \sum_{r,s \in \lambda} P^{\lambda}_{rs} \left\{ \langle pq|rs \rangle -\frac{1}{2} \langle pr|qs \rangle \right\}
+
+
+:math:`\pmb{H}^{core, \lambda}` はフラグメント :math:`lambda` 内の1電子項、
+:math:`\pmb{G}^{\lambda}` はフラグメント :math:`lambda` 内の2電子項である。
+:math:`\pmb{V}^{\lambda}` はフラグメント :math:`lambda` 外からの静電相互作用(場)をあらわし、
+:math:`\mu^{K}` はフラグメント :math:`K` からの核-電子クーロン相互作用、
+:math:`\nu^{K}` はフラグメント :math:`K` からの電子-電子クーロン相互作用をあらわす。
+:math:`H^{\lambda}` の第3項における :math:`|\theta_{i} \rangle \langle \theta_{i}|` は
+フラグメント分割処理に必要な軌道を抜き出す射影演算子である。
+
+FMO2法をさらに発展させたFMO3、FMO4については [ref:Nakano3]_ を参照のこと。
 
 
 IFIE
@@ -99,6 +129,8 @@ FMO2法における全体の電子のエネルギーを以下のように書き�
 はフラグメント :math:`I, J` 間の相互作用エネルギーをあらわしている。
 これをフラグメント間相互作用エネルギー (Inter-Fragment Interaction Energy; IFIE) とよぶ。
 
+さらに、IFIEを静電相互作用、交換斥力、分散力、電荷移動相互作用などに分けて解析する
+PIEDA (pair interaction energy decomposition analysis) [ref:Fedrov2]_ も開発されている。
 
 FMO計算の高速化
 =============================
@@ -143,11 +175,17 @@ dimer-es近似
 
 
 
+
+
 参考文献
 =============================
 
-.. [ref:FMO_1] K. Kitaura, T. Sawai, T. Asada, T. Nakano, M. Uebayasi, Chem. Phys. Lett., 312, 319 (1999).
-.. [ref:FMO_2] K. Kitaura, E. Ikeo, T. Asada, T. Nakano, M. Uebayasi, Chem. Phys. Lett., 313, 701 (1999).
-.. [ref:FMO_3] T. Nakano, T. Kaminuma, T. Sato, Y. Akiyama, M. Uebayasi, K. Kitaura, Chem. Phys. Lett., 318, 614 (2000).
-.. [ref:FMO_4] D.G. Fedrov, T. Nagata, K. Kitaura, Phys. Chem. Chem. Phys., 14, 7562 (2012).
-.. [ref:FMO2] S. Tanaka, Y. Mochizuki, Y. Komeiji, Y. Okiyama, K. Fukuzawa, Phys. Chem. Chem. Phys., 16, 10310 (2014).
+.. [ref:Kitaura1] K. Kitaura, T. Sawai, T. Asada, T. Nakano, M. Uebayasi, "Pair interaction molecular orbital method: an approximate computational method for molecular interactions", Chem. Phys. Lett., 312, 319 (1999); https://doi.org/10.1016/S0009-2614(99)00937-9
+.. [ref:Kitaura2] K. Kitaura, E. Ikeo, T. Asada, T. Nakano, M. Uebayasi, "Fragment molecular orbital method: an approximate computational method for large molecules", Chem. Phys. Lett., 313, 701 (1999); https://doi.org/10.1016/S0009-2614(99)00874-X
+.. [ref:Nakano1] T. Nakano, T. Kaminuma, T. Sato, Y. Akiyama, M. Uebayasi, K. Kitaura, Chem. Phys. Lett., 318, 614 (2000); https://doi.org/10.1016/S0009-2614(00)00070-1
+.. [ref:Fedrov1] D.G. Fedrov, T. Nagata, K. Kitaura, Phys. Chem. Chem. Phys., 14, 7562 (2012); https://doi.org/10.1039/C2CP23784A
+.. [ref:Tanaka] S. Tanaka, Y. Mochizuki, Y. Komeiji, Y. Okiyama, K. Fukuzawa, Phys. Chem. Chem. Phys., 16, 10310 (2014); https://doi.org/10.1039/C4CP00316K
+.. [ref:Nakano2] T. Nakano, T. Kaminuma, T. Sato, K. Fukuzawa, Y. Akiyama, M. Uebayasi, K. Kitaura, "Fragment molecular orbital method: use of approximate electrostatic potential", Chem. Phys. Lett., 351, 475-480 (2002); https://doi.org/10.1016/S0009-2614(01)01416-6
+.. [ref:Fedrov2] D.G. Fedorov, K. Kitaura, "Pair interaction energy decomposition analysis", J. Comput. Chem., 28, 222-237 (2007); https://doi.org/10.1002/jcc.20496
+.. [ref:Nakano3] T. Nakano, Y. Mochizuki, K. Yamashita, C. Watanabeb, K. Fukuzawa, K. Segawa, Y. Okiyama, T. Tsukamoto, S. Tanaka, "Development of the four-body corrected fragment molecular orbital (FMO4) method", Chem. Phys. Lett., 523, 128-133 (2012); https://doi.org/10.1016/j.cplett.2011.12.004
+

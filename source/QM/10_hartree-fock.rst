@@ -433,11 +433,11 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
 
 
 
-Rootaan法(LCAO)
+Roothaan法(LCAO)
 ---------------
 
 多電子系Hartree-Fock法の解法の一つとして、
-分子軌道を基底関数の線型結合であらわすRootaan法が用いられる。
+分子軌道を基底関数の線型結合であらわすRoothaan法が用いられる。
 :math:`i` 番目の分子軌道 :math:`\phi^{\sigma}_{i}(r)` を基底関数セット( :math:`\mathrm{g}_{p}(r); p = 1, 2, \cdots, N_{bf}` )で展開する。
 
 .. math::
@@ -449,7 +449,7 @@ Rootaan法(LCAO)
 :math:`C^{\sigma}_{pi}` は展開係数であり、LCAO(Linear Combination of Atomic Orbitals)係数とよばれる。
 
 
-ここからRootaan法に基づくHartree-Fock-Rootaan方程式を求める。
+ここからRoothaan法に基づくHartree-Fock-Roothaan方程式を求める。
 まず式 :eq:`hartree-fock-spin-eq` の
 両辺に左から :math:`\langle \mathrm{g}_{p}|` をかける。
 
@@ -510,7 +510,7 @@ Rootaan法(LCAO)
 
     S_{pq} \equiv \langle \mathrm{g}_{p} | \mathrm{g}_{q} \rangle \equiv \langle pq \rangle
 
-以上の記号を導入すると、Hartree-Fock-Rootaan方程式は、
+以上の記号を導入すると、Hartree-Fock-Roothaan方程式は、
 つぎのような行列表現であらわすことができる。
 
 .. math::

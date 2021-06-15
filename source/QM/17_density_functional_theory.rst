@@ -29,7 +29,7 @@ Hohenberg-Kohnの定理
     \int \rho(r) dr = N_{elec}
 
 において、全エネルギー :math:`E[\rho]` を最小化すればよい。
-:math:`\mu` を未定乗数としてラグランジュの未定乗数法を用いると
+:math:`\mu` を未定乗数としてLagrangeの未定乗数法を用いると
 
 .. math::
 
@@ -123,10 +123,10 @@ Kohn-Sham方程式は、Slater行列式の規格直交条件のもと、
 Kohn-Sham方程式は正準Hartree-Fock方程式と同様に解くことができる。
 
 
-Kohn-Sham-Rootaan方程式
+Kohn-Sham-Roothaan方程式
 -----------------------
 
-Kohn-Sham-Rootaan方程式はHartree-Fock-Rootaan方程式と同様に得られる。
+Kohn-Sham-Roothaan方程式はHartree-Fock-Roothaan方程式と同様に得られる。
 行列表現は
 
 .. math::
@@ -146,8 +146,8 @@ Kohn-Sham-Rootaan方程式はHartree-Fock-Rootaan方程式と同様に得られ�
     \mu^{XC, \sigma}_{pq} = \int g^{*}_{p}(r) \mu_{XC}^{\sigma}(r) g_{q}(r) dr
 
 である。
-Kohn-Sham-Rootaan方程式は、Hartree-Fock-Rootaan方程式に交換相関項が含まれた、類似の行列方程式になっている。
-Kohn-Sham-Rootaan法における全エネルギーは以下のようにして得られる。
+Kohn-Sham-Roothaan方程式は、Hartree-Fock-Roothaan方程式に交換相関項が含まれた、類似の行列方程式になっている。
+Kohn-Sham-Roothaan法における全エネルギーは以下のようにして得られる。
 
 .. math::
 
@@ -170,7 +170,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
     E^{XC(LDA)}[\rho] = \int f\left[ \rho^{\alpha}(r), \rho^{\beta}(r) \right] dr
 
 つまり、交換相関エネルギー汎関数は局所的な電子密度のみで与えられる。
-交換エネルギー汎関数としては、Dirac-Slater交換エネルギー汎関数(S交換汎関数)が有名である。
+交換エネルギー汎関数としては、Dirac-Slater交換エネルギー汎関数(S交換汎関数) [ref:Slater]_ が有名である。
 
 .. math::
 
@@ -181,7 +181,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 ここで :math:`E^{P}(\rho)` 、 :math:`E^{F}(\rho)` はそれぞれ常磁性、強磁性の(交換相関)エネルギー汎関数をあらわす。
 
 
-一方、相関エネルギー汎関数としては Vosko-Wilk-Nausair 相関エネルギー汎関数(VWN相関汎関数)が有名である。
+一方、相関エネルギー汎関数としては Vosko-Wilk-Nausair 相関エネルギー汎関数(VWN相関汎関数) [ref:Vosko]_ が有名である。
 
 .. math::
 
@@ -209,7 +209,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 シミュレーション精度を上げよう(補正しよう)とする試みである。
 
 
-交換相関エネルギー汎関数 :math:`E^{XC(GGA)}` は一般的に以下のように与えられる。
+交換相関エネルギー汎関数 :math:`E^{XC(GGA)}` は一般的に以下のように与えられる [ref:Johnson]_ 。
 
 .. math::
 
@@ -250,11 +250,97 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 
 と読み替える。
 
-GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88交換汎関数)がよく用いられている。
+GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88交換汎関数)がよく用いられている [ref:Becke1]_ 。
+
+.. math::
+
+    f^{B88} = \rho^{\alpha \frac{4}{3}} g^{B88}(x^{\alpha}) + \rho^{\beta \frac{4}{3}} g^{B88}(x^{\beta})
+
+.. math::
+
+    \frac{\partial f^{B88}}{\partial \rho^{\alpha}} = \frac{4}{3} \rho^{\sigma \frac{1}{3}} \left\{ g^{B88}(x^{\sigma}) - x^{\sigma} g'^{B88}(x^{\sigma}) \right\}
+
+.. math::
+
+    \frac{\partial f^{B88}}{\partial \gamma^{\alpha \alpha}} = \frac{1}{2} \frac{g'^{B88}(x^{\sigma})}{\sqrt{\gamma^{\sigma \sigma} }}
+
+.. math::
+
+    g^{B88}(x) = -\frac{3}{2} \left( \frac{3}{4 \pi} \right)^{\frac{1}{3}} - \frac{b x^{2}}{1 + 6bx \sinh^{-1} x}
+
+.. math::
+
+    g'^{B88}(x) = \frac{6b^{2}x^{2} \left\{  \frac{x}{\sqrt{x^{2}+1}} + \sinh^{-1} x \right\} -2bx\left( 1+6bx \sinh^{-1}x \right) } {\left( 1+6bx \sinh^{-1} x \right)^{2}}
+
+また、GGAの交換エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数) [ref:Lee]_ が広く用いられている。
+
+.. math::
+
+    f^{LYP} = - \frac{4a}{1+d\rho^{-1/3}} \frac{\rho^{\alpha} \rho^{\beta}}{\rho} 
+    -2^{11/3} \frac{3}{10} \left( 3 \pi^{2} \right)^{2/3} ab\omega(\rho) \rho^{\alpha} \rho^{\beta} \left( \rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \right)
+    +\frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}} \gamma^{\alpha \alpha}
+    +\frac{\partial f^{LYP}}{\partial \gamma^{\alpha \beta }} \gamma^{\alpha \beta }
+    +\frac{\partial f^{LYP}}{\partial \gamma^{\beta  \beta }} \gamma^{\beta \beta  }
+
+.. math::
+
+    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\alpha}}{\rho} \right\} - \rho^{\beta^{2}} \right]
+
+.. math::
+
+    \frac{\partial f^{LYP}}{\partial \gamma^{\beta  \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\beta }}{\rho}  \right\} - \rho^{\alpha^{2}} \right]
+
+.. math::
+
+    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \left\{ 47 - 7\delta(\rho) \right\} -\frac{4}{3}\rho^{2} \right]
+
+.. math::
+
+    \omega(\rho) = \frac{e^{-c \rho^{-1/3}}}{1+d\rho^{-1/3}} \rho^{-11/3}
+
+.. math::
+
+    \delta(\rho) = c\rho^{-1/3} + \frac{d\rho^{-1/3}}{1+d\rho^{-1/3}}
 
 
-また、GGAの交換エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数)が広く用いられている。
+微分形は以下の通り。
 
+.. math::
+
+    \frac{\partial f^{LYP}}{\partial \rho^{\alpha}} = -\frac{4a}{1+d\rho^{-1/3}} \frac{\rho^{\alpha} \rho^{\beta}}{\rho} 
+    \left( \frac{1}{3} \frac{d\rho^{-4/3}}{1+d\rho^{-1/3}} +\frac{1}{\rho^{\alpha}} -\frac{1}{\rho} \right) \\
+    -2^{11/3} \frac{3}{10}\left(3\pi^{2}\right)^{2/3} ab \left\{ \omega'(\rho) \rho^{\alpha} \rho^{\beta} \right( \rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \left) +\omega(\rho) \rho^{\beta}\left( \frac{11}{3}\rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \right) \right\} \\
+    +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\alpha \alpha}}\gamma^{\alpha \alpha}
+    +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\alpha \beta }}\gamma^{\alpha \beta }
+    +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\beta  \beta }}\gamma^{\beta  \beta }
+
+.. math::
+
+    \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\alpha \alpha}} =
+    \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}}
+    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\alpha}}{\rho} \right\} \right]
+    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\alpha}}{\rho} \right) \delta'(\rho) + \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\}
+
+.. math::
+
+    \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\alpha \alpha}} =
+    \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}}
+    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\alpha}}{\rho} \right\} \right]
+    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\alpha}}{\rho} \right) \delta'(\rho) + \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\}
+
+.. math::
+
+    \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\alpha \beta}} =
+    \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \beta}}
+    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta}\left\{ 47-7\delta(\rho)\right\} -\frac{7}{9}\rho^{\alpha}\rho^{\beta}\delta'(\rho) -\frac{8}{3}\rho \right]
+
+.. math::
+
+    \omega'(\rho) = -\frac{1}{3} \rho^{-4/3} \omega(\rho) \left( 11\rho^{1/3} -c -\frac{d}{1+d\rho^{-1/3}} \right)
+
+.. math::
+
+    \delta'(\rho) = \frac{1}{3} \left\{ \frac{d^{2} \rho^{-5/3}}{(1+d\rho^{-1/3})^{2}} -\frac{\delta(\rho)}{\rho} \right\}
 
 
 ハイブリッド汎関数
@@ -266,11 +352,14 @@ LDAやGGAの交換相関エネルギー汎関数は、金属などの物性物�
 そこで、HOMO-LUMOギャップが過大評価されるHartree-Fock法の交換エネルギーをほどよく混ぜ合わせるアプローチ、
 すなわち交換エネルギーにKohn-Sham軌道を使って計算したHF交換エネルギーを混ぜるハイブリッド汎関数が開発された。
 
-B3LYPは :math:`A` 、 :math:`B` 、:math:`C` の3つのパラメータを含むハイブリッド汎関数である。
+B3LYPは :math:`A` 、 :math:`B` 、:math:`C` の3つの経験的パラメータを含むハイブリッド汎関数である [ref:Becke2]_ 。
+具体的には :math:`A=0.8, B=0.72, C=0.81` である。
 
 .. math::
 
     E^{XC(B3LYP)}[\rho] = A E^{X(S)} + (1-A) E^{X(HF)} + B E^{X(B88)} + C E^{C(LYP)} + (1-C) E^{C(VWN)}
+
+
 
 
 meta-GGA
@@ -287,4 +376,15 @@ meta-GGA
     \right] d\pmb{r}
 
 :math:`\tau(\pmb{r})` はkinetic energy density、 :math:`\nabla^{2} \rho(\pmb{r})` はLaplacian of the densityをあらわす。
+
+
+
+参考文献
+=============================
+.. [ref:Slater] J.C. Slater, "A Simplification of the Hartree-Fock Method", Phys. Rev., 81, 385 (1951); https://doi.org/10.1103/PhysRev.81.385
+.. [ref:Vosko] S.H. Vosko, L. Wilk, M. Nusair, "Accurate spin-dependent electron liquid correlation energies for local spin density calculations: a critical analysis", Can. J. Phys., 58, 1200-1211 (1980); https://doi.org/10.1139/p80-159
+.. [ref:Johnson] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
+.. [ref:Becke1] A.D. Becke, "Density-functional exchange-energy approximation with correct asymptotic behavior", Phys. Rev. A, 38, 3098 (1988); https://doi.org/10.1103/PhysRevA.38.3098
+.. [ref:Lee] C. Lee, W. Yang, R.G. Parr, "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density", Phys. Rev. B, 37, 785 (1988); https://doi.org/10.1103/PhysRevB.37.785
+.. [ref:Becke2] A.D. Becke, "Density‐functional thermochemistry. III. The role of exact exchange", J. Chem. Phys. 98, 5648 (1993); https://doi.org/10.1063/1.464913
 

@@ -99,7 +99,7 @@ Dirac commutator/SCF condition Commutator [ref:commutator]_
 
 - 導出
 
-Hartree-Fock-Rootaan(Kohn-Sham-Rootaan)方程式とその共役を考える。
+Hartree-Fock-Roothaan(Kohn-Sham-Roothaan)方程式とその共役を考える。
 :math:`C^{occ.}` はLCAO係数行列のうち、占有軌道のみのLCAO係数行列である。
 
 .. math::

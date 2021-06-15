@@ -49,6 +49,7 @@ Roothaan方程式の解法
 基底関数はふつう規格化されているが、直交化はしていないため、重なり積分 :math:`S` は単位行列にならない。
 そこで :math:`S` の直交化行列 :math:`X` を求める。
 :math:`S` を対角化するユニタリ行列 :math:`U` を使い、直交化行列 :math:`X` をつくる。
+この直交化行列 :math:`X` は正準直交化の行列とよばれる。
 
 .. math::
 
@@ -56,7 +57,17 @@ Roothaan方程式の解法
     X = U s^{-\frac{1}{2}}
 
 :math:`s` は :math:`S` の固有値を対角要素にもつ対角行列であり、-1/2乗はその対角要素の平方根の逆数をとることを意味する。
-したがって 直交化行列 :math:`X` は以下の式を満たす。
+
+この他にLôwdin直交化の行列(または対称直交化の行列)も知られている。
+Lôwdinの直交化は :math:`\sum_{p} \int \left( g'_{p} - g_{p}\right)^{2} d\pmb{r}` を最小にする変換なので、
+元の関数にできるだけ近い形で直交化していることになる [ref:Carlson]_ [ref:Kashiwagi]_ 。
+
+.. math::
+
+    \pmb{X} = \pmb{U} \pmb{s}^{-\frac{1}{2}} \pmb{U}^{\dagger}
+
+
+直交化行列 :math:`X` は以下の式を満たす。
 
 .. math::
 
@@ -94,7 +105,7 @@ Roothaan方程式の解法
 
 基底関数の張る空間は線型独立でなければならない。
 しかし、巨大分子系で大きな基底関数セットを用いるにつれて線形従属の問題が生じ、
-Rootaan方程式の解が一意に決まらなくなる懸念が起こる。
+Roothaan方程式の解が一意に決まらなくなる懸念が起こる。
 
 線形従属性の簡単な排除法は、重なり積分 :math:`S` の固有値を使うことである。
 重なり積分 :math:`S` の固有値が0に近い固有ベクトルは重要度が低い。
@@ -193,3 +204,8 @@ Mulliken電荷の計算や各種収束法の選択により、行列積の利用
 =============================
 
 .. [ref:orb-cut] T. Inaba, F. Sato, J. Chem. Phys., 28, p.984 (2007)
+.. [ref:Carlson] B.C. Carlson, J.M. Keller, "Orthogonalization Procedures and the Localization of Wannier Functions", Phys. Rev. 105, 102 (1957); https://doi.org/10.1103/PhysRev.105.102
+.. [ref:Kashiwagi] H. Kashiwagi, F. Sasaki, "A generalization of the löwdin orthogonalization", Int. J. Quant. Chem. Symp., 7, 515-520 (1973); https://doi.org/10.1002/qua.560070758
+
+
+

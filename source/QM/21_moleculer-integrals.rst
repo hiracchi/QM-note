@@ -256,23 +256,66 @@ Rys-quadrature法
 カットオフ法
 =============================
 
-Schwarzの不等式で数学的に上限値を抑えられる。
+分子が大きくなれば大きくなるほど中心距離が離れる積分ペアが多くなるため、分子積分の多くが0に近い値になる。
+カットオフ法は、分子積分の上限値をあらかじめ簡単な式で見積もっておき、
+十分小さいと見込まれる場合はその積分計算処理を省いて高速化する方法である。
+
+カットオフ法でよく用いられる方法は、Schwarzの不等式によるカットオフである。
+Schwarzの不等式によって、分子積分の値はで数学的に上限値を抑えられる。
+4中心2電子積分の場合は以下のように上限値が見積もられる。
 
 .. math::
 
-    \langle pq|rs \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle rs|rs \rangle} \\
+    \langle pq|rs \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle rs|rs \rangle} 
+
+3中心積分の場合は以下の通り。
+
+.. math::
+
     \langle pq|\alpha \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle \alpha|\alpha \rangle} = \sqrt{\langle pq|pq \rangle}
 
 
+Schwarzの不等式によるカットオフ法は、数学的に厳密であるので
+(閾値を適切に設定していれば)計算精度を制御しつつ高速演算が可能である。
+とはいえ、:math:`\langle pq|pq \rangle` の計算量はそれなりに大きく、大規模分子では無視できない。
+
+そこで、4中心2電子積分の場合は前述の :math:`K` の値を使って、
+明らかに0に近い :math:`K` を持つ積分をカットする方法も同時に行われる。
+これは4つの軌道がs型であると想定することと同じである。
+ただし、この場合はSchwarzの不等式ほど厳密ではないので、
+(本当は大きな積分値をもつ分子積分を捨てない)安全のために閾値を十分小さく取る必要がある。
+
+このようなカットオフ法を採用することによって、
+4中心2電子積分の計算量は :math:`O(N_{bf}^{4})` から :math:`O(N_{bf}^{2})` 程度までには落とすことが可能である。 
+
+一般に :math:`O(N_{bf})` 法とよばれているものは、さらに大胆なカットオフを採用している。
+例えばLin-K法では、密度行列が距離に応じて指数関数的に減衰することを利用している  [ref:Schwegler]_ [ref:Ochsenfeld1]_ [ref:Ochsenfeld2]_ 。
+
 .. math::
 
-    \langle pq | rs \rangle \leqq \sqrt{\langle pq | pq \rangle}\sqrt{\langle rs | rs \rangle}
+    \rho(r, r') \sim e^{-|r-r'|/\ell}
+
+ここで :math:`\ell` は系に応じて決められる経験的パラメータであり、
+HOMO-LUMOギャップと関係する(絶縁体であればあるほど電子構造の局所化が進み、電子密度の距離に応じた指数関数的減衰が大きくなる)。
+このようなカットオフ法により :math:`O(N_{bf})` 法(リニアスケーリング)が達成される系もあるが、
+カットオフにより計算結果が変わることもあり、使用には注意が必要である。
 
 
+PARI-K法
+-----------------------------
 
+[ref:Manzer1]_
+[ref:Merlot]_
+[ref:Weigenda]_
+
+
+occ-RI-K法
+-----------------------------
+
+[ref:Manzer2]_
 
 参考文献
---------
+=============================
 
 .. [Ref:1] S. F. Boys, Proc. R. Soc. London Ser. A 200, 542 (1950).
 .. [Ref:2] V. R. Saunders, in Computational Techniques in Quantum Chemistry and Molecular Physics, edited by G. H. F. Diercksen, B. T. Sutcliffe, and A. Veillard (D. Reidel, Dordrecht, 1975), p. 347.
@@ -281,3 +324,11 @@ Schwarzの不等式で数学的に上限値を抑えられる。
 .. [Ref:5] M. Dupuis, J. Rys, and H. F. King, J. Chem. Phys. 65, 111(1976).
 .. [Ref:6] M. Head-Gordon and J. A. Pople, J. Chem. Phys. 89, 5777 (1988).
 .. [Ref:7] P. M. W. Gill, M. Head-Gordon, and J. A. Pople, J. Phys. Chem. 94, 5564 (1990).
+.. [ref:Schwegler] E. Schwegler, M. Challacombe, M. Head-Gordon, "Linear scaling computation of the Fock matrix. II. Rigorous bounds on exchange integrals and incremental Fock build", J. Chem. Phys. 106, 9708 (1997); https://doi.org/10.1063/1.473833
+.. [ref:Ochsenfeld1] C. Ochsenfeld, C.A. White, M. Head-Gordon, "Linear and sublinear scaling formation of Hartree–Fock-type exchange matrices", J. Chem. Phys. 109, 1663 (1998); https://doi.org/10.1063/1.476741
+.. [ref:Ochsenfeld2] C. Ochsenfeld, "Linear scaling exchange gradients for Hartree–Fock and hybrid density functional theory", Chem. Phys. Lett., 327, 216-223 (2000); https://doi.org/10.1016/S0009-2614(00)00865-4
+.. [ref:Manzer1] S.F. Manzer, E. Epifanovsky, M. Head-Gordon, "Efficient Implementation of the Pair Atomic Resolution of the Identity Approximation for Exact Exchange for Hybrid and Range-Separated Density Functionals", J. Chem. Theory Comput., 11, 518–527 (2015); https://doi.org/10.1021/ct5008586
+.. [ref:Merlot] P. Merlot, T. Kjærgaard, T. Helgaker, R. Lindh, F. Aquilante, S. Reine, T.B. Pedersen, "Attractive electron–electron interactions within robust local fitting approximations", J. Comput. Chem., 34, 1486-1496 (2013); https://doi.org/10.1002/jcc.23284
+.. [ref:Weigenda] F. Weigenda, "A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency", Phys. Chem. Chem. Phys., 4, 4285-4291 (2002); https://doi.org/10.1039/B204199P
+.. [ref:Manzer2] S. Manzer, P.R. Horn, N. Mardirossian, M. Head-Gordon, "Fast, accurate evaluation of exact exchange: The occ-RI-K algorithm", J. Chem. Phys. 143, 024113 (2015); https://doi.org/10.1063/1.4923369
+
