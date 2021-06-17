@@ -21,7 +21,7 @@ Hohenberg-Kohnの定理
     E[\rho] &= T[\rho] + V_{ee}[\rho] + \int V_{ne}(r) \rho(r) dr \\
     &\equiv F[\rho] + \int V_{ne}(r) \rho(r) dr
 
-変分原理によれば、基底状態の密度分布関数 :math:`\rho(r)` は :math:`E[\rho]` を最小にする。
+変分原理によれば、基底状態の密度分布関数 :math:`\rho(r)` は最小の :math:`E[\rho]` を与える。
 
 拘束条件
 
