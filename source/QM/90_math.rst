@@ -3,6 +3,98 @@
 =============================
 
 
+平均
+=============================
+
+相加平均
+-----------------------------
+
+.. math::
+
+    \frac{a+b}{2}
+
+相乗平均
+-----------------------------
+
+.. math::
+
+    \sqrt{ab}
+
+2乗平均平方根
+-----------------------------
+
+.. math::
+
+    \sqrt{\frac{a^{2} + b^{2}}{2}}
+
+調和平均
+-----------------------------
+
+.. math::
+
+    \frac{2ab}{a+b}
+
+不等式
+-----------------------------
+
+.. math::
+
+    \sqrt{\frac{a^{2} + b^{2}}{2}} \geq \frac{a+b}{2} \geq \sqrt{ab} \geq \frac{2ab}{a+b}
+
+
+:math:`\sum` 公式
+=============================
+
+.. math::
+
+    \sum_{k=1}^{n} a &= an
+
+    \sum_{k=1}^{n} k &= \frac{n(n+1)}{2}
+
+    \sum_{k=1}^{n} k^{2} &= \frac{n(n+1)(2n+1)}{6}
+
+    \sum_{k=1}^{n} k^{3} &= \left\{ \frac{n(n+1)}{2} \right\}^{2}
+
+    \sum_{k=1}^{n} ar^{k-1} &= \frac{a(r^{n} -1)}{r-1}
+
+
+三角関数
+=============================
+
+加法定理
+-----------------------------
+
+.. math::
+
+    \sin(\alpha \pm \beta) = \sin \alpha \cos \beta \pm \cos \alpha  \sin \beta
+
+.. math::
+
+    \cos(\alpha \pm \beta) = \cos \alpha \cos \beta \mp \sin \alpha \sin \beta
+
+.. math::
+
+    \tan(\alpha \pm \beta) = \frac{\tan \alpha \pm \tan \beta}{1 \mp \tan \alpha \tan \beta}
+
+
+積和の公式
+-----------------------------
+
+.. math::
+
+    \sin\alpha \cos \beta = \frac{1}{2} \left\{ \sin(\alpha + \beta) + \sin(\alpha - \beta) \right\}
+
+
+.. math::
+
+    \cos\alpha \cos \beta = \frac{1}{2} \left\{ \cos(\alpha + \beta) + \cos(\alpha - \beta) \right\}
+
+
+.. math::
+
+    \sin\alpha \sin \beta = -\frac{1}{2} \left\{ \cos(\alpha + \beta) - \cos(\alpha - \beta) \right\}
+
+
 Taylor級数
 =============================
 
@@ -161,3 +253,162 @@ Legendre陪関数
     Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{ 2i \phi}
 
     Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{-2i \phi}
+
+
+オイラーの公式 (Euler's Formula)
+==================================
+
+.. math::
+
+    e^{i \theta} = \cos{\theta} + i \sin{\theta}
+
+オイラーの等式 (Euler's identity)
+----------------------------------
+
+オイラーの公式における :math:`\theta = \pi` の特殊バージョン。
+
+.. math::
+
+    e^{i \pi} = \cos{\pi} + i \sin{\pi} = -1 
+
+    e^{i \pi} + 1 = 0
+
+
+
+フーリエ変換
+=============================
+
+
+.. math::
+
+    F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i \omega t} dt
+
+:math:`f(t)` に :math:`e^{-i \omega t}` をかけて
+:math:`(-\infty, +\infty)` の範囲で時間積分すると、
+角周波数 :math:`\omega` の関数 :math:`f(\omega)` が得られる。
+
+
+フーリエ級数展開
+-----------------------------
+
+- 元の関数が周期関数の場合: フーリエ級数展開
+- 元の関数が非周期関数の場合: フーリエ変換
+
+
+関数の内積
+------------------------------
+
+.. math::
+
+    \int_{-\infty}^{\infty} f(x) g(x)
+
+ベクトルの内積と同様に、
+:math:`x` における関数の積 :math:`f(x) g(x)` の和を全領域で取ったものと考える。
+
+
+三角関数(正弦波)の内積の直交性
+------------------------------
+
+.. math::
+
+    & \int_{-\pi}^{\pi} \sin(ax) \sin(bx) dx \\
+    &= \int_{-\pi}^{\pi} \frac{\cos(a-b)x - \cos(a+b)x}{2} dx \\
+    &= \frac{1}{2} \left[ \frac{1}{a-b} \sin(a-b)x + \frac{1}{a+b}\sin(a+b)x \right]_{- \pi}^{\pi}
+
+ここで三角関数の積和の公式を用いた。
+
+:math:`a = b` のとき、同じ三角関数の内積になる(第1項の分母が0になる)。
+
+したがって :math:`a \ne b` のとき、
+:math:`\int_{-\pi}^{\pi} \sin(ax) sin(bx) dx` は 0になる。
+つまり、角周波数の異なる三角関数同士は直交する。
+
+
+オイラーの公式によるフーリエ級数展開の簡略化
+--------------------------------------------
+
+.. math::
+
+    f(t) = a_{0} + \sum_{\omega=1}^{\infty} \left\{ a_{\omega} \cos(\omega t) + b_{\omega} \sin(\omega t) \right\}
+
+オイラーの公式より
+
+.. math::
+
+    e^{i \omega t} = \cos(\omega t) + i \sin(\omega t)
+
+.. math::
+
+    e^{- i \omega t} = \cos(\omega t) - i \sin(\omega t)
+
+2式を連立すると
+
+.. math::
+
+    \cos(\omega t) = \frac{1}{2} \left( e^{i \omega t} + e^{-i \omega t} \right)
+
+.. math::
+
+    \sin(\omega t) = \frac{1}{2i}\left( e^{i \omega t} - e^{-i \omega t} \right)
+
+したがって、フーリエ級数展開の式は
+
+.. math::
+
+    f(t) &= a_{0} + \sum_{\omega=1}^{\infty} \left\{ a_{\omega} \frac{e^{i \omega t} + e^{-i \omega t}}{2} + b_{\omega} \frac{e^{i \omega t} - e^{-i \omega t}}{2i} \right\} \\
+    &= a_{0} + \sum_{\omega=1}^{\infty} \left\{ \frac{a_{\omega} - ib_{\omega}}{2} e^{i \omega t} \right\} + \sum_{\omega=1}^{\infty} \left\{ \frac{a_{\omega} + ib_{\omega}}{2} e^{-i \omega t} \right\}
+
+ここで
+
+.. math::
+
+    \sum_{\omega=1}^{\infty} \left\{ \frac{a_{\omega} + ib_{\omega}}{2} e^{-i \omega t} \right\} = \sum_{\omega=-\infty}^{-1} \left\{ \frac{a_{\omega} + ib_{\omega}}{2} e^{i \omega t} \right\}
+
+また、 :math:`e^{0} = 1` より
+
+.. math::
+
+    f(t) = a_{0} e^{i0t} + \sum_{\omega=1}^{\infty} \left\{ \frac{a_{\omega} - ib_{\omega}}{2} e^{i \omega t} \right\} + \sum_{\omega=-\infty}^{-1} \left\{ \frac{a_{\omega} + ib_{\omega}}{2} e^{i \omega t} \right\}
+
+となる。したがって
+
+.. math::
+
+    f(t) = \sum_{\omega=-\infty}^{\infty} \left\{ F_{\omega} e^{i \omega t} \right\}
+
+
+フーリエ係数
+--------------------
+
+フーリエ係数 :math:`F_{\omega}` は :math:`f(t)` と :math:`e^{i \omega t}` の内積(複素関数の場合は共役で内積をとる)を求めれば良い。
+
+.. math::
+
+    F_{\omega} = \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
+
+これは :math:`\omega` の関数ともいえるので
+
+.. math::
+
+    F(\omega) = \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
+
+周期性がない場合は全領域で積分しないといけないので、
+
+.. math::
+
+    F(\omega) = \int_{-\infty}^{\infty} f(t) \cdot e^{-i\omega t} dt
+
+参考
+-----------------------------
+
+- https://www.yukisako.xyz/entry/fourier-transform
+
+
+
+ラプラス変換
+=============================
+
+時間 :math:`t` の関数 :math:`f(t)` と複素数 :math:`s` の関数 :math:`F(s)` の間の変換。
+時間 :math:`t` で扱うのが難しかった微分積分などを簡単に処理できる。
+
+- https://www.yukisako.xyz/entry/laplace

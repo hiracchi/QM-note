@@ -29,6 +29,7 @@
    :numbered:
 
    QM/*
+   QC/*
    sample
 
 
