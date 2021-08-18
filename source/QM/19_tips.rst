@@ -9,7 +9,8 @@ the orthonormality of the MOs
 
     \pmb{C}^{\dagger} \pmb{S} \pmb{C} = \pmb{I}
 
-.. 導出
+
+- 導出
 
 .. math::
 
@@ -89,7 +90,7 @@ Idempotency
 
 
 
-Dirac commutator/SCF condition Commutator [ref:commutator]_
+Dirac commutator/SCF condition Commutator 
 =============================================================
 
 .. math::
@@ -97,7 +98,7 @@ Dirac commutator/SCF condition Commutator [ref:commutator]_
     \pmb{F} \pmb{P} \pmb{S} - \pmb{S} \pmb{P} \pmb{F} = \pmb{0}
 
 
-- 導出
+- 導出 [ref:commutator]_
 
 Hartree-Fock-Roothaan(Kohn-Sham-Roothaan)方程式とその共役を考える。
 :math:`C^{occ.}` はLCAO係数行列のうち、占有軌道のみのLCAO係数行列である。
