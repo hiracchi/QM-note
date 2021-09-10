@@ -47,7 +47,8 @@ Kohn-Shamスキームでは、 :math:`E[\rho]` は以下のように求められ
 
     [-frac{1}{2} \nabla^{2} + \nu_{n}(\boldsymbol{r}) + \int{\frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r}-\boldsymbol{r}'|}}d\boldsymbol{r}' + \nu_{XC \sigma}(\boldsymbol(r)) + \sum_{k}^{m}{V_{k} w_{k}^{\sigma}(\boldsymbol{r})} ] \phi_{i \sigma} = \epsilon_{i \sigma} \phi_{i \sigma}
 
-式 は:eq:`eq4` は 式 :eq:`1` とともに解くことにより、 :math:`V_{k}` および :math:`\phi_{i}` が得られる。
+
+式 は :eq:`eq4` は 式 :eq:`eq1` とともに解くことにより、 :math:`V_{k}` および :math:`\phi_{i}` が得られる。
 
 
 参考文献

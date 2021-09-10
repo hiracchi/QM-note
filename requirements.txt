@@ -6,4 +6,5 @@ sphinxcontrib-actdiag
 sphinx-rtd-theme
 
 jupyter
+pandoc
 flake8
