@@ -1,10 +1,13 @@
 # Minimal makefile for Sphinx documentation
 #
 
+CMD_PREFIX = docker run -it --rm --volume "${PWD}:/work" ghcr.io/hiracchi/doctools
+
 # You can set these variables from the command line, and also
 # from the environment for the first two.
 SPHINXOPTS    ?=
-SPHINXBUILD   ?= sphinx-build
+SPHINXBUILD   ?= $(CMD_PREFIX) sphinx-build
+SPHINXAUTOBUILD   ?= $(CMD_PREFIX) sphinx-autobuild
 SOURCEDIR     = source
 BUILDDIR      = build
 
@@ -20,4 +23,4 @@ help:
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
 livereload:
-	sphinx-autobuild -b html $(ALLSPHINXOPTS) "$(SOURCEDIR)" $(BUILDDIR)/html
+	@$(SPHINXAUTOBUILD) -b html $(ALLSPHINXOPTS) "$(SOURCEDIR)" $(BUILDDIR)/html
