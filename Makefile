@@ -1,7 +1,6 @@
 # Minimal makefile for Sphinx documentation
 #
-
-CMD_PREFIX = docker run -it --rm --volume "${PWD}:/work" ghcr.io/hiracchi/doctools
+# CMD_PREFIX = docker run -it --rm --volume "${PWD}:/work" -p 8000:8000 ghcr.io/hiracchi/docker-doctools
 
 # You can set these variables from the command line, and also
 # from the environment for the first two.

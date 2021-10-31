@@ -301,6 +301,9 @@ grid法でのFock行列要素
     double v = coef1_A * aoi * aoj;
 
 
+:math:`aoi` は あるgrid上における :math:`i` 番目の原子軌道(AO) の値。
+係数行列は含まない(分子軌道(MO)ではない)。
+
 
 - GGA部
 
