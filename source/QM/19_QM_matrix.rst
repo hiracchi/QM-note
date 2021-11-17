@@ -107,3 +107,127 @@ https://risalc.info/src/Hermitian-matrix.html
 
 https://risalc.info/src/unitary-Hermite-exponential.html
 
+
+証明
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+:math:`U` を :math:`n \times n` のユニタリ行列とする。
+すなわち :math:`U` は
+
+.. math::
+
+    U^{\dagger} U = U U^{\dagger} = I
+
+
+を満たす :math:`n` 次正方行列とする。
+
+この定義の
+
+.. math::
+
+    U^{\dagger} U = U U^{\dagger} 
+
+より、正則行列である。
+
+一般に正則行列はユニタリ行列によって対角化可能である。
+したがって :math:`U` には
+
+.. math::
+
+    V^{\dagger} U V = \Lambda
+
+を満たすユニタリ行列 :math:`V` と対角行列 :math:`\Lambda` が存在する。
+
+また、一般的に対角化された行列の対角成分はその行列の固有値に等しい。
+したがって :math:`U` の固有値を :math:`\lambda_{1} \cdots \lambda_{n}` とすると、
+:math:`\Lambda` は
+
+.. math::
+
+    \Lambda = 
+    \begin{pmatrix}
+    \lambda_{1}      & 0                & \cdots & 0 \\
+    0                & \lambda_{2}      & \cdots & 0 \\
+    \vdots           & \vdots           & \ddots & \vdots \\
+    0                & 0                & \cdots & \lambda_{n} \\
+    \end{pmatrix}
+
+
+ところで、:math:`U` がユニタリ行列であることから、固有値 :math:`\lambda_{j}` は大きさ1の複素数である。
+そこで各固有値を
+
+.. math::
+
+    \lambda_{j} = e^{i \theta_{j}}
+
+
+と表すと (:math:`j = 1,2,\cdots,n` )、 :math:`\Lambda` は
+
+.. math::
+
+    \Lambda = 
+    \begin{pmatrix}
+    e^{i \theta_{1}} & 0                & \cdots & 0 \\
+    0                & e^{i \theta_{2}} & \cdots & 0 \\
+    \vdots           & \vdots           & \ddots & \vdots \\
+    0                & 0                & \cdots & e^{i \theta_{n}} \\
+    \end{pmatrix}
+
+
+と表すことができる。よって
+
+.. math::
+
+    V^{\dagger} U V =
+    \begin{pmatrix}
+    e^{i \theta_{1}} & 0                & \cdots & 0 \\
+    0                & e^{i \theta_{2}} & \cdots & 0 \\
+    \vdots           & \vdots           & \ddots & \vdots \\
+    0                & 0                & \cdots & e^{i \theta_{n}} \\
+    \end{pmatrix}
+
+が成り立つ。
+:math:`e^{i \theta_{j}}` はテーラー展開すると
+
+.. math::
+
+    e^{i \theta_{j}} = \sum_{k=0}^{\infty}{\frac{1}{k!} \left( i \theta_{j} \right)^{k}}
+
+となる。
+したがって、
+
+.. math::
+
+    \begin{split}
+    & V^{\dagger} U V \\
+    &=
+    \begin{pmatrix}
+    \sum_{k=0}^{\infty}{\frac{1}{k!} \left( i \theta_{1} \right)^{k}} & 0                                                               & \cdots & 0 \\
+    0                                                               & \sum_{k=0}^{\inf}{\frac{1}{k!} \left( i \theta_{2} \right)^{k}} & \cdots & 0 \\
+    \vdots                                                          & \vdots                                                          & \ddots & \vdots \\
+    0                                                               & 0                                                               & \cdots & \sum_{k=0}^{\inf}{\frac{1}{k!} \left( i \theta_{n} \right)^{k}} \\
+    \end{pmatrix} 
+    \\
+    &= \sum_{k=0}^{\infty} {\frac{i^{k}}{k!}}
+    \begin{pmatrix}
+    \theta_{1}^{k} & 0              & \cdots & 0 \\
+    0              & \theta_{2}^{k} & \cdots & 0 \\
+    \vdots         & \vdots         & \ddots & \vdots \\
+    0              & 0              & \cdots & \theta_{n}^{k} \\
+    \end{pmatrix} 
+    \end{split}
+
+
+となる。
+対称行列 :math:`Theta` を
+
+.. math::
+
+    \Theta = 
+    \begin{pmatrix}
+    \theta_{1} & 0          & \cdots & 0 \\
+    0          & \theta_{2} & \cdots & 0 \\
+    \vdots     & \vdots     & \ddots & \vdots \\
+    0          & 0          & \cdots & \theta_{n} \\
+    \end{pmatrix}
+
