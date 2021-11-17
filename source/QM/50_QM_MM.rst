@@ -49,5 +49,5 @@ Morokumaらが開発したQM/MM法の発展形である [ref:Svensson]_ 。
 参考文献
 =============================
 
-.. [ref:Field] M.J. Field, P.A. Bash, M. Karplus, "A combined quantum mechanical and molecular mechanical potential for molecular dynamics simulations", J. Comput. Chem., 11, 700-733 (1990); https://doi.org/10.1002/jcc.540110605
+.. [ref:Field] M.J. Field, P.A. Bash, M. Karplus, "A combined quantum mechanical and molecular mechanical potential for molecular dynamics simulations", J. Comput. Chem., 11(6), 700-733 (1990); https://doi.org/10.1002/jcc.540110605
 .. [ref:Svensson] M. Svensson, S. Humbel, R.D.J. Froese, T. Matsubara, S. Sieber, K. Morokuma, "ONIOM:  A Multilayered Integrated MO + MM Method for Geometry Optimizations and Single Point Energy Predictions. A Test for Diels−Alder Reactions and Pt(P(t-Bu)3)2 + H2 Oxidative Addition", J. Phys. Chem., 100, 19357–19363 (1996); https://doi.org/10.1021/jp962071j

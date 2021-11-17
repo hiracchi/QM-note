@@ -5,10 +5,10 @@ QCLO法
 擬カノニカル局在化軌道(quasi-canonical localized orbital; QCLO)
 ================================================================
 
-擬カノニカル局在化軌道(QCLO) [ref:Kashiwagi]_ は分子内の任意の軌道空間(フラグメント)内に局在化しつつ、
+擬カノニカル局在化軌道(QCLO) [ref:Kashiwagi1]_ は分子内の任意の軌道空間(フラグメント)内に局在化しつつ、
 フラグメント内ではカノニカルな性質を持つ局在化軌道である。
 
-QCLO法は、このQCLOを利用して大規模分子の初期値を作成する方法である。
+QCLO法は、このQCLOを利用して大規模分子の初期値を作成する方法である [ref:Nishino]_ [ref:Inaba1]_ [ref:Inaba2]_。
 QCLO法による大規模分子の初期波動関数を作成は以下の手順でおこなう。
 まず、サブユニット分子(QCLO法ではフレーム分子とよぶ)の正準分子軌道計算を行う。
 サブユニットの正準分子軌道が得られたら、局在化軌道を求める。
@@ -22,7 +22,7 @@ QCLO作成法
 ===================
 
 あるフラグメントにおけるQCLOを求めるには、まずそのフラグメントに属する局在化軌道 :math:`{\bf{C}}^{AO}_{LO}` を選び出す。
-局在化軌道の計算には以下に示す電子数局在化法 [ref:Pipek]_ が用いられる。
+局在化軌道の計算には以下に示す電子数局在化法などが用いられる。
 この局在化軌道を用いてフレーム分子全体のKohn-Sham(Fock)行列を線形変換すると、
 フラグメントのKohn-Sham(Fock)行列 :math:`{\bf{F}}^{LO}` が得られる。
 
@@ -156,10 +156,10 @@ Gが最大になる :math:`\gamma` を探し出す。
 参考文献
 ===================
 
-.. [ref:Kashiwagi] H. Kashiwagi,H. Iwai, K. Tokieda, M. Era,T. Sumita, T. Yoshihiro F. Sato, "Convergence process with quasi-canonical localized orbital in all-electron SCF calculation on proteins", Mol. Phys., 101, 81-86, (2002); https://doi.org/10.1080/0026897021000026854
-.. [ref:Pipek] J. Pipek, P.G. Mezey, "A fast intrinsic localization procedure applicable for ab initio and semiempirical linear combination of atomic orbital wave functions", J. Chem. Phys., 90, 4916 (1989); https://doi.org/10.1063/1.456588
-.. [ref:Nishino] N. Nishino-Uemura, T. Hirano, F. Sato, "Study of the quasicanonical localized orbital method based on protein structures", J. Chem. Phys. 127, 184106 (2007); https://doi.org/10.1063/1.2786998
-.. [ref:Inaba1] T. Inaba, S. Tahara, N. Nisikawa, H. Kashiwagi, F. Sato, "All-electron density functional calculation on insulin with quasi-canonical localized orbitals", J. Comput. Chem., 26, 987-993 (2005); https://doi.org/10.1002/jcc.20239
-.. [ref:Inaba2] T. Inaba, N. Tsunekawa, T. Hirano, T. Yoshihiro, H. Kashiwagi, F. Sato, Chem. Phy. Lett., 434, 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
+.. [ref:Kashiwagi1] H. Kashiwagi, H. Iwai, K. Tokieda, M. Era, T. Sumita, T. Yoshihiro F. Sato, "Convergence process with quasi-canonical localized orbital in all-electron SCF calculation on proteins", Mol. Phys., 101(1-2), 81-86, (2002); https://doi.org/10.1080/0026897021000026854
+.. [ref:Pipek] J. Pipek, P.G. Mezey, "A fast intrinsic localization procedure applicable for ab initio and semiempirical linear combination of atomic orbital wave functions", J. Chem. Phys., 90(9), 4916-4926 (1989); https://doi.org/10.1063/1.456588
+.. [ref:Nishino] N. Nishino-Uemura, T. Hirano, F. Sato, "Study of the quasicanonical localized orbital method based on protein structures", J. Chem. Phys. 127(18), 184106 (2007); https://doi.org/10.1063/1.2786998
+.. [ref:Inaba1] T. Inaba, S. Tahara, N. Nisikawa, H. Kashiwagi, F. Sato, "All-electron density functional calculation on insulin with quasi-canonical localized orbitals", J. Comput. Chem., 26(10), 987-993 (2005); https://doi.org/10.1002/jcc.20239
+.. [ref:Inaba2] T. Inaba, N. Tsunekawa, T. Hirano, T. Yoshihiro, H. Kashiwagi, F. Sato, "Density functional calculation of the electronic structure on insulin hexamer", Chem. Phy. Lett., 434(4-6), 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
 
 

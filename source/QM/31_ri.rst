@@ -146,4 +146,4 @@ Kohn-Sham行列の交換項は次のようにあらわされる。
 参考文献
 =============================
 
-.. [ref:dunlap] B.I. Dunlap, J.W.D. Connolly, J.R. Sabin, J. Chem. Phys., 71, 3396 (1979)
+.. [ref:dunlap] B.I. Dunlap, J.W.D. Connolly, J.R. Sabin, "On some approximations in applications of Xα theory", J. Chem. Phys., 71(8), 3396-3402 (1979)

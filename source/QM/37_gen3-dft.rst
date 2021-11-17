@@ -227,4 +227,4 @@ Chokeskyベクトル :math:`\pmb{L}^{ovp}` を用いると
 参考文献
 =============================
 
-.. [ref:Hirano] T. Hirano, F. Sato, "A third-generation density-functional-theory-based method for calculating canonical molecular orbitals of large molecules", Phys. Chem. Chem. Phys., 16, 14496-14503 (2014); https://doi.org/10.1039/C3CP55514C
+.. [ref:Hirano] T. Hirano, F. Sato, "A third-generation density-functional-theory-based method for calculating canonical molecular orbitals of large molecules", Phys. Chem. Chem. Phys., 16(28), 14496-14503 (2014); https://doi.org/10.1039/C3CP55514C

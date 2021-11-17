@@ -3,7 +3,7 @@ Fragment Molecular Orbital (FMO)法
 ===================================
 
 FMO法は巨大系を小さなフラグメントに分割し、
-並列計算することで全系のエネルギーおよびフラグメント間の相互作用を求める方法である [ref:Kitaura1]_ [ref:Kitaura2]_ [ref:Nakano1]_ [ref:Fedrov1]_ [ref:Tanaka]_ 。
+並列計算することで全系のエネルギーおよびフラグメント間の相互作用を求める方法である [ref:Kitaura1]_ [ref:Kitaura2]_ [ref:Nakano1]_ [ref:Fedrov1]_ [ref:Tanaka1]_ 。
 FMO2法では、46残基のcrambinの全エネルギーの精度が 1 kcal/mol 以下の精度で得られることが報告されている [ref:Nakano2]_ 。
 
 
@@ -82,7 +82,7 @@ Fock行列は以下のようにあらわされる。
 :math:`H^{\lambda}` の第3項における :math:`|\theta_{i} \rangle \langle \theta_{i}|` は
 フラグメント分割処理に必要な軌道を抜き出す射影演算子である。
 
-FMO2法をさらに発展させたFMO3、FMO4については [ref:Nakano3]_ を参照のこと。
+FMO2法をさらに発展させたFMO3法、FMO4法 [ref:Nakano3]_ も開発されている。
 
 
 IFIE
@@ -180,12 +180,12 @@ dimer-es近似
 参考文献
 =============================
 
-.. [ref:Kitaura1] K. Kitaura, T. Sawai, T. Asada, T. Nakano, M. Uebayasi, "Pair interaction molecular orbital method: an approximate computational method for molecular interactions", Chem. Phys. Lett., 312, 319 (1999); https://doi.org/10.1016/S0009-2614(99)00937-9
-.. [ref:Kitaura2] K. Kitaura, E. Ikeo, T. Asada, T. Nakano, M. Uebayasi, "Fragment molecular orbital method: an approximate computational method for large molecules", Chem. Phys. Lett., 313, 701 (1999); https://doi.org/10.1016/S0009-2614(99)00874-X
-.. [ref:Nakano1] T. Nakano, T. Kaminuma, T. Sato, Y. Akiyama, M. Uebayasi, K. Kitaura, Chem. Phys. Lett., 318, 614 (2000); https://doi.org/10.1016/S0009-2614(00)00070-1
-.. [ref:Fedrov1] D.G. Fedrov, T. Nagata, K. Kitaura, Phys. Chem. Chem. Phys., 14, 7562 (2012); https://doi.org/10.1039/C2CP23784A
-.. [ref:Tanaka] S. Tanaka, Y. Mochizuki, Y. Komeiji, Y. Okiyama, K. Fukuzawa, Phys. Chem. Chem. Phys., 16, 10310 (2014); https://doi.org/10.1039/C4CP00316K
-.. [ref:Nakano2] T. Nakano, T. Kaminuma, T. Sato, K. Fukuzawa, Y. Akiyama, M. Uebayasi, K. Kitaura, "Fragment molecular orbital method: use of approximate electrostatic potential", Chem. Phys. Lett., 351, 475-480 (2002); https://doi.org/10.1016/S0009-2614(01)01416-6
+.. [ref:Kitaura1] K. Kitaura, T. Sawai, T. Asada, T. Nakano, M. Uebayasi, "Pair interaction molecular orbital method: an approximate computational method for molecular interactions", Chem. Phys. Lett., 312(2-4), 319-324 (1999); https://doi.org/10.1016/S0009-2614(99)00937-9
+.. [ref:Kitaura2] K. Kitaura, E. Ikeo, T. Asada, T. Nakano, M. Uebayasi, "Fragment molecular orbital method: an approximate computational method for large molecules", Chem. Phys. Lett., 313(3-4), 701-706 (1999); https://doi.org/10.1016/S0009-2614(99)00874-X
+.. [ref:Nakano1] T. Nakano, T. Kaminuma, T. Sato, Y. Akiyama, M. Uebayasi, K. Kitaura, "Fragment molecular orbital method: application to polypeptides", Chem. Phys. Lett., 318(6), 614-618 (2000); https://doi.org/10.1016/S0009-2614(00)00070-1
+.. [ref:Fedrov1] D.G. Fedrov, T. Nagata, K. Kitaura, "Exploring chemistry with the fragment molecular orbital method", Phys. Chem. Chem. Phys., 14(21), 7562-7577 (2012); https://doi.org/10.1039/C2CP23784A
+.. [ref:Tanaka1] S. Tanaka, Y. Mochizuki, Y. Komeiji, Y. Okiyama, K. Fukuzawa, "Electron-correlated fragment-molecular-orbital calculations for biomolecular and nano systems", Phys. Chem. Chem. Phys., 16(22), 10310-10344 (2014); https://doi.org/10.1039/C4CP00316K
+.. [ref:Nakano2] T. Nakano, T. Kaminuma, T. Sato, K. Fukuzawa, Y. Akiyama, M. Uebayasi, K. Kitaura, "Fragment molecular orbital method: use of approximate electrostatic potential", Chem. Phys. Lett., 351(5-6), 475-480 (2002); https://doi.org/10.1016/S0009-2614(01)01416-6
 .. [ref:Fedrov2] D.G. Fedorov, K. Kitaura, "Pair interaction energy decomposition analysis", J. Comput. Chem., 28, 222-237 (2007); https://doi.org/10.1002/jcc.20496
 .. [ref:Nakano3] T. Nakano, Y. Mochizuki, K. Yamashita, C. Watanabeb, K. Fukuzawa, K. Segawa, Y. Okiyama, T. Tsukamoto, S. Tanaka, "Development of the four-body corrected fragment molecular orbital (FMO4) method", Chem. Phys. Lett., 523, 128-133 (2012); https://doi.org/10.1016/j.cplett.2011.12.004
 
