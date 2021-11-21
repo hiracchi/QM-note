@@ -6,7 +6,7 @@
 ========
 
 - QChem user manual
-https://manual.q-chem.com/5.4/
+  https://manual.q-chem.com/5.4/
 
 
 
