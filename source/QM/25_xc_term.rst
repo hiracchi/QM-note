@@ -44,7 +44,7 @@
 
 Kohn-Sham-Roothaan方程式において、
 局所密度近似(local density approximation; LDA)を含む密度勾配近似(generalized gradient approximation; GGA)の交換相関項は
-以下のように求められる [ref:Johnson]_。
+以下のように求められる [ref:Johnson1993]_。
 
 
 .. math::
@@ -82,7 +82,7 @@ grid法
     &\equiv \sum_{A}^{N_{atom}} I_{A}
 
 ここで :math:`w_{A}(\pmb{r})` は重み関数であり、
-原子核座標 :math:`\pmb{R}_{A}` から作られるVoronoi多面体 :math:`\Omega_{A}` で領域分割する [ref:Satoko]_。
+原子核座標 :math:`\pmb{R}_{A}` から作られるVoronoi多面体 :math:`\Omega_{A}` で領域分割する [ref:Satoko1984]_。
 
 .. math::
 
@@ -125,7 +125,7 @@ Voronoi多面体は以下のようにして作ることができる。
 このままでは、領域境界の重みが階段状になってしまうため
 連続性が失われ、計算精度に問題がある。
 
-そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:Becke]_ 。
+そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:Becke1988]_ 。
 
 .. math::
 
@@ -166,8 +166,8 @@ grid-free法
 AZ法
 ^^^^
 
-grid-free法はZhengとAlmlöfによって開発された [ref:Zheng1]_ [ref:Zheng2]_ 。
-その後、Glaesemannらにより、改良されている [ref:Glaesemann1]_ [ref:Glaesemann2]_ [ref:Glaesemann3]_。
+grid-free法はZhengとAlmlöfによって開発された [ref:Zheng1993]_ [ref:Zheng1996]_ 。
+その後、Glaesemannらにより、改良されている [ref:Glaesemann1998]_ [ref:Glaesemann1999]_ [ref:Glaesemann2000]_。
 まず、密度の表現行列 :math:`\pmb{M} \left[ \rho \right]` を考える。
 
 .. math::
@@ -222,7 +222,7 @@ AZ法の基底関数には、Roothaan方程式で使う基底関数が用いら�
 しかし、そのままではシミュレーション精度が悪いことがわかっている。
 そこで、密度の表現行列用に別の基底関数セットを用いることで
 シミュレーション精度を向上させる。
-2つの基底関数セットを利用する考え方は、dual-level DFT法 ([ref:Nakajima]_) の考え方である。
+2つの基底関数セットを利用する考え方は、dual-level DFT法 ([ref:Nakajima2006]_) の考え方である。
 
 .. math::
 
@@ -373,12 +373,12 @@ grid法でのエネルギー微分
 参考文献
 --------
 
-.. [ref:Johnson] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The preformance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
-.. [ref:Satoko] C. Satoko, "Force and virial formula in the linear combination of atomic orbitals Xα method and its application to oxygen chemisorption on the Al(111) and Mg(0001) surfaces", Phys. Rev. B, 30, 1754 (1984); https://doi.org/10.1103/PhysRevB.30.1754
-.. [ref:Becke] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88, 2547 (1988); https://doi.org/10.1063/1.454033
-.. [ref:Zheng1] Y.C. Zheng, J. Almlöf, "Density functionals without meshes and grids", Chem. Phys. Lett., 214, 397-401 (1993); https://doi.org/10.1016/0009-2614(93)85656-9
-.. [ref:Zheng2] Y.C. Zheng, J. Almlöf, "A grid-free DFT implementation of non-local functionals and analytical energy derivatives", J. Mol. Struct. (Theochem), 388, 277-284 (1996); https://doi.org/10.1016/S0166-1280(96)80040-6
-.. [ref:Glaesemann1] K.R. Glaesemann, M.S. Gordon, "Investigation of a grid-free density functional theory (DFT) approach", J. Chem. Phys., 108, 9959-9969 (1998); https://doi.org/10.1063/1.476494
-.. [ref:Glaesemann2] K.R. Glaesemann, M.S. Gordon, "Evaluation of gradient corrections in grid-free density functional theory", J. Chem. Phys. 110, 6580 (1999); https://doi.org/10.1063/1.478559
-.. [ref:Glaesemann3] K.R. Glaesemann, M.S. Gordon, "Auxiliary basis sets for grid-free density functional theory", J. Chem. Phys. 112, 10738 (2000); https://doi.org/10.1063/1.481763
-.. [ref:Nakajima] T. Nakajima, K. Hirao, "A dual-level approach to density-functional theory", J. Chem. Phys., 124, 184108 (2006); https://doi.org/10.1063/1.2198529
+.. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The preformance of a family of density functional methods", J. Chem. Phys., 98(7), 5612-5626 (1993); https://doi.org/10.1063/1.464906
+.. [ref:Satoko1984] C. Satoko, "Force and virial formula in the linear combination of atomic orbitals Xα method and its application to oxygen chemisorption on the Al(111) and Mg(0001) surfaces", Phys. Rev. B, 30(4), 1754-1764 (1984); https://doi.org/10.1103/PhysRevB.30.1754
+.. [ref:Becke1988] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88(4), 2547-2553 (1988); https://doi.org/10.1063/1.454033
+.. [ref:Zheng1993] Y.C. Zheng, J. Almlöf, "Density functionals without meshes and grids", Chem. Phys. Lett., 214(3-4), 397-401 (1993); https://doi.org/10.1016/0009-2614(93)85656-9
+.. [ref:Zheng1996] Y.C. Zheng, J. Almlöf, "A grid-free DFT implementation of non-local functionals and analytical energy derivatives", J. Mol. Struct. (Theochem), 388, 277-284 (1996); https://doi.org/10.1016/S0166-1280(96)80040-6
+.. [ref:Glaesemann1998] K.R. Glaesemann, M.S. Gordon, "Investigation of a grid-free density functional theory (DFT) approach", J. Chem. Phys., 108, 9959-9969 (1998); https://doi.org/10.1063/1.476494
+.. [ref:Glaesemann1999] K.R. Glaesemann, M.S. Gordon, "Evaluation of gradient corrections in grid-free density functional theory", J. Chem. Phys. 110, 6580 (1999); https://doi.org/10.1063/1.478559
+.. [ref:Glaesemann2000] K.R. Glaesemann, M.S. Gordon, "Auxiliary basis sets for grid-free density functional theory", J. Chem. Phys. 112, 10738 (2000); https://doi.org/10.1063/1.481763
+.. [ref:Nakajima2006] T. Nakajima, K. Hirao, "A dual-level approach to density-functional theory", J. Chem. Phys., 124, 184108 (2006); https://doi.org/10.1063/1.2198529

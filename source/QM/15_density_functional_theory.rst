@@ -171,7 +171,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
     E^{XC(LDA)}[\rho] = \int f\left[ \rho^{\alpha}(r), \rho^{\beta}(r) \right] dr
 
 つまり、交換相関エネルギー汎関数は局所的な電子密度のみで与えられる。
-交換エネルギー汎関数としては、Dirac-Slater交換エネルギー汎関数(S交換汎関数) [ref:Slater]_ が有名である。
+交換エネルギー汎関数としては、Dirac-Slater交換エネルギー汎関数(S交換汎関数) [ref:Slater1951]_ が有名である。
 
 .. math::
 
@@ -182,7 +182,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 ここで :math:`E^{P}(\rho)` 、 :math:`E^{F}(\rho)` はそれぞれ常磁性、強磁性の(交換相関)エネルギー汎関数をあらわす。
 
 
-一方、相関エネルギー汎関数としては Vosko-Wilk-Nausair 相関エネルギー汎関数(VWN相関汎関数) [ref:Vosko]_ が有名である。
+一方、相関エネルギー汎関数としては Vosko-Wilk-Nausair 相関エネルギー汎関数(VWN相関汎関数) [ref:Vosko1980]_ が有名である。
 
 .. math::
 
@@ -210,7 +210,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 シミュレーション精度を上げよう(補正しよう)とする試みである。
 
 
-交換相関エネルギー汎関数 :math:`E^{XC(GGA)}` は一般的に以下のように与えられる [ref:Johnson]_ 。
+交換相関エネルギー汎関数 :math:`E^{XC(GGA)}` は一般的に以下のように与えられる [ref:Johnson1993]_ 。
 
 .. math::
 
@@ -251,7 +251,7 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 
 と読み替える。
 
-GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88交換汎関数)がよく用いられている [ref:Becke1]_ 。
+GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88交換汎関数)がよく用いられている [ref:Becke1988]_ 。
 
 .. math::
 
@@ -273,7 +273,7 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
     g'^{B88}(x) = \frac{6b^{2}x^{2} \left\{  \frac{x}{\sqrt{x^{2}+1}} + \sinh^{-1} x \right\} -2bx\left( 1+6bx \sinh^{-1}x \right) } {\left( 1+6bx \sinh^{-1} x \right)^{2}}
 
-また、GGAの交換エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数) [ref:Lee]_ が広く用いられている。
+また、GGAの交換エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数) [ref:Lee1988]_ が広く用いられている。
 
 .. math::
 
@@ -353,7 +353,7 @@ LDAやGGAの交換相関エネルギー汎関数は、金属などの物性物�
 そこで、HOMO-LUMOギャップが過大評価されるHartree-Fock法の交換エネルギーをほどよく混ぜ合わせるアプローチ、
 すなわち交換エネルギーにKohn-Sham軌道を使って計算したHF交換エネルギーを混ぜるハイブリッド汎関数が開発された。
 
-B3LYPは :math:`A` 、 :math:`B` 、:math:`C` の3つの経験的パラメータを含むハイブリッド汎関数である [ref:Becke2]_ 。
+B3LYPは :math:`A` 、 :math:`B` 、:math:`C` の3つの経験的パラメータを含むハイブリッド汎関数である [ref:Becke1993]_ 。
 具体的には :math:`A=0.8, B=0.72, C=0.81` である。
 
 .. math::
@@ -382,10 +382,10 @@ meta-GGA
 
 参考文献
 =============================
-.. [ref:Slater] J.C. Slater, "A Simplification of the Hartree-Fock Method", Phys. Rev., 81, 385 (1951); https://doi.org/10.1103/PhysRev.81.385
-.. [ref:Vosko] S.H. Vosko, L. Wilk, M. Nusair, "Accurate spin-dependent electron liquid correlation energies for local spin density calculations: a critical analysis", Can. J. Phys., 58, 1200-1211 (1980); https://doi.org/10.1139/p80-159
-.. [ref:Johnson] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
-.. [ref:Becke1] A.D. Becke, "Density-functional exchange-energy approximation with correct asymptotic behavior", Phys. Rev. A, 38, 3098 (1988); https://doi.org/10.1103/PhysRevA.38.3098
-.. [ref:Lee] C. Lee, W. Yang, R.G. Parr, "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density", Phys. Rev. B, 37, 785 (1988); https://doi.org/10.1103/PhysRevB.37.785
-.. [ref:Becke2] A.D. Becke, "Density‐functional thermochemistry. III. The role of exact exchange", J. Chem. Phys. 98, 5648 (1993); https://doi.org/10.1063/1.464913
+.. [ref:Slater1951] J.C. Slater, "A Simplification of the Hartree-Fock Method", Phys. Rev., 81(3), 385-390 (1951); https://doi.org/10.1103/PhysRev.81.385
+.. [ref:Vosko1980] S.H. Vosko, L. Wilk, M. Nusair, "Accurate spin-dependent electron liquid correlation energies for local spin density calculations: a critical analysis", Can. J. Phys., 58(8), 1200-1211 (1980); https://doi.org/10.1139/p80-159
+.. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
+.. [ref:Becke1988] A.D. Becke, "Density-functional exchange-energy approximation with correct asymptotic behavior", Phys. Rev. A, 38(6), 3098-3100 (1988); https://doi.org/10.1103/PhysRevA.38.3098
+.. [ref:Lee1988] C. Lee, W. Yang, R.G. Parr, "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density", Phys. Rev. B, 37(2), 785-789 (1988); https://doi.org/10.1103/PhysRevB.37.785
+.. [ref:Becke1993] A.D. Becke, "Density‐functional thermochemistry. III. The role of exact exchange", J. Chem. Phys., 98(7), 5648-5652 (1993); https://doi.org/10.1063/1.464913
 

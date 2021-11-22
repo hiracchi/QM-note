@@ -1,12 +1,12 @@
-=============================
+=======================================================================
 分子積分
-=============================
+=======================================================================
 
 レビューは [ref:Reine]_ を参照。
 
 
 Gauss型関数と性質
-=============================
+=======================================================================
 
 .. math::
 
@@ -23,7 +23,7 @@ Gauss型関数と性質
 
 
 Gauss型関数の性質
------------------------------
+-----------------------------------------------------------------------
 
 2つのGauss型関数どうしの積は、以下のような新しいGauss型関数となる。
 
@@ -48,10 +48,10 @@ Gauss型関数の性質
 
 
 積分の種類
-=============================
+=======================================================================
 
 重なり積分
------------------------------
+-----------------------------------------------------------------------
 
 .. math::
 
@@ -59,7 +59,7 @@ Gauss型関数の性質
 
 
 運動エネルギー積分
------------------------------
+-----------------------------------------------------------------------
 
 .. math::
 
@@ -67,7 +67,7 @@ Gauss型関数の性質
 
 
 核引力積分
------------------------------
+-----------------------------------------------------------------------
 
 .. math::
 
@@ -75,7 +75,7 @@ Gauss型関数の性質
 
 
 2電子4中心反発積分
------------------------------
+-----------------------------------------------------------------------
 
 .. math::
 
@@ -83,10 +83,10 @@ Gauss型関数の性質
 
 
 積分計算方法
-=============================
+=======================================================================
 
 Obara-Saika法
------------------------------
+-----------------------------------------------------------------------
 
 分子積分の計算方法として様々な方法が知られているが、
 よく利用されている計算方法の一つはObara-Saika法 [ref:Obara1]_ [ref:Obara2]_ であり、
@@ -181,6 +181,10 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
     \pmb{W} = \frac{(\alpha+\beta) \pmb{P} + (\gamma+\delta) \pmb{Q}}{\alpha+\beta +\gamma+\delta}
 
 
+補助積分の計算
+-----------------------------------------------------------------------
+
+
 :math:`F_{m}(T)` は補助積分とよばれる。
 
 .. math::
@@ -190,8 +194,8 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
 補助積分は多数回よばれる(2電子積分の場合、形式上 :math:`N_{bf}^{4}` 回)ため、
 計算精度を保ちつつ高速に演算しなくてはならない。
-ここでは、 :math:`0 \leq T \leq T_{f}` の領域では4項のTaylor展開を、 :math:`T_{f} < T` の領域では漸近展開を用いて計算する方法を示す。
-:math:`T_{f}` の値には、 :math:`T_{f} = 2m+36` がよく用いられる [Ref:Head-Gordon]_ 。
+ここでは、 :math:`0 \leq T \leq T_{f}` の領域では4項のTaylor展開を、 :math:`T_{f} < T` の領域では漸近展開を用いて計算する方法 [ref:McMurchie1]_ を示す。
+:math:`T_{f}` の値には、 :math:`T_{f} = 2m+36` がよく用いられる [ref:Head-Gordon1]_ 。
 
 :math:`F_{m}(T)` の微分は次のとおりである。
 
@@ -327,10 +331,11 @@ occ-RI-K法
 .. [Ref:3] L. E. McMurchie and E. R. Davidson, J. Comput. Phys. 26, 218 (1978).
 .. [Ref:4] H. F. King and M. Dupuis, J. Comput. Phys. 21, 144 (1976).
 .. [Ref:5] M. Dupuis, J. Rys, and H. F. King, J. Chem. Phys. 65, 111(1976).
-.. [Ref:Head-Gordon] M. Head-Gordon. J. A. Pople, "A method for two‐electron Gaussian integral and integral derivative evaluation using recurrence relations", J. Chem. Phys. 89, 5777 (1988); https://doi.org/10.1063/1.455553
-.. [Ref:7] P. M. W. Gill, M. Head-Gordon, and J. A. Pople, J. Phys. Chem. 94, 5564 (1990).
-.. [ref:Obara1] S. Obara, A. Saika, "Efficient recursive computation of molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 84, 3963 (1986); https://doi.org/10.1063/1.450106
-.. [ref:Obara2] S. Obara, A. Saika, "General recurrence formulas for molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 89, 1540 (1988); https://doi.org/10.1063/1.455717
+.. [ref:McMurchie1] L.E. McMurchie, E.R. Davidson, "One- and two-electron integrals over cartesian gaussian functions", J. Comput. Phys., 26(2), 218-231 (1978); https://doi.org/10.1016/0021-9991(78)90092-X
+.. [ref:Head-Gordon1] M. Head-Gordon. J. A. Pople, "A method for two‐electron Gaussian integral and integral derivative evaluation using recurrence relations", J. Chem. Phys. 89(9), 5777-5786 (1988); https://doi.org/10.1063/1.455553
+.. [ref:7] P. M. W. Gill, M. Head-Gordon, and J. A. Pople, J. Phys. Chem. 94, 5564 (1990).
+.. [ref:Obara1] S. Obara, A. Saika, "Efficient recursive computation of molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 84(7), 3963-3974 (1986); https://doi.org/10.1063/1.450106
+.. [ref:Obara2] S. Obara, A. Saika, "General recurrence formulas for molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 89(3), 1540-1559 (1988); https://doi.org/10.1063/1.455717
 .. [ref:Gill1] P.M.W. Gill, M. Head-Gordon, J.A. Pople, "Efficient computation of two-electron - repulsion integrals and their nth-order derivatives using contracted Gaussian basis sets", J. Phys. Chem., 94, 14, 5564–5572 (1990); https://doi.org/10.1021/j100377a031
 .. [ref:Gill2] P.M.W. Gill, J.A. Pople, "The prism algorithm for two-electron integrals", Int. J. Quant. Chem., 40, 753-772 (1991); https://doi.org/10.1002/qua.560400605
 .. [ref:Gill3] P.M.W. Gill, A.T.B. Gilbert, T.R. Adams, "Rapid evaluation of two-center two-electron integrals", J. Comput. Chem., 21, 1505-1510 (2000); https://doi.org/10.1002/1096-987X(200012)21:16<1505::AID-JCC7>3.0.CO;2-4
