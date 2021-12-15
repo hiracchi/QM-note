@@ -1,6 +1,27 @@
 交換相関項
 ==========
 
+
+概説
+-----------------------------------------------------------------------
+密度汎関数法における交換相関汎関数の真の形はいまだにわかっていない。
+今のところ、電子密度やその勾配などをパラメータとした経験的な(heuristicsな)汎関数を利用している。
+それでも、摂動法(MP2など)やCC法などと比べると計算コストが低く、
+HF法にはない電子相関を取り込み、MP2法より少しシミュレーション精度の良い結果がえられるため、化学を理解するためには十分実用的であるというスタンスをとっている。
+
+- 手法はヤコブのハシゴに例えられる([ref:Sousa2007]_)。
+- 物理的に妥当かつ、パラメータの数が少数であればあるほど良いとされる。
+  - Rung 1: 局所電子密度近似(Local Density Approximation; LDA)。計算コストが低い。一様電子ガス近似＋スレーター交換汎関数で、誤差が大きいです。
+  - Rung 2: 一般化勾配近似(Generalized Gradient Approximation; GGA)。局所電子密度だけではなくその勾配もパラメータに入れる。B88LYPなどが有名。
+  - Rung 3: meta GGA。さらに二次の勾配や運動エネルギー密度を使って補正する。
+  - Rung 4: hybrid GGA/meta hybrid GGA。交換項として真の交換項(Hartree-Fock交換項)を混ぜる。B3LYPが有名。 wB97X-Vはhybrid GGA, wB97M-Vはmeta hybrid GGA。
+  - Rung 5は double-hybrid GGA, double-hybrid meta GGA。double-hybridはMP2の電子相関項を混ぜる。計算コストは当然MP2並みに増える。
+  - 一般にDFTは分散力(dispersion)やvan derr Waals力が弱いといわれる。これらはMP2で取り込まれる(過大評価?)と言われる。分散力は双極子-双極子相互作用などに起因する弱い力で、r^6で下がる。GrimmeのD3などが有名。
+
+
+実装
+-----------------------------------------------------------------------
+
 交換相関エネルギー :math:`E^{XC(GGA)}` は以下のように与えられる。
 
 .. math::
@@ -368,11 +389,15 @@ grid法でのエネルギー微分
     + coef_az * (dxdz * rao + dx * rdz);
 
 
+DeepMindによる交換相関項の作成 [ref:Kirkpatrick2021]_
+-----------------------------------------------------------------------
+
 
 
 参考文献
 --------
 
+.. [ref:Sousa2007] S.F. Sousa, P.A. Fernandes, M.J. Ramos, "General Performance of Density Functionals", J. Phys. Chem. A, 111, 42, 10439–10452 (2007); https://doi.org/10.1021/jp0734474
 .. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The preformance of a family of density functional methods", J. Chem. Phys., 98(7), 5612-5626 (1993); https://doi.org/10.1063/1.464906
 .. [ref:Satoko1984] C. Satoko, "Force and virial formula in the linear combination of atomic orbitals Xα method and its application to oxygen chemisorption on the Al(111) and Mg(0001) surfaces", Phys. Rev. B, 30(4), 1754-1764 (1984); https://doi.org/10.1103/PhysRevB.30.1754
 .. [ref:Becke1988] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88(4), 2547-2553 (1988); https://doi.org/10.1063/1.454033
@@ -382,3 +407,4 @@ grid法でのエネルギー微分
 .. [ref:Glaesemann1999] K.R. Glaesemann, M.S. Gordon, "Evaluation of gradient corrections in grid-free density functional theory", J. Chem. Phys. 110, 6580 (1999); https://doi.org/10.1063/1.478559
 .. [ref:Glaesemann2000] K.R. Glaesemann, M.S. Gordon, "Auxiliary basis sets for grid-free density functional theory", J. Chem. Phys. 112, 10738 (2000); https://doi.org/10.1063/1.481763
 .. [ref:Nakajima2006] T. Nakajima, K. Hirao, "A dual-level approach to density-functional theory", J. Chem. Phys., 124, 184108 (2006); https://doi.org/10.1063/1.2198529
+.. [ref:Kirkpatrick2021] J. Kirkpatrick, B. McMorrow, D.H.P. Turban, A.L. Gaunt,J.S. Spencer, A.G.D.G. Matthews, A.Obika, L.Thiry, M.Fortunato, D.Pfau, L.R. Castellanos, S.Petersen, A.W.R. Nelson, P. Kohli, P. Mori-Sánchez, D. Hassabis, A.J. Cohen, "Pushing the frontiers of density functionals by solving the fractional electron problem", Science, 374(6573), 1385-1389 (2021), https://doi.org/10.1126/science.abj6511
