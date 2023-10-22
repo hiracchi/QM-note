@@ -10,3 +10,13 @@ Landauの記号
 
 
 
+カハンの加算アルゴリズム (Kahan summation algorithm)
+================================================
+
+浮動小数点数の加算において、誤差を抑えるためのアルゴリズム。
+
+
+Kahan-Babuska
+-------------
+https://qiita.com/Nabetani/items/d64b39b6360c67a30e43
+
