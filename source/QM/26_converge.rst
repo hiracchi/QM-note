@@ -23,6 +23,8 @@ optimal damping algorithm (ODA) 法
 Anderson法
 ===============================================================================
 
+- D. Anderson, J. Assoc. Comp. Machinery, 12, 547 (1965) 10.1145/321296.321305
+
 .. math::
 
     \pmb{u}^{(n-1)} = \pmb{X}^{(n-1)} - \theta^{(n-1)} (\pmb{X}^{(n-2)} - \pmb{X}^{(n-1)})
