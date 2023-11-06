@@ -12,6 +12,14 @@ damping法
  
 
 
+optimal damping algorithm (ODA) 法
+==================================
+
+- E.Cancés, C.L.Bris, Int. J. Quant. Chem., 79, 82–90 (2000)
+- 10.1273/cbij.14.14
+
+
+
 DIIS法
 ======
 
