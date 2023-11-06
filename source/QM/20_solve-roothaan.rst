@@ -146,7 +146,7 @@ Kohn-Sham行列 :math:`F` を作る、入力としてのLCAO係数行列 :math:`
         "end" [shape = flowchart.terminator];
 
         "start" -> "calculate core Hamiltonian" -> "calculate and store ERIs" -> "setup density matrix"
-        -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integraion" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"
+        -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integration" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"
         -> "converged?";
         "converged?" -> "end" [label = "yes"];
         "converged?" -> "setup density matrix" [label = "no"];
