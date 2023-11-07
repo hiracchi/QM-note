@@ -13,11 +13,15 @@ damping法
 
 
 optimal damping algorithm (ODA) 法
-==================================
+===============================================================================
 
+エネルギーの式をdamping factor :math:`\lambda` における3次関数 :math:`f(\lambda)` で近似(fitting)して、
+ :math:`\lambda \in [0,1]` の範囲で :math:`f(\lambda)` が最小となる解をdamping factorとする方法。
+
+
+[x] E.Cancès, "Self-consistent field algorithms for Kohn– Sham models with fractional occupation numbers", J. Chem. Phys. 114, 10616 (2001); https://doi.org/10.1063/1.1373430
 - E.Cancés, C.L.Bris, Int. J. Quant. Chem., 79, 82–90 (2000)
 - 10.1273/cbij.14.14
-
 
 
 Anderson法
