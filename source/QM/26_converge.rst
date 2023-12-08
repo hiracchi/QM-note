@@ -211,7 +211,7 @@ DIIS法
 
 
 level shift法
-=============
+===============================================================================
 
 つぎのようなHartree-Fock(Kohn-Sham)方程式を考える。
 
@@ -236,6 +236,9 @@ level shift法
 
 となり、固有関数 :math:`|\phi_{i}\rangle` を変化させずにその軌道エネルギー :math:`\epsilon_{i}` を :math:`\beta_{i}` だけずらすことができる。
 :math:`\pmb{L}` をレベルシフト演算子、 :math:`\beta_{i}` をレベルシフト値とよぶ。
+
+
+R.Carbo, J.A.Hernandez, F.Sanz, Chem. Phys. Lett., 47, p.581 (1980).
 
 
 Pseudo-Fractional Occupation Number Method (pFON)
