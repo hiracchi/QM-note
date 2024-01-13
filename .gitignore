@@ -1,4 +1,6 @@
 .python-version
+.direnv/*
+.envrc
 .vscode/*
 
 build/*
