@@ -40,7 +40,7 @@
 
     \bar{x} &= \frac{1}{n} \sum_{i=1}^{n}{x_{i}}
 
-    s^{2} &= \frac{1}{n-1} \sum_{i=1}^{n-1}{ \left( x_{i} - \bar{x} \right)^{2}}
+    s^{2} &= \frac{1}{n-1} \sum_{i=1}^{n}{ \left( x_{i} - \bar{x} \right)^{2}}
 
 
 
@@ -70,7 +70,11 @@
 
 .. math::
 
-    \exp{\left( \frac{1}{n} \sum_{i=1}^{n}{x_{i}} \right)}
+    L(a, b) = \frac{a - b}{\ln a - \ln b} \qquad (a, b > 0, \ a \neq b)
+
+なお、 :math:`\exp{\left( \frac{1}{n} \sum_{i=1}^{n}{\ln x_{i}} \right)}` は相乗平均に等しい。
+
+
 
 
 
@@ -249,9 +253,9 @@ Logit
 
 .. math::
 
-    p(t) = \sum_{i=0}{n-1}{b_{i} {}_{n-1}C_{i} (1-t)^{n-i-1} t^{i}}
+    p(t) = \sum_{i=0}^{n-1}{b_{i} {}_{n-1}C_{i} (1-t)^{n-i-1} t^{i}}
 
-    \binom{n}{i} = {}_{n-1}C_{i} = \frac{n!}{i! (n-i)!}
+    {}_{n}C_{i} = \binom{n}{i} = \frac{n!}{i! (n-i)!}
 
 
 
@@ -271,9 +275,9 @@ cf. 台形公式
 
 .. math::
 
-    \gamma(n) &= (n-1)!
+    \Gamma(z) &= \int_{0}^{\infty}{t^{z-1} e^{-t}} dt, \quad (\Re z > 0)
 
-    &= \int_{0}^{\infty}{t^{z-1} e^{-t}} dt, \quad (\Re z > 0)
+    \Gamma(n) &= (n-1)! \quad (n = 1, 2, 3, \cdots)
 
 
 ここで :math:`\Re z` は複素数 :math:`z` の実部をあらわす。
@@ -284,7 +288,7 @@ Stirlingの近似
 
 .. math::
 
-    \gamma(z) \sim \sqrt{\frac{2 \pi}{z}}(\frac{z}{e})^{z}
+    \Gamma(z) \sim \sqrt{\frac{2 \pi}{z}}(\frac{z}{e})^{z}
 
 
 
@@ -295,7 +299,7 @@ Stirlingの近似
 
     B(x,y) &= \int_{0}^{1}{t^{x-1} (1-t)^{y-1}}dt, \quad (\Re x > 0, \Re y > 0)
 
-    &= \frac{\gamma(x) \gamma(y)}{\gamma(x+y)}
+    &= \frac{\Gamma(x) \Gamma(y)}{\Gamma(x+y)}
 
 
 ベータ分布
@@ -342,11 +346,11 @@ Stirlingの近似
 
 .. math::
 
-    d(x, y) = \sqrt{\sum_{i=1}^{n}{\frac{(x_{i} - y_{i})^{2}}{\sigma_{i}}}}
+    d(x, y) = \sqrt{\sum_{i=1}^{n}{\frac{(x_{i} - y_{i})^{2}}{\sigma_{i}^{2}}}}
 
 
 :math:`\sigma` は標準偏差。
-標準偏差で割るので、1つの次元(要素)が他に比べて非常に大きい場合に有効。
+分散(標準偏差の2乗)で割るので、1つの次元(要素)が他に比べて非常に大きい場合に有効。
 
 
 マンハッタン距離 (manhattan distance)
@@ -354,7 +358,7 @@ Stirlingの近似
 
 .. math::
 
-    d(x, y) = \sigma_{i=1}^{n}{|x_{i} - y_{i}|}
+    d(x, y) = \sum_{i=1}^{n}{|x_{i} - y_{i}|}
 
 
 
@@ -363,7 +367,7 @@ Stirlingの近似
 
 .. math:: 
 
-    d(x, y) = \sqrt{(x-y)^{T} \Sigma (x-y)}
+    d(x, y) = \sqrt{(x-y)^{T} \Sigma^{-1} (x-y)}
 
 
 :math:`\Sigma` は共分散行列。
@@ -498,7 +502,7 @@ Legendre陪関数
 
     P^{1}_{2}(x) &= 3x(1-x^{2})^{1/2} = 3 \cos \theta \sin \theta
 
-    P^{2}_{2}(x) &= 3x(1-x^{2})       = 3 \sin^{2} \theta
+    P^{2}_{2}(x) &= 3(1-x^{2})        = 3 \sin^{2} \theta
 
     P^{0}_{3}(x) &= \frac{1}{2}(5x^{3} -3x) = \frac{1}{2} (5 \cos^{3} \theta -3 \cos \theta)
 
@@ -506,7 +510,7 @@ Legendre陪関数
 
     P^{2}_{3}(x) &= 15x(1-x^{2}) = 15 \cos \theta \sin^{2} \theta
 
-    P^{3}_{3}(x) &= 15x(1-x^{2})^{3/2} = 15 \sin^{3} \theta
+    P^{3}_{3}(x) &= 15(1-x^{2})^{3/2}  = 15 \sin^{3} \theta
 
 
 
@@ -523,14 +527,14 @@ Legendre陪関数
 
 .. math::
 
-    \int_{0}^{\pi} d\theta \sin \theta \int_{0}^{2\pi} d\phi Y^{m}_{l}(\theta, \phi) \cdot Y^{k}_{n}(\theta, \phi) = \delta_{ln} \delta_{mk}
+    \int_{0}^{\pi} d\theta \sin \theta \int_{0}^{2\pi} d\phi Y^{m *}_{l}(\theta, \phi) Y^{k}_{n}(\theta, \phi) = \delta_{ln} \delta_{mk}
 
 
 .. math::
 
     Y^{ 0}_{0}  &= \left( \frac{ 1}{ 4\pi} \right)^{1/2}
 
-    Y^{ 0}_{1}  &= \left( \frac{ 3}{ 4\pi} \right)^{1/2}
+    Y^{ 0}_{1}  &= \left( \frac{ 3}{ 4\pi} \right)^{1/2} \cos \theta
 
     Y^{ 1}_{1}  &= \left( \frac{ 3}{ 8\pi} \right)^{1/2} \sin \theta e^{ i \phi}
 
@@ -544,7 +548,7 @@ Legendre陪関数
 
     Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{ 2i \phi}
 
-    Y^{ 2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{-2i \phi}
+    Y^{-2}_{2}  &= \left( \frac{15}{32\pi} \right)^{1/2} \sin^{2} \theta e^{-2i \phi}
 
 
 オイラーの公式 (Euler's Formula)
@@ -577,7 +581,7 @@ Legendre陪関数
 
 :math:`f(t)` に :math:`e^{-i \omega t}` をかけて
 :math:`(-\infty, +\infty)` の範囲で時間積分すると、
-角周波数 :math:`\omega` の関数 :math:`f(\omega)` が得られる。
+角周波数 :math:`\omega` の関数 :math:`F(\omega)` が得られる。
 
 
 フーリエ級数展開
@@ -605,13 +609,13 @@ Legendre陪関数
 
     & \int_{-\pi}^{\pi} \sin(ax) \sin(bx) dx \\
     &= \int_{-\pi}^{\pi} \frac{\cos(a-b)x - \cos(a+b)x}{2} dx \\
-    &= \frac{1}{2} \left[ \frac{1}{a-b} \sin(a-b)x + \frac{1}{a+b}\sin(a+b)x \right]_{- \pi}^{\pi}
+    &= \frac{1}{2} \left[ \frac{1}{a-b} \sin(a-b)x - \frac{1}{a+b}\sin(a+b)x \right]_{- \pi}^{\pi}
 
 ここで三角関数の積和の公式を用いた。
 
 :math:`a = b` のとき、同じ三角関数の内積になる(第1項の分母が0になる)。
 
-したがって :math:`a \ne b` のとき、
+したがって :math:`a, b` が整数で :math:`a \ne b` のとき、
 :math:`\int_{-\pi}^{\pi} \sin(ax) sin(bx) dx` は 0になる。
 つまり、角周波数の異なる三角関数同士は直交する。
 
@@ -676,13 +680,13 @@ Legendre陪関数
 
 .. math::
 
-    F_{\omega} = \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
+    F_{\omega} = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
 
 これは :math:`\omega` の関数ともいえるので
 
 .. math::
 
-    F(\omega) = \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
+    F(\omega) = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) \cdot e^{-i\omega t} dt
 
 周期性がない場合は全領域で積分しないといけないので、
 

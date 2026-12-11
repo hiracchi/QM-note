@@ -161,7 +161,7 @@ Zゲートは位相を反転させる。
 
     Z | 0 \rangle =   | 0 \rangle
 
-    Z | 0 \rangle = - | 1\rangle
+    Z | 1 \rangle = - | 1\rangle
 
 
 - Y ゲート

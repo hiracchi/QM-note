@@ -5,7 +5,7 @@
 最小2乗法
 ==============
 
-訓練出力 :math:`\pmb{y}` (p次元縦ベクトル) と
+訓練出力 :math:`\pmb{y}` (n次元縦ベクトル) と
 モデルの出力 :math:`\pmb{X}\pmb{q}` との
 2乗誤差 :math:`\pmb{J}_{LS} (\pmb{q})` を目的関数としてこれを最小とする係数 :math:`\hat{\pmb{q}}` を推定する回帰法である。
 2乗誤差が残差 :math:`\pmb{y} - \pmb{X}\pmb{q}` の :math:`\ell_{2}` ノルムであることから :math:`\ell_{2}` 損失最小化学習ともよばれる.
@@ -23,7 +23,7 @@
 
 .. math::
 
-    \frac{\partial \pmb{q}_{LS}}{\partial \pmb{q}} &= \frac{\partial \left\{ (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) \right\} }{\partial \pmb{q}} \\
+    \frac{\partial \pmb{J}_{LS}(\pmb{q})}{\partial \pmb{q}} &= \frac{\partial \left\{ (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) \right\} }{\partial \pmb{q}} \\
     &= 2 \left( \pmb{q}^{T} \pmb{X}^{T} \pmb{X} - \pmb{y}^{T} \pmb{X} \right) = 0
 
 したがって
@@ -55,7 +55,7 @@
 :math:`\lambda_{Ridge} (> 0)` は Ridgeパラメータとよばれ、
 最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` と正則化項 :math:`||\pmb{q}||^{2}` のバランスを取る。
 
-Ridge回帰の解 :math:`\hat{\pmb{R}}_{Ridge}` は最小2乗法と同様に目的関数 :math:`\pmb{J}_{Ridge}(\pmb{q})` を
+Ridge回帰の解 :math:`\hat{\pmb{q}}_{Ridge}` は最小2乗法と同様に目的関数 :math:`\pmb{J}_{Ridge}(\pmb{q})` を
 :math:`\pmb{q}` で偏微分することで解析的に得られる。
 
 .. math::
@@ -73,7 +73,7 @@ Ridge回帰の解 :math:`\hat{\pmb{R}}_{Ridge}` は最小2乗法と同様に目�
 
     \pmb{q}= (\pmb{X}^{T} \pmb{X} + \lambda_{Ridge} \pmb{I} )^{-1} \pmb{X}^{T} \pmb{y} 
 
-Ridge回帰の解 :math:`\hat{\pmb{R}}_{Ridge}` はRidgeパラメータ :math:`\lambda_{Ridge}` に影響される。
+Ridge回帰の解 :math:`\hat{\pmb{q}}_{Ridge}` はRidgeパラメータ :math:`\lambda_{Ridge}` に影響される。
 Ridgeパラメータ :math:`\lambda_{Ridge}` は一意に決まらないので、
 Ridge 回帰を用いる場合には、目的に適切なRidge パラメータ :math:`\lambda_{Ridge}` を決めることが重要である。
 
@@ -100,11 +100,11 @@ Lasso回帰の解を効率よく求めるアルゴリズム [ref:LASSO]_ が開�
 
 .. math::
 
-    \frac{q_{j}^{2}}{2 c_{j}} + \frac{c_{j}}{2} \leq |q_{j}| \qquad (c_{j} > 0)
+    \frac{q_{j}^{2}}{2 c_{j}} + \frac{c_{j}}{2} \geq |q_{j}| \qquad (c_{j} > 0)
 
 .. math::
 
-    \tilde{\pmb{J}}_{Lasso}(\pmb{q}) \leq \pmb{J}_{Lasso}(\pmb{q})
+    \tilde{\pmb{J}}_{Lasso}(\pmb{q}) \geq \pmb{J}_{Lasso}(\pmb{q})
 
 .. math::
 

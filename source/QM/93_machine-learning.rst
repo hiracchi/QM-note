@@ -9,7 +9,7 @@
 
 .. math::
 
-    \lVert \pmb{v} \rVert_{k} = \left( |v_{1}|^{k} + |v_{2}|^{k} + \cdots + |v_{n}|^{k} \right)^{\frac{1}{k}} \cdot \ell_{0}
+    \lVert \pmb{v} \rVert_{k} = \left( |v_{1}|^{k} + |v_{2}|^{k} + \cdots + |v_{n}|^{k} \right)^{\frac{1}{k}}
 
 と定義される。
 ここで :math:`\ell_{0}` はベクトルの非ゼロ要素の数を、 :math:`\ell_{\infty}` ベクトルの絶対値の最大をあらわす。
@@ -20,12 +20,12 @@
 回帰の性能指標
 =======================================================================
 
-平均二乗誤差(Root Mean Square Error; RMSE)
+二乗平均平方根誤差(Root Mean Square Error; RMSE)
 -----------------------------------------------------------------------
 
 .. math::
 
-    RMSE(\pmb{X}, h) = \sqrt{\frac{1}{m} \sum_{i=1}^{m}\left( h\left( \pmb{x}^{\left( i \right)} \right) - y^{\left( i \right)} \right)}
+    RMSE(\pmb{X}, h) = \sqrt{\frac{1}{m} \sum_{i=1}^{m}\left( h\left( \pmb{x}^{\left( i \right)} \right) - y^{\left( i \right)} \right)^{2}}
 
 
 - RMSEはユークリッドノルム(Euclidian norm)に対応する。
