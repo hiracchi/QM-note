@@ -22,6 +22,10 @@
 量子化学ノート
 ##############
 
+.. only:: html
+
+   `PDF版 <QM-note.pdf>`_
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
