@@ -34,7 +34,6 @@
 
    QM/*
    QC/*
-   sample
 
 
 Indices and tables

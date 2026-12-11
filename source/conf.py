@@ -30,7 +30,8 @@ source_suffix = {
 
 language = "ja"
 
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "**.ipynb_checkpoints"]
+# sample.ipynb は書き方の見本なので公開しない
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "**.ipynb_checkpoints", "sample.ipynb"]
 
 
 # -- MyST (Markdown) ---------------------------------------------------------
