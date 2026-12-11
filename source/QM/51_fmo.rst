@@ -143,7 +143,7 @@ esp-aoc近似
 
 .. math::
 
-    \nu^{K}_{kl} \approx \sum_{m \in K} (\pmb{P}^{K} \pmb{S}^{K})_{mn} \langle km|lm \rangle \quad (R_{min}(\lambda, K) \geq L_{aoc})
+    \nu^{K}_{kl} \approx \sum_{m \in K} (\pmb{P}^{K} \pmb{S}^{K})_{mm} \langle kl|mm \rangle \quad (R_{min}(\lambda, K) \geq L_{aoc})
 
 閾値となる距離 :math:`L_{aoc}` を適切に設定する必要がある。
 
@@ -171,7 +171,7 @@ dimer-es近似
 .. math::
 
     E^{'}_{IJ} \approx E^{'}_{I} + E^{'}_{J} + tr(\pmb{P}^{I} \pmb{u}^{J}) + tr(\pmb{P}^{J} \pmb{u}^{I})
-    + \sum_{k,l \in I} \sum_{m,n \in J} P^{I}_{kl} P^{J}_{mn} \langle km|ln\rangle
+    + \sum_{k,l \in I} \sum_{m,n \in J} P^{I}_{kl} P^{J}_{mn} \langle kl|mn \rangle
 
 
 

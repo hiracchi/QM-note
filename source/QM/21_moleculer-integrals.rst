@@ -79,7 +79,7 @@ Gauss型関数の性質
 
 .. math::
 
-    \langle pq | rs \rangle = \int \psi^{*}_{p}(r_{1}) \psi^{*}_{q}(r_{1}) \frac{1}{|r_{1}-r_{2}|} \psi_{r}(r_{1}) \psi_{s}(r_{1}) dr_{1} dr_{2}
+    \langle pq | rs \rangle = \int \psi^{*}_{p}(r_{1}) \psi_{q}(r_{1}) \frac{1}{|r_{1}-r_{2}|} \psi^{*}_{r}(r_{2}) \psi_{s}(r_{2}) dr_{1} dr_{2}
 
 
 積分計算方法
@@ -111,7 +111,7 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
 .. math::
 
-    \langle \pmb{0} \pmb{0}|\pmb{0} \pmb{0} \rangle^{(m)} = (\alpha + \beta + \gamma + \delta)^{\frac{1}{2}} K_{AB} K_{CD} F_{m}(T)
+    \langle \pmb{0} \pmb{0}|\pmb{0} \pmb{0} \rangle^{(m)} = (\alpha + \beta + \gamma + \delta)^{-\frac{1}{2}} K_{AB} K_{CD} F_{m}(T)
 
 ここで
 
@@ -142,38 +142,38 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
 .. math::
 
-    \langle (\pmb{a} + \pmb{1})_{i} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
+    \langle (\pmb{a} + \pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
     &= (P_{i} - A_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
-    - (W_{i} - P_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
-    &+ \frac{a_{i}}{2 (\alpha+\beta)} \left\{ \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma \delta}{\alpha+\beta+\gamma+\delta} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
-    &+ \frac{b_{i}}{2 (\alpha+\beta)} \left\{ \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma \delta}{\alpha+\beta+\gamma+\delta} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
+    + (W_{i} - P_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
+    &+ \frac{a_{i}}{2 (\alpha+\beta)} \left\{ \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma + \delta}{\alpha+\beta+\gamma+\delta} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
+    &+ \frac{b_{i}}{2 (\alpha+\beta)} \left\{ \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma + \delta}{\alpha+\beta+\gamma+\delta} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
     &+\frac{1}{2(\alpha+\beta+\gamma+\delta)} \left\{ c_{i} \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} + d_{i} \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\}
 
 .. math::
 
-    \langle \pmb{a} (\pmb{b} + \pmb{1})_{i}| \pmb{c} \pmb{d} \rangle^{(m)} 
+    \langle \pmb{a} (\pmb{b} + \pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m)} 
     &= (P_{i} - B_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
-    - (W_{i} - P_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
-    &+ \frac{a_{i}}{2 (\alpha+\beta)} \left\{ \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma \delta}{\alpha+\beta+\gamma+\delta} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
-    &+ \frac{b_{i}}{2 (\alpha+\beta)} \left\{ \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma \delta}{\alpha+\beta+\gamma+\delta} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
+    + (W_{i} - P_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
+    &+ \frac{a_{i}}{2 (\alpha+\beta)} \left\{ \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma + \delta}{\alpha+\beta+\gamma+\delta} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
+    &+ \frac{b_{i}}{2 (\alpha+\beta)} \left\{ \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m)} -\frac{\gamma + \delta}{\alpha+\beta+\gamma+\delta} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\} \\
     &+\frac{1}{2(\alpha+\beta+\gamma+\delta)} \left\{ c_{i} \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} + d_{i} \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\}
 
 .. math::
 
-    \langle \pmb{a} \pmb{b}| (\pmb{c} + \pmb{1})_{i} \pmb{d} \rangle^{(m)} 
+    \langle \pmb{a} \pmb{b}| (\pmb{c} + \pmb{1}_{i}) \pmb{d} \rangle^{(m)} 
     &= (Q_{i} - C_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
-    - (W_{i} - Q_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
-    &+ \frac{c_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m)} -\frac{\alpha \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} \right\} \\
-    &+ \frac{d_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m)} -\frac{\alpha \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\} \\
+    + (W_{i} - Q_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
+    &+ \frac{c_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m)} -\frac{\alpha + \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} \right\} \\
+    &+ \frac{d_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m)} -\frac{\alpha + \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\} \\
     &+\frac{1}{2(\alpha+\beta+\gamma+\delta)} \left\{ a_{i} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} + b_{i} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\}
 
 .. math::
 
-    \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} + \pmb{1})_{i} \rangle^{(m)} 
+    \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} + \pmb{1}_{i}) \rangle^{(m)} 
     &= (Q_{i} - D_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m)} 
-    - (W_{i} - Q_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
-    &+ \frac{c_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m)} -\frac{\alpha \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} \right\} \\
-    &+ \frac{d_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m)} -\frac{\alpha \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\} \\
+    + (W_{i} - Q_{i}) \langle \pmb{a} \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} \\
+    &+ \frac{c_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m)} -\frac{\alpha + \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| (\pmb{c} -\pmb{1}_{i}) \pmb{d} \rangle^{(m+1)} \right\} \\
+    &+ \frac{d_{i}}{2 (\gamma+\delta) } \left\{ \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m)} -\frac{\alpha + \beta}{\alpha+\beta+\gamma+\delta } \langle \pmb{a} \pmb{b}| \pmb{c} (\pmb{d} -\pmb{1}_{i}) \rangle^{(m+1)} \right\} \\
     &+\frac{1}{2(\alpha+\beta+\gamma+\delta)} \left\{ a_{i} \langle (\pmb{a} -\pmb{1}_{i}) \pmb{b}| \pmb{c} \pmb{d} \rangle^{(m+1)} + b_{i} \langle \pmb{a} (\pmb{b} -\pmb{1}_{i})| \pmb{c} \pmb{d} \rangle^{(m+1)} \right\}
 
 .. math::
@@ -280,7 +280,7 @@ Schwarzの不等式によって、分子積分の値は数学的に上限値を�
 
 .. math::
 
-    \langle pq|\alpha \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle \alpha|\alpha \rangle} = \sqrt{\langle pq|pq \rangle}
+    \langle pq|\alpha \rangle \leq \sqrt{\langle pq|pq \rangle} \sqrt{\langle \alpha|\alpha \rangle}
 
 
 Schwarzの不等式によるカットオフ法は、数学的に厳密であるので

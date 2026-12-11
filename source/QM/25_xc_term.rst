@@ -291,7 +291,7 @@ AZ法の基底関数には、Roothaan方程式で使う基底関数が用いら�
 
 .. math::
 
-    \int \psi_{p} \left(\frac{\nabla \rho}{\rho^{4/3}} \right) \psi_{q} d\pmb{r} = 3 \left[\int \psi_{p} \rho^{1/3} \nabla \psi_{q} d\pmb{r} - \int \psi_{p} \nabla(\rho^{1/3}  \psi_{q}) d\pmb{r} \right]
+    \int \psi_{p} \left(\frac{\nabla \rho}{\rho^{4/3}} \right) \psi_{q} d\pmb{r} = 3 \left[\int \psi_{p} \rho^{-1/3} \nabla \psi_{q} d\pmb{r} - \int \psi_{p} \nabla(\rho^{-1/3}  \psi_{q}) d\pmb{r} \right]
 
 
 force

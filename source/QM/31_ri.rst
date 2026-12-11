@@ -38,7 +38,7 @@ Dunlapはクーロンエネルギーの誤差が最小になるようにフィ�
 
 .. math::
 
-    \int \left(\rho(\pmb{r} ) - \tilde{\rho}(\pmb{r}) \right) \frac{1}{|\pmb{r} - \pmb{r}'|} \left( \rho(\pmb{r}) - \tilde{\rho}(\pmb{r}) \right) d\pmb{r}d\pmb{r}'
+    \int \left(\rho(\pmb{r} ) - \tilde{\rho}(\pmb{r}) \right) \frac{1}{|\pmb{r} - \pmb{r}'|} \left( \rho(\pmb{r}') - \tilde{\rho}(\pmb{r}') \right) d\pmb{r}d\pmb{r}'
 
 これは、クーロン項を以下のように展開することと等価である。
 
@@ -106,20 +106,20 @@ Dunlapはクーロンエネルギーの誤差が最小になるようにフィ�
 
 .. math::
 
-    \mu^{XC}_{\gamma} = \sum_{\gamma}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \mu^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
+    \mu^{XC}_{\gamma} = \sum_{\delta}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \mu^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
 
-    \epsilon^{XC}_{\gamma} = \sum_{\gamma}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \epsilon^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
+    \epsilon^{XC}_{\gamma} = \sum_{\delta}^{N_{aux}} \langle \gamma \delta \rangle^{-1} \int \epsilon^{XC}(\pmb{r}) g^{\mu}_{\delta} (\pmb{r}) d\pmb{r}
 
     \langle \gamma \delta \rangle \equiv \int g^{\mu}_{\gamma} g^{\mu}_{\delta} d\pmb{r}
 
 
-Kohn-Sham行列の交換項は次のようにあらわされる。
+Kohn-Sham行列の交換相関項は次のようにあらわされる。
 
 .. math::
 
     \mu^{XC}_{pq} &= \int g_{p}(\pmb{r}) \mu^{XC}(\pmb{r}) g_{q}(\pmb{r}) d\pmb{r} \\
-    &= \sum_{\gamma} \mu_{\gamma} \int g_{p}(\pmb{r}) g_{q}(\pmb{r}) g^{\mu}_{\gamma}(\pmb{r}) d\pmb{r} \\
-    &\equiv \sum_{\gamma} \langle pq \gamma \rangle
+    &= \sum_{\gamma} \mu^{XC}_{\gamma} \int g_{p}(\pmb{r}) g_{q}(\pmb{r}) g^{\mu}_{\gamma}(\pmb{r}) d\pmb{r} \\
+    &\equiv \sum_{\gamma} \mu^{XC}_{\gamma} \langle pq \gamma \rangle
 
 
 .. math::
@@ -131,13 +131,13 @@ Kohn-Sham行列の交換項は次のようにあらわされる。
 
 .. math::
 
-    F_{pq} = h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \alpha \rangle + \sum_{\gamma} \langle pq\gamma \rangle
+    F_{pq} = h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \alpha \rangle + \sum_{\gamma} \mu^{XC}_{\gamma} \langle pq\gamma \rangle
 
 となり、全エネルギーは
 
 .. math::
 
-    E = \sum_{pq} P_{pq} \left( h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \rho_{\alpha} \rangle + \sum_{\gamma} \epsilon^{XC}_{\gamma} \langle pq\gamma \rangle \right)
+    E = \sum_{pq} P_{pq} \left( h_{pq} + \sum_{\alpha} \rho_{\alpha} \langle pq | \alpha \rangle + \sum_{\gamma} \epsilon^{XC}_{\gamma} \langle pq\gamma \rangle \right)
     - \frac{1}{2} \sum_{\alpha \beta} \rho_{\alpha} \rho_{\beta} \langle \alpha|\beta \rangle + \sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
 
 となる。

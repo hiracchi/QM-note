@@ -33,7 +33,7 @@ Gauss型(Gauss type orbital; GTO)関数は分子積分が容易なため、基�
 
 .. math::
 
-    N = {\frac{2}{\pi}}^{3/4} \left\{ \frac{\alpha^{l+m+n+(3/2)}}{(2l-1)!! (2m-1)!! (2n-1)!!} \right\}^{1/2}
+    N = \left( \frac{2 \zeta}{\pi} \right)^{3/4} (4 \zeta)^{(n_{x} + n_{y} + n_{z})/2} \left[ (2n_{x} -1)!! (2n_{y} -1)!! (2n_{z} -1)!! \right]^{-1/2}
 
 :math:`n_{x}` 、 :math:`n_{y}` 、 :math:`n_{z}` は軌道角運動量の方位量子数に相当し、それぞれ0以上の自然数をとる。
 これら3つの数の和は :math:`0, 1, 2, \cdots` はそれぞれ :math:`s, p, d, \cdots` に対応する。

@@ -38,7 +38,7 @@ Roothaan方程式の解法
 
 .. math::
 
-    \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} \\
+    \langle pq|rs \rangle &= \int \int \phi^{*}_{p}(r_{1}) \phi_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} \\
     P_{pq} &= 2 \sum_{i} C^{*}_{pi} C_{qi}
 
 
@@ -97,7 +97,7 @@ Löwdinの直交化は :math:`\sum_{p} \int \left( g'_{p} - g_{p}\right)^{2} d\p
     E = \sum_{pq}P_{pq}h_{pq} 
     + \frac{1}{2} \sum_{pq} P_{pq} \left( J_{pq} + \alpha K_{pq} \right)
     + \beta E^{XC} 
-    + \sum_{A}^{N_{atom}} \sum_{B}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
+    + \sum_{A}^{N_{atom}} \sum_{B>A}^{N_{atom}} \frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
 
 
 線形従属性の排除
@@ -178,7 +178,7 @@ SCF計算における計算量
 
     \rho(\pmb{r}) = \sum_{pq} P_{pq} g_{p}(\pmb{r}) g_{q}(\pmb{r}) 
 
-なので、結果的にその計算量は :math:`O(N_{bf}^{4})` となる。
+なので、グリッド点の数を :math:`N_{grid}` とすると、その計算量は :math:`O(N_{grid} N_{bf}^{2})` となる。グリッド点の数は原子数(すなわち :math:`N_{bf}` )に比例するので、形式上は :math:`O(N_{bf}^{3})` である。
 
 
 行列積

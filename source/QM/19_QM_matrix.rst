@@ -17,7 +17,7 @@ https://risalc.info/src/Hermitian-matrix.html
 を満たすとき、 :math:`H` をエルミート行列という。
 
 
-エルミート行列の5つの大切な性質
+エルミート行列の大切な性質
 ===============================
 
 固有値が実数
@@ -127,9 +127,9 @@ https://risalc.info/src/unitary-Hermite-exponential.html
 
     U^{\dagger} U = U U^{\dagger} 
 
-より、正則行列である。
+より、 :math:`U` は正規行列である。
 
-一般に正則行列はユニタリ行列によって対角化可能である。
+一般に正規行列はユニタリ行列によって対角化可能である。
 したがって :math:`U` には
 
 .. math::
@@ -217,7 +217,7 @@ https://risalc.info/src/unitary-Hermite-exponential.html
 
 
 となる。
-対称行列 :math:`\Theta` を
+対角行列 :math:`\Theta` を
 
 .. math::
 
@@ -228,4 +228,15 @@ https://risalc.info/src/unitary-Hermite-exponential.html
     \vdots     & \vdots     & \ddots & \vdots \\
     0          & 0          & \cdots & \theta_{n} \\
     \end{pmatrix}
+
+とおくと、 :math:`V^{\dagger} U V = \sum_{k=0}^{\infty} \frac{1}{k!} (i \Theta)^{k} = e^{i \Theta}` である。
+:math:`V` はユニタリ行列なので
+
+.. math::
+
+    U = V e^{i \Theta} V^{\dagger} = e^{i V \Theta V^{\dagger}}
+
+が成り立つ。ここで :math:`H = V \Theta V^{\dagger}` とおくと、 :math:`\Theta` は実数を対角要素にもつ対角行列なので
+:math:`H^{\dagger} = V \Theta^{\dagger} V^{\dagger} = H` となり、 :math:`H` はエルミート行列である。
+したがって :math:`U = e^{iH}` を満たすエルミート行列 :math:`H` が存在する。
 

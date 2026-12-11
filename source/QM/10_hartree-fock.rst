@@ -487,7 +487,12 @@ Roothaan法(LCAO)
 
 .. math::
 
-    \langle pq|rs \rangle = \int \int \phi^{*}_{p}(r_{1}) \phi^{*}_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} 
+    \langle pq|rs \rangle = \int \int \phi^{*}_{p}(r_{1}) \phi_{q}(r_{1}) \frac{1}{|r_{1} - r_{2}|} \phi^{*}_{r}(r_{2}) \phi_{s}(r_{2}) dr_{1}dr_{2} 
+
+.. note::
+
+    前半のスピン軌道の積分 :math:`\langle ij|kl \rangle` は物理学者の記法であるが、
+    ここから先の基底関数の2電子積分 :math:`\langle pq|rs \rangle` は、化学者の記法 :math:`(pq|rs)` と同じ意味(電子1が :math:`p, q` 、電子2が :math:`r, s` )で用いる。
 
 
 .. math::
