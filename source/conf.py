@@ -30,8 +30,15 @@ source_suffix = {
 
 language = "ja"
 
-# sample.ipynb は書き方の見本なので公開しない
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "**.ipynb_checkpoints", "sample.ipynb"]
+# sample.ipynb は書き方の見本、QC/91_qiskit-test1.ipynb は QC/20_qiskit_env.ipynb の下書きなので公開しない
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "**.ipynb_checkpoints",
+    "sample.ipynb",
+    "QC/91_qiskit-test1.ipynb",
+]
 
 
 # -- MyST (Markdown) ---------------------------------------------------------
