@@ -332,7 +332,7 @@ Stirlingの近似
 
 .. math::
 
-    d(x, y) = \sqrt{\sum_{i=1}^{n}{(x_{i} - y{i})^{2}}}
+    d(x, y) = \sqrt{\sum_{i=1}^{n}{(x_{i} - y_{i})^{2}}}
 
 
 
@@ -342,7 +342,7 @@ Stirlingの近似
 
 .. math::
 
-    d(x, y) = \sqrt{\sum_{i=1}^{n}{\frac{(x_{i} - y{i})^{2}}{\sigma_{i}}}}
+    d(x, y) = \sqrt{\sum_{i=1}^{n}{\frac{(x_{i} - y_{i})^{2}}{\sigma_{i}}}}
 
 
 :math:`\sigma` は標準偏差。
@@ -720,7 +720,7 @@ Legendre陪関数
 
 
 で定義される n次正方行列である。
-この級数は任意の :math:`X`` に対して収束するから、行列 :math:`X`` の指数関数は well-defined である。
+この級数は任意の :math:`X` に対して収束するから、行列 :math:`X` の指数関数は well-defined である。
 
 
 

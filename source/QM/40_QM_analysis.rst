@@ -73,7 +73,7 @@ Löwdin population
 
 .. math::
 
-    \bar{P}_{pp} = S^{\frac{1}{2}} P S^{\frac{1}{2}}
+    \bar{P}_{pp} = (S^{\frac{1}{2}} P S^{\frac{1}{2}})_{pp}
 
 
 .. math::
@@ -88,7 +88,7 @@ MKグリッドを生成する。
 vdW半径の :math:`1.4, 1.6, 1.8, 2.0` 倍の分子表面上に 
 :math:`1~5 \mathrm{grid \cdot {\mathring{ A }}^{-2}}` の密度で評価点を配置する [ref:MK]_ 。 
 
-各評価点上の静電ポテンシャルをけいさんする。
+各評価点上の静電ポテンシャルを計算する。
 そのときの計算精度は HF/6-31G* 以上が必要とされる。
 
 評価点 :math:`i` における真のESPを :math:`V_{i}` 、
@@ -99,7 +99,7 @@ vdW半径の :math:`1.4, 1.6, 1.8, 2.0` 倍の分子表面上に
     \hat{V}_{i} = \sum_{A}^{N_{atom}} \frac{q_{A}}{r_{iA}}
 
 
-真のESPと原子電荷から求めたESPの誤差 :math:`\chi_{esp}^{2}` は次のようの求められる。
+真のESPと原子電荷から求めたESPの誤差 :math:`\chi_{esp}^{2}` は次のように求められる。
 
 .. math::
 

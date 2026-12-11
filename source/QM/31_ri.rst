@@ -1,11 +1,11 @@
 ========================================
-Resolution of Identity (RI; 恒等変換)法
+Resolution of Identity (RI; 恒等分解)法
 ========================================
 
 大規模分子系のカノニカル分子軌道計算において、その莫大な計算量を削減する方法の一つがRI法である。
 ボトルネックとなる分子積分(4中心2電子積分)を3中心積分に置き換えることで、
 計算量を :math:`O\left(N_{bf}^4\right)` から :math:`O\left(N_{bf}^3\right)` に引き下げることができる。
-しかし、電子密度を表現するための補助規定関数セットが必要なこと、
+しかし、電子密度を表現するための補助基底関数セットが必要なこと、
 また有限個の補助基底関数セットを採用しなければならないにもかかわらず、
 その選択した補助基底関数セットに対してエネルギーの大部分を占めるクーロン項の計算誤差が見積もれないことが欠点である。
 
@@ -95,9 +95,9 @@ Dunlapはクーロンエネルギーの誤差が最小になるようにフィ�
 
 .. math::
 
-    \mu^{XC}(\pmb{r}) \approx \tilde{\mu}^{XC}(\pmb{r}) = \sum_{\gamma} \mu^{XC}_{\gamma} g^{\mu}_(\gamma)(\pmb{r})
+    \mu^{XC}(\pmb{r}) \approx \tilde{\mu}^{XC}(\pmb{r}) = \sum_{\gamma} \mu^{XC}_{\gamma} g^{\mu}_{\gamma}(\pmb{r})
 
-    \epsilon^{XC}(\pmb{r}) \approx \tilde{\epsilon}^{XC}(\pmb{r}) = \sum_{\gamma} \epsilon^{XC}_{\gamma} g^{\mu}_(\gamma)(\pmb{r})
+    \epsilon^{XC}(\pmb{r}) \approx \tilde{\epsilon}^{XC}(\pmb{r}) = \sum_{\gamma} \epsilon^{XC}_{\gamma} g^{\mu}_{\gamma}(\pmb{r})
 
 ここで :math:`\mu^{XC}_{\gamma}` および :math:`\epsilon^{XC}_{\gamma}` はそれぞれ交換相関ポテンシャル、交換相関エネルギーの展開係数である。
 

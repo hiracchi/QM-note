@@ -7,7 +7,7 @@
 
 .. csv-table:: 物理定数
 
-    "Plank定数 ( :math:`h` )", ":math:`6.62607015 \times 10^{-34}\ \mathrm{J\ s}`"
+    "Planck定数 ( :math:`h` )", ":math:`6.62607015 \times 10^{-34}\ \mathrm{J\ s}`"
     "ボルツマン定数 (kB)", ":math:`1.380649 \times 10^{-23}\ \mathrm{J\ K^{-1}}`"
     "気体定数 (R)", ":math:`8.3144598\ \mathrm{J\ mol^{-1}\ K^{-1}}`"
     "アボガドロ定数 (NA)", ":math:`6.022140857 \times 10^{23}\ \mathrm{mol^{-1}}`"

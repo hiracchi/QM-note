@@ -28,7 +28,7 @@
 古典力学における運動量 :math:`\pmb{p}` を微分演算子 :math:`\hat{\pmb{p}}` (演算子として区別するためhatを付ける)で置き換える。
 すなわち、 :math:`\pmb{p} = m\pmb{v}` を :math:`\hat{\pmb{p}} = - i\hbar\nabla` と置き換える。
 
-ここで、 :math:`\hbar := \frac{h}{2\pi}` は、換算Plank定数(またはDrac定数)である。
+ここで、 :math:`\hbar := \frac{h}{2\pi}` は、換算Planck定数(またはDirac定数)である。
 
 古典力学において、質量 :math:`m` の運動エネルギー :math:`K` は、座標 :math:`\pmb{r}` 、速度 :math:`\pmb{v}` 、運動量 :math:`\pmb{p}` であらわすと次のようになる。
 

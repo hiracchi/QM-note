@@ -58,8 +58,8 @@ Roothaan方程式の解法
 
 :math:`s` は :math:`S` の固有値を対角要素にもつ対角行列であり、-1/2乗はその対角要素の平方根の逆数をとることを意味する。
 
-この他にLôwdin直交化の行列(または対称直交化の行列)も知られている。
-Lôwdinの直交化は :math:`\sum_{p} \int \left( g'_{p} - g_{p}\right)^{2} d\pmb{r}` を最小にする変換なので、
+この他にLöwdin直交化の行列(または対称直交化の行列)も知られている。
+Löwdinの直交化は :math:`\sum_{p} \int \left( g'_{p} - g_{p}\right)^{2} d\pmb{r}` を最小にする変換なので、
 元の関数にできるだけ近い形で直交化していることになる [ref:Carlson]_ [ref:Kashiwagi]_ 。
 
 .. math::

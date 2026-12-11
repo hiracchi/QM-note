@@ -11,7 +11,7 @@
     \Psi = C_{0}\Psi_{0} + \sum_{p}{C_{p}\Psi_{p}}
 
 
-ここで :math:`\Psi_{0}` はAとBの間で電子の移動を起こしていない基底状態の電子は一関数であり、
+ここで :math:`\Psi_{0}` はAとBの間で電子の移動を起こしていない基底状態の電子波動関数であり、
 次のようなスレーター行列式で表される。
 
 .. math::
@@ -25,7 +25,7 @@
 :math:`\Psi_{0}` のつぎに大きな寄与をもつ :math:`\Psi_{p}` は電子励起のエネルギーの低い1電子励起配置である。
 そこでpを1電子励起だけに限定する。
 
-:math:`\Psi` はSlater行列の線型結合によって与えられ、係数:math:`C_{p}` は次の固有方程式から求めることができる。
+:math:`\Psi` はSlater行列式の線型結合によって与えられ、係数:math:`C_{p}` は次の固有方程式から求めることができる。
 
 .. math::
     :label: eq10
@@ -106,13 +106,13 @@ AからBへの電子移動は :math:`s \times t` 個の軌道の組み合わせ�
 
 .. math::
 
-    E_{D} = 2 \sum_{i}^{s} \sum_{j}^{t} D_{i,j}
+    E_{D} = 2 \sum_{i}^{s} \sum_{l}^{t} D_{i,l}
 
 1つの軌道に電子が2個入るため、係数2が必要となる。
 
 .. math::
 
-    D_{i,l} = C_{0} C_{i \rightarrow l} (H_{0,i \rightarrow l}) - S_{0, i \rightarrow l} H_{0, 0})
+    D_{i,l} = C_{0} C_{i \rightarrow l} (H_{0,i \rightarrow l} - S_{0, i \rightarrow l} H_{0, 0})
 
 上式は次のように近似できる。
 

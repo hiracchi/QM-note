@@ -4,7 +4,7 @@
 
 RI法は補助基底関数セットを用意することで、計算量のサイズ依存性を落とすことができた。
 しかし、補助基底関数に依存する計算誤差をあらかじめ見積もることができないため、信頼性に欠ける部分がある。
-Cholesky分解は正定値エルミート行列を下三角行列 :math:`\pmb{L}` とその共役転置 :math:`\pmb{L}^*` との積に分解する行列演算である。
+Cholesky分解は正定値エルミート行列を下三角行列 :math:`\pmb{L}` とその共役転置 :math:`\pmb{L}^\dagger` との積に分解する行列演算である。
 Cholesky分解は数学的に厳密に計算することが可能であるが、行または列を適切に入れ替える(pivot)ことで、
 計算精度を制御しながら行列のrankを減らし、行列 :math:`\pmb{L}` のサイズを減らすことができる(low-rank Cholesky分解)。
 第3世代密度汎関数法 [ref:Hirano]_ は、low-rank Cholesky分解を用いて分子積分を保持し、
@@ -34,7 +34,7 @@ SCF繰り返し計算中は保存された値を読み込んで積分値を利�
         "start" -> "calculate core Hamiltonian" 
         -> "calculate and store ERIs to files" 
         -> "setup density matrix"
-        -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integraion" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"
+        -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integration" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"
         -> "converged?";
         "converged?" -> "end" [label = "yes"];
         "converged?" -> "setup density matrix" [label = "no"];
@@ -57,7 +57,7 @@ SCF繰り返し計算中にオンデマンドに分子積分を計算し、Fock�
         "start" -> "calculate core Hamiltonian" 
         -> "setup density matrix"
         -> "calculate ERIs and build J and K" 
-        -> "calculate XC by grid-based integraion" 
+        -> "calculate XC by grid-based integration" 
         -> "construct the Kohn-Sham matrix" 
         -> "solve FC=SCe"
         -> "converged?";
@@ -204,7 +204,7 @@ gridfree法では、4中心重なり積分から求められる密度の表現�
     V^{ovp}_{\mu r, \nu s} = \langle \mu \nu r s \rangle \approx \sum_{I} L^{ovp}_{\mu r, I} L^{ovp}_{\nu s, I}
 
 
-Chokeskyベクトル :math:`\pmb{L}^{ovp}` を用いると
+Choleskyベクトル :math:`\pmb{L}^{ovp}` を用いると
 密度の表現行列 :math:`\pmb{M}[\rho]` は以下のようになる。
 
 .. math::

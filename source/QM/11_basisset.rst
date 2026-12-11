@@ -9,11 +9,11 @@ Slater型
 
 .. math::
 
-    S_{nlm}(r, \theta, \phi) = \frac{(2\zeta)^{n+(1/2)}}{[(2n)!]^{1/2}} r^{n-1} e^{-\zeta r} Y^{m}_{r}(\theta, \phi)
+    S_{nlm}(r, \theta, \phi) = \frac{(2\zeta)^{n+(1/2)}}{[(2n)!]^{1/2}} r^{n-1} e^{-\zeta r} Y^{m}_{l}(\theta, \phi)
 
 .. math::
 
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta (r - R)]
+    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta |\pmb{r} - \pmb{R}|]
 
 
 Gauss型
@@ -23,11 +23,11 @@ Gauss型(Gauss type orbital; GTO)関数は分子積分が容易なため、基�
 
 .. math::
 
-    G_{nlm}(r, \theta, \phi) = N_{n} r^{n-1} e^{-\alpha r^{2}} Y^{m}_{r}(\theta, \phi)
+    G_{nlm}(r, \theta, \phi) = N_{n} r^{n-1} e^{-\alpha r^{2}} Y^{m}_{l}(\theta, \phi)
 
 .. math::
 
-    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta (r - R)^{2}]
+    \varphi(r; \zeta, n, R) = N (x-R_{x})^{n_{x}} (y-R_{y})^{n_{y}} (z-R_{z})^{n_{z}} \exp[-\zeta |\pmb{r} - \pmb{R}|^{2}]
 
 :math:`N` は規格化定数である。
 

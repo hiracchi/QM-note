@@ -11,7 +11,7 @@
 
     i\hbar \frac{\partial}{\partial t} \Phi = \pmb{H} \Phi
 
-ここで :math:`\Psi(\pmb{r}, \pmb{R}; t)` は全波動関数をあらわしており、
+ここで :math:`\Phi(\pmb{r}, \pmb{R}; t)` は全波動関数をあらわしており、
 電子の座標 :math:`\pmb{r}`、原子核の座標 :math:`\pmb{R}`、および時間 :math:`t` に依存する。
 :math:`i` は虚数、:math:`\hbar` はDirac定数である。
 :math:`\pmb{H}` は全系のハミルトニアンで外場がない場合は以下のようになる。
@@ -22,7 +22,7 @@
     \pmb{H} = - \sum_{A=1}^{N_{atom}}{\frac{\hbar^{2}}{2M_{A}} \Delta(R_{A})} - \sum_{i=1}^{N_{elec}}{\frac{\hbar^{2}}{2m} \Delta(r_{i})}
     - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{A} e^{2}}{|r_{i} - R_{A}|}} \\
     + \sum_{i=1}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{e^{2}}{|r_{i} - r_{j}|}} 
-    + \sum_{A=1}^{N_{atom}}\sum_{B>A}^{N_{atom}}{\frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}}
+    + \sum_{A=1}^{N_{atom}}\sum_{B>A}^{N_{atom}}{\frac{Z_{A} Z_{B} e^{2}}{|R_{A} - R_{B}|}}
 
 ここで :math:`N_{atom}`、 :math:`N_{elec}` はそれぞれ原子核、電子の総数である。
 :math:`M_{A}`、:math:`Z_{A}`、および :math:`\pmb{R}_{A}` はそれぞれ原子核 :math:`A` における質量、電荷、座標であり、
@@ -113,7 +113,7 @@ Born−Oppenheimer近似 (断熱近似)
     :label: schrodinger-eq-elec-2
 
     H^{elec} = - \sum_{i=1}^{N_{elec}}{\frac{1}{2} \Delta (i)} 
-                - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{a}}{| r_{i} - R_{A}|}}
+                - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{A}}{| r_{i} - R_{A}|}}
                 + \sum_{i=1}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{1}{|r_{i} - r_{j}|}}
 
 
@@ -229,8 +229,8 @@ Hartree-Fock近似では、試行波動関数として式 :eq:`slater-determinan
 .. math::
 
     & - \sum_{i=1}^{N_{elec}}{\frac{1}{2} \Delta (i)} 
-    - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{a}}{| r_{i} - R_{A}|}} \\
-    &= \sum_{i=1}^{N_{elec}}\left\{ -\frac{1}{2} \Delta (i) - \sum_{A=1}^{N_{atom}}{\frac{Z_{a}}{| r_{i} - R_{A}|}} \right\} \\
+    - \sum_{i=1}^{N_{elec}}\sum_{A=1}^{N_{atom}}{\frac{Z_{A}}{| r_{i} - R_{A}|}} \\
+    &= \sum_{i=1}^{N_{elec}}\left\{ -\frac{1}{2} \Delta (i) - \sum_{A=1}^{N_{atom}}{\frac{Z_{A}}{| r_{i} - R_{A}|}} \right\} \\
     &= \sum_{i}^{N_{elec}} h(i)
 
 1電子項のエネルギー期待値 (:math:`\langle \psi | \sum_{i}^{N_{elec}} h(i) | \psi \rangle` )において、
@@ -294,7 +294,7 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
 
 .. math::
 
-    I = E - \sum_{ij} \epsilon_{ji} \left\{ \langle \phi_{i} | \phi_{j} \rangle - \delta_{ji} \right\}
+    I = E - \sum_{ij} \epsilon_{ji} \left\{ \langle \psi_{i} | \psi_{j} \rangle - \delta_{ji} \right\}
 
 の極値を求めればよい。したがって
 
@@ -411,7 +411,7 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
 
 .. math::
 
-    \mu_{X} \psi_{i}(x) = - \int \frac{\rho(x,x') \psi_{i}{x'}}{|r-r'|} dx'
+    \mu_{X} \psi_{i}(x) = - \int \frac{\rho(x,x') \psi_{i}(x')}{|r-r'|} dx'
 
 さらに、スピン関数の規格直交性を使って空間部分とスピン部分の積分を分離し、
 空間軌道 :math:`\phi^{\alpha}_{i}(\pmb{r})` 、 :math:`\phi^{\beta}_{i}(\pmb{r})` についての
@@ -423,7 +423,7 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
 
     F^{\sigma} \psi^{\sigma}_{i}(x) = \epsilon^{\sigma}_{i} \psi^{\sigma}_{i}(x) \\
     F^{\sigma} = - \frac{1}{2}\Delta - \sum_{A}^{N_{atom}}\frac{Z_{A}}{|r - R_{A}|} + \int \frac{\rho(x')}{|r-r'|}dx' + \mu_{X}^{\sigma} \\
-    \mu_{X}^{\sigma} \psi_{i}(x) = - \int \frac{\rho^{\sigma}(x,x') \psi_{i}{x'}}{|r-r'|} dx'
+    \mu_{X}^{\sigma} \psi_{i}(x) = - \int \frac{\rho^{\sigma}(x,x') \psi_{i}(x')}{|r-r'|} dx'
 
 ここで :math:`\sigma` はスピンの種類(:math:`\alpha` 、 :math:`\beta` )をあらわす。
 また、 :math:`\rho^{\sigma}(r, r')` 、 :math:`\rho(r)` は
@@ -462,7 +462,7 @@ Roothaan法(LCAO)
 .. math::
 
     \langle \mathrm{g}_{p} | 
-    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
      |\phi^{\sigma}_{i} \rangle
     = \langle \mathrm{g}_{p} | \epsilon^{\sigma}_{i} | \phi^{\sigma}_{i} \rangle
 
@@ -471,7 +471,7 @@ Roothaan法(LCAO)
 .. math::
 
     \sum_{q}^{N_{bf}} C^{\sigma}_{qi} \langle \mathrm{g}_{p} | 
-    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int\frac{\rho(r')}{|r-r'|}dr' + \mu_{X}^{\sigma} \right]
      | \mathrm{g}_{q} \rangle
     = \epsilon^{\sigma}_{i} \sum_{q}^{N_{bf}} \langle \mathrm{g}_{p} | \mathrm{g}_{q} \rangle C^{\sigma}_{qi}
 
@@ -481,7 +481,7 @@ Roothaan法(LCAO)
 
     h_{pq} \equiv 
     \langle \mathrm{g}_{p} |
-    -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{a}|}
+    -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|}
     | \mathrm{g}_{q} \rangle
 
 また、4中心2電子積分(:math:`\langle pq|rs \rangle` )と密度行列(:math:`P` ) を導入して
@@ -527,7 +527,7 @@ Roothaan法(LCAO)
 
 .. math::
 
-    \sum_{q}^{N_{bf}} F^{\sigma}_{pq} C^{\sigma}_{qi} = \epsilon^{\sigma}_{i} \sum_{q}^{N_{bf}} S^{\sigma}_{pq} C^{\sigma}_{qi}
+    \sum_{q}^{N_{bf}} F^{\sigma}_{pq} C^{\sigma}_{qi} = \epsilon^{\sigma}_{i} \sum_{q}^{N_{bf}} S_{pq} C^{\sigma}_{qi}
 
 .. math::
 

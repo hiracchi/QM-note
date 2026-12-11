@@ -217,7 +217,7 @@ https://risalc.info/src/unitary-Hermite-exponential.html
 
 
 となる。
-対称行列 :math:`Theta` を
+対称行列 :math:`\Theta` を
 
 .. math::
 

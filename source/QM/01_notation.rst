@@ -99,8 +99,8 @@
 原子の項の記号
 --------------
 
-Russel-Saunders結合(Russel-Saunders coupling)
-----------------------------------------------
+Russell-Saunders結合(Russell-Saunders coupling)
+------------------------------------------------
 
 全オービタルの角運動量 :math:`\pmb{L}` と全スピン角運動量 :math:`\pmb{S}` を
 ベクトル的にたしあわせて全角運動量 :math:`\pmb{J}` を得る考え方。

@@ -83,20 +83,20 @@ Ridge 回帰を用いる場合には、目的に適切なRidge パラメータ :
 
 :math:`\ell_{１}` 制約付き最小2乗法(Lasso回帰)は、
 最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` に、
-ベクトル :math:`\pmb{q}` の :math:`\ell_{1}` ノルム :math:`||\pmb{q}||^{1}` をを正則化項として加えた、
+ベクトル :math:`\pmb{q}` の :math:`\ell_{1}` ノルム :math:`||\pmb{q}||_{1}` を正則化項として加えた、
 目的関数 :math:`\pmb{J}_{Lasso}(\pmb{q})` を最小化する方法である。
 Lasso 回帰を用いると係数の多くがスパースになる性質がある。
 
 .. math::
 
-    \pmb{J}_{Lasso}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) + \lambda_{Lasso} ||\pmb{q}||^{1}
+    \pmb{J}_{Lasso}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) + \lambda_{Lasso} ||\pmb{q}||_{1}
 
     \hat{\pmb{q}}_{Lasso} = \mathrm{argmin}_{q} \left(\pmb{J}_{Lasso}(\pmb{q}) \right)
 
 Lassoパラメータ :math:`\lambda_{Lasso}` もまた正則化項のバランスをとるパラメータである。
 :math:`\ell_{1}` ノルムは原点で微分ができないので、解析的に解を求めることは難しい。
 Lasso回帰の解を効率よく求めるアルゴリズム [ref:LASSO]_ が開発された。
-:math:`\ell_{1}` ノルムを微分可能な2次間数で抑えてLasso回帰の解を求める。
+:math:`\ell_{1}` ノルムを微分可能な2次関数で抑えてLasso回帰の解を求める。
 
 .. math::
 

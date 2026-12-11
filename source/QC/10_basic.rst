@@ -30,7 +30,7 @@ Diracのbra-ket記法
     \langle \psi | = \left( | \psi \rangle \right)^{\dagger} = 
     \left( 
     \begin{matrix} 
-    \alpha^{*} && \beta^{*} \\
+    \alpha^{*} & \beta^{*} \\
     \end{matrix}
     \right)
 
@@ -44,7 +44,7 @@ Diracのbra-ket記法
     \langle \psi | \psi \rangle = 
     \left( 
     \begin{matrix} 
-    \alpha^{*} && \beta^{*} \\
+    \alpha^{*} & \beta^{*} \\
     \end{matrix}
     \right)
     \left( 
@@ -63,7 +63,7 @@ Diracのbra-ket記法
 
 .. math::
 
-    | \psi = e^{i \Phi} \left( \cos{\frac{\theta}{2}} |0\rangle + \sin{\frac{\theta}{2}} e^{i\phi}|1\rangle \right)
+    | \psi \rangle = e^{i \Phi} \left( \cos{\frac{\theta}{2}} |0\rangle + \sin{\frac{\theta}{2}} e^{i\phi}|1\rangle \right)
 
 
 計算基底(Z基底)
@@ -72,7 +72,7 @@ Diracのbra-ket記法
 Z軸上の点で表される。
 
 
-アマダール基底(X基底)
+アダマール基底(X基底)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ブロッホ球のX軸上の正規直交基底 :math:`\left\{ |+\rangle, |-\rangle \right\}`
@@ -111,8 +111,8 @@ Z軸上の点で表される。
     X = 
     \left( 
     \begin{matrix} 
-    0 && 1 \\
-    1 && 0 \\
+    0 & 1 \\
+    1 & 0 \\
     \end{matrix}
     \right)
 
@@ -142,8 +142,8 @@ XゲートはNOT演算に相当する。
     Z = 
     \left( 
     \begin{matrix} 
-    1 && 0 \\
-    0 && -1 \\
+    1 & 0 \\
+    0 & -1 \\
     \end{matrix}
     \right)
 
@@ -171,8 +171,8 @@ Zゲートは位相を反転させる。
     Y = 
     \left( 
     \begin{matrix} 
-    0 && -i \\
-    i && 0 \\
+    0 & -i \\
+    i & 0 \\
     \end{matrix}
     \right)
 
@@ -190,8 +190,8 @@ Yゲートは :math:`Y = iXZ` と書け、ビット反転と位相反転を組�
     H = \frac{1}{\sqrt{2}} 
     \left( 
     \begin{matrix} 
-    1 && 1 \\
-    1 && -1 \\
+    1 & 1 \\
+    1 & -1 \\
     \end{matrix}
     \right)
 
@@ -204,7 +204,7 @@ Yゲートは :math:`Y = iXZ` と書け、ビット反転と位相反転を組�
 -----------------------------------------------------------------------
 
 2つの量子ビットの状態 :math:`|\psi\rangle_{A}` と :math:`|\psi\rangle_{B}` からなる状態 :math:`|\Psi\rangle_{AB}` が
-個別の個別の量子状態のテンソル積で **書き表せない** 状態を量子もつれ(エンタングルメント)という。
+個別の量子状態のテンソル積で **書き表せない** 状態を量子もつれ(エンタングルメント)という。
 
 
 - ベル状態
@@ -264,10 +264,10 @@ Yゲートは :math:`Y = iXZ` と書け、ビット反転と位相反転を組�
     A = 
     \left( 
     \begin{matrix} 
-    a_{0,0}       && a_{0,1}       && \cdots && a_{0, 2^{n}-1} \\
-    a_{1,0}       && a_{1,1}       && \cdots && a_{1, 2^{n}-1} \\
-    \vdots        && \vdots        && \ddots && \vdots \\
-    a_{2^{n}-1,0} && a_{2^{n}-1,1} && \cdots && a_{2^{n}-1,2^{n}-1}\\
+    a_{0,0}       & a_{0,1}       & \cdots & a_{0, 2^{n}-1} \\
+    a_{1,0}       & a_{1,1}       & \cdots & a_{1, 2^{n}-1} \\
+    \vdots        & \vdots        & \ddots & \vdots \\
+    a_{2^{n}-1,0} & a_{2^{n}-1,1} & \cdots & a_{2^{n}-1,2^{n}-1}\\
     \end{matrix}
     \right)
     \xrightarrow{振幅エンコード}

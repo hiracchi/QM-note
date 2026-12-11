@@ -1,5 +1,5 @@
 =============================
-Density of state
+Density of states
 =============================
 
 [ref:Rochefort]_ [ref:Gómez-Jeria]_

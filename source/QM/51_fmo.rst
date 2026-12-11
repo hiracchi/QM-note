@@ -16,12 +16,12 @@ FMO2法 [ref:Tanaka1]_ において、
 .. math::
 
     \hat{H}_{I} = \sum_{i \in I} \left\{ -\frac{1}{2}\delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{J \ne I}^{N_{f}} d\pmb{r}'\frac{\rho_{J}(\pmb{r})}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
-    + \sum_{i \in I} \sum_{i > j \in I}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
+    + \sum_{i \in I} \sum_{j > i \in I}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
 
 .. math::
 
     \hat{H}_{IJ} = \sum_{i \in I,J} \left\{ -\frac{1}{2}\delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{K \ne I,J}^{N_{f}} d\pmb{r}'\frac{\rho_{K}(\pmb{r})}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
-    + \sum_{i \in I,J} \sum_{i > j \in I,J}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
+    + \sum_{i \in I,J} \sum_{j > i \in I,J}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
 
 ここで :math:`I, J, K` はフラグメントをあらわし、 :math:`\rho_{J}(\pmb{r})` はフラグメント :math:`J` に含まれる電子の座標 :math:`\pmb{r}'` 上での電子密度をあらわす。
 
@@ -74,9 +74,9 @@ Fock行列は以下のようにあらわされる。
     G^{\lambda}_{pq} = \sum_{r,s \in \lambda} P^{\lambda}_{rs} \left\{ \langle pq|rs \rangle -\frac{1}{2} \langle pr|qs \rangle \right\}
 
 
-:math:`\pmb{H}^{core, \lambda}` はフラグメント :math:`lambda` 内の1電子項、
-:math:`\pmb{G}^{\lambda}` はフラグメント :math:`lambda` 内の2電子項である。
-:math:`\pmb{V}^{\lambda}` はフラグメント :math:`lambda` 外からの静電相互作用(場)をあらわし、
+:math:`\pmb{H}^{core, \lambda}` はフラグメント :math:`\lambda` 内の1電子項、
+:math:`\pmb{G}^{\lambda}` はフラグメント :math:`\lambda` 内の2電子項である。
+:math:`\pmb{V}^{\lambda}` はフラグメント :math:`\lambda` 外からの静電相互作用(場)をあらわし、
 :math:`\mu^{K}` はフラグメント :math:`K` からの核-電子クーロン相互作用、
 :math:`\nu^{K}` はフラグメント :math:`K` からの電子-電子クーロン相互作用をあらわす。
 :math:`H^{\lambda}` の第3項における :math:`|\theta_{i} \rangle \langle \theta_{i}|` は

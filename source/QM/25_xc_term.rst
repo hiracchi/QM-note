@@ -12,11 +12,11 @@ HF法にはない電子相関を取り込み、MP2法より少しシミュレー
 - 手法はヤコブのハシゴに例えられる([ref:Sousa2007]_)。
 - 物理的に妥当かつ、パラメータの数が少数であればあるほど良いとされる。
   - Rung 1: 局所電子密度近似(Local Density Approximation; LDA)。計算コストが低い。一様電子ガス近似＋スレーター交換汎関数で、誤差が大きいです。
-  - Rung 2: 一般化勾配近似(Generalized Gradient Approximation; GGA)。局所電子密度だけではなくその勾配もパラメータに入れる。B88LYPなどが有名。
+  - Rung 2: 一般化勾配近似(Generalized Gradient Approximation; GGA)。局所電子密度だけではなくその勾配もパラメータに入れる。BLYPなどが有名。
   - Rung 3: meta GGA。さらに二次の勾配や運動エネルギー密度を使って補正する。
   - Rung 4: hybrid GGA/meta hybrid GGA。交換項として真の交換項(Hartree-Fock交換項)を混ぜる。B3LYPが有名。 wB97X-Vはhybrid GGA, wB97M-Vはmeta hybrid GGA。
   - Rung 5は double-hybrid GGA, double-hybrid meta GGA。double-hybridはMP2の電子相関項を混ぜる。計算コストは当然MP2並みに増える。
-  - 一般にDFTは分散力(dispersion)やvan derr Waals力が弱いといわれる。これらはMP2で取り込まれる(過大評価?)と言われる。分散力は双極子-双極子相互作用などに起因する弱い力で、r^6で下がる。GrimmeのD3などが有名。
+  - 一般にDFTは分散力(dispersion)やvan der Waals力が弱いといわれる。これらはMP2で取り込まれる(過大評価?)と言われる。分散力は双極子-双極子相互作用などに起因する弱い力で、r^6で下がる。GrimmeのD3などが有名。
 
 
 実装
@@ -346,7 +346,7 @@ grid法でのエネルギー微分
 
 .. math::
 
-    \nabla_A E^{XC_{\alpha}} = -2 \sum_{\mu}{}'\sum_{\nu}{P^{\alpha}_{\mu \nu} \int \left\{  \frac{\partial f}{\partial \rho_{\alpha}}\phi_{\mu}\nabla\phi{\nu} + X_{\mu \nu}\left\{ 2\frac{\partial f}{\partial \gamma_{\alpha \alpha}} \nabla\rho_{\alpha} + \frac{\partial f}{\partial \gamma_{\alpha \beta}}\nabla\rho_{\beta} \right\} \right\} d \pmb{r} }
+    \nabla_A E^{XC_{\alpha}} = -2 \sum_{\mu}{}'\sum_{\nu}{P^{\alpha}_{\mu \nu} \int \left\{  \frac{\partial f}{\partial \rho_{\alpha}}\phi_{\mu}\nabla\phi_{\nu} + X_{\mu \nu}\left\{ 2\frac{\partial f}{\partial \gamma_{\alpha \alpha}} \nabla\rho_{\alpha} + \frac{\partial f}{\partial \gamma_{\alpha \beta}}\nabla\rho_{\beta} \right\} \right\} d \pmb{r} }
 
 
 .. math::

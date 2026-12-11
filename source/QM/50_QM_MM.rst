@@ -33,7 +33,7 @@ QM/MM (quantum mechanical / molecular mechanical) 法は、
 ここで :math:`i, A, B` はそれぞれQM領域の電子、原子核、MM領域の原子核(点電荷)のインデックスである。
 第1項はQM領域にある電子とMM領域の原子とのクーロン相互作用、
 第2項はQM領域にある原子とMM領域の原子とのクーロン相互作用をあらわす。
-第3項はQM領域にある原子とMM領域の原子との斥力およびvan derr Waals力をあらわし、
+第3項はQM領域にある原子とMM領域の原子との斥力およびvan der Waals力をあらわし、
 ここではLennard-Jones型ポテンシャルで記述している。
 :math:`a, b` は経験的パラメータである。
 

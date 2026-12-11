@@ -72,7 +72,7 @@ DIIS法
 
 .. math::
 
-    X^{(n)} = \sum_{i}^{M} c_{i}X^{(n-1)}
+    X^{(n)} = \sum_{i}^{M} c_{i}X^{(n-i)}
 
 ここで
 
@@ -91,7 +91,7 @@ DIIS法
 
 .. math::
 
-    || \pmb{r} || = \sum_{ij}^{M} c_{i} c_{j} \left(\pmb{r}^{(n-i)}, \pmb{r}^{(n-j)} \right)
+    || \pmb{r} ||^{2} = \sum_{ij}^{M} c_{i} c_{j} \left(\pmb{r}^{(n-i)}, \pmb{r}^{(n-j)} \right)
 
 を最小にする。
 具体的には
@@ -171,8 +171,8 @@ DIIS法
 .. math::
 
     \pmb{p}_{c} &\equiv \sum_{k} | \psi^{(n-1)}_{k} \rangle \langle \psi^{(n-1)}_{k} | \\
-    &= \sum_{p} \sum_{q} \sum_{k} C^{(n-1)}_{pk} C^{(n-1)}_{qk} | g_{p} \rangle \langle g_{q} \rangle \\
-    &= \sum_{p} \sum_{q} P^{(n-1)}_{c, pq}| g_{p} \rangle \langle g_{q} \rangle
+    &= \sum_{p} \sum_{q} \sum_{k} C^{(n-1)}_{pk} C^{(n-1)}_{qk} | g_{p} \rangle \langle g_{q} | \\
+    &= \sum_{p} \sum_{q} P^{(n-1)}_{c, pq}| g_{p} \rangle \langle g_{q} |
 
 ここで
 
@@ -188,7 +188,7 @@ DIIS法
 
     I_{c} &\equiv \langle \phi^{(n)} | \pmb{p}_{c} | \psi^{(n)}_{i} \rangle \\
     &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \langle g_{r} |\pmb{p}_{c}| g_{s} \rangle \\
-    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \sum_{p} \sum_{q} P^{(n-1)}_{c, pq} \langle g_{r} |g_{p} \rangle \langle g_{q} \rangle| g_{s} \rangle \\
+    &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \sum_{p} \sum_{q} P^{(n-1)}_{c, pq} \langle g_{r} |g_{p} \rangle \langle g_{q} | g_{s} \rangle \\
     &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} \sum_{p} \sum_{q} P^{(n-1)}_{c, pq} S_{rp} S_{qs} \\
     &= \sum_{r} \sum_{s} C^{(n)}_{ri} C^{(n)}_{si} (\pmb{S} \pmb{P}^{(n-1)}_{c} \pmb{S})_{rs} 
 
@@ -206,8 +206,8 @@ DIIS法
     &= \sum_{p} \sum_{q} C^{(n)}_{pi} C^{(n-1)}_{qj} S_{pq} \\
     &= \left( C^{(n)\dagger} S C^{(n-1)} \right)_{ij}
 
-行列要素 :math:`M_{ij}` は :math:`0 \leq |M_{pq}| \leq 1` の値をとる。
-:math:`|M_{pq}|` の値が1に近いほど :math:`\phi^{(n)}_{i}` と :math:`\phi^{(n-1)}_{j}` の形が近いことを示す。
+行列要素 :math:`M_{ij}` は :math:`0 \leq |M_{ij}| \leq 1` の値をとる。
+:math:`|M_{ij}|` の値が1に近いほど :math:`\phi^{(n)}_{i}` と :math:`\phi^{(n-1)}_{j}` の形が近いことを示す。
 
 
 level shift法
