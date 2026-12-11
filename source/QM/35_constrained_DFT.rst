@@ -54,5 +54,5 @@ Kohn-Shamスキームでは、 :math:`E[\rho]` は以下のように求められ
 参考文献
 --------
 
-.. [ref:1] Q. Wu and T.V. Voorhis, JCTC, 2, 765-774, (2006).
+.. [ref:1] Q. Wu and T. Van Voorhis, JCTC, 2, 765-774, (2006).
 

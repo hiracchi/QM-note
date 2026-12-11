@@ -43,4 +43,4 @@ This is the recommended choice for computing ΔG of solvation.
 ===================
 
 .. [ref:PCM_review] J. Tomasi, B. Mennucci, and R. Cammi, “Quantum mechanical continuum solvation models,” Chem. Rev., 105 (2005) 2999-3093. DOI: 10.1021/cr9904009
-.. [ref:SMD] J. G. Kirkwood, “Theory of Solutions of Molecules Containing Widely Separated Charges with Special Application to Zwitterions,” J. Chem. Phys., 2 (1934) 351. DOI: 10.1063/1.1749489
+.. [ref:SMD] A.V. Marenich, C.J. Cramer, D.G. Truhlar, "Universal Solvation Model Based on Solute Electron Density and on a Continuum Model of the Solvent Defined by the Bulk Dielectric Constant and Atomic Surface Tensions", J. Phys. Chem. B, 113(18), 6378-6396 (2009); https://doi.org/10.1021/jp810292n

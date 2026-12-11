@@ -314,7 +314,7 @@ PARI-K法
 
 [ref:Manzer1]_
 [ref:Merlot]_
-[ref:Weigenda]_
+[ref:Weigend]_
 
 
 occ-RI-K法
@@ -344,6 +344,6 @@ occ-RI-K法
 .. [ref:Ochsenfeld2] C. Ochsenfeld, "Linear scaling exchange gradients for Hartree–Fock and hybrid density functional theory", Chem. Phys. Lett., 327, 216-223 (2000); https://doi.org/10.1016/S0009-2614(00)00865-4
 .. [ref:Manzer1] S.F. Manzer, E. Epifanovsky, M. Head-Gordon, "Efficient Implementation of the Pair Atomic Resolution of the Identity Approximation for Exact Exchange for Hybrid and Range-Separated Density Functionals", J. Chem. Theory Comput., 11, 518–527 (2015); https://doi.org/10.1021/ct5008586
 .. [ref:Merlot] P. Merlot, T. Kjærgaard, T. Helgaker, R. Lindh, F. Aquilante, S. Reine, T.B. Pedersen, "Attractive electron–electron interactions within robust local fitting approximations", J. Comput. Chem., 34, 1486-1496 (2013); https://doi.org/10.1002/jcc.23284
-.. [ref:Weigenda] F. Weigenda, "A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency", Phys. Chem. Chem. Phys., 4, 4285-4291 (2002); https://doi.org/10.1039/B204199P
+.. [ref:Weigend] F. Weigend, "A fully direct RI-HF algorithm: Implementation, optimised auxiliary basis sets, demonstration of accuracy and efficiency", Phys. Chem. Chem. Phys., 4, 4285-4291 (2002); https://doi.org/10.1039/B204199P
 .. [ref:Manzer2] S. Manzer, P.R. Horn, N. Mardirossian, M. Head-Gordon, "Fast, accurate evaluation of exact exchange: The occ-RI-K algorithm", J. Chem. Phys. 143, 024113 (2015); https://doi.org/10.1063/1.4923369
 

@@ -83,4 +83,4 @@ G. Klopman は半経験的分子軌道法による摂動法を用いて化学反
 --------
 
 .. [ref:1] Shriver & Atkins (2001), p.47
-.. [ref:2] G.Klopman, Chemical Reactivity and Reaction Paths, Willey (NewYork, 1974)
+.. [ref:2] G.Klopman, Chemical Reactivity and Reaction Paths, Wiley (NewYork, 1974)

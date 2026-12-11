@@ -5,7 +5,7 @@ ProteinDF関連論文リスト
 ProteinDF
 =======================================================================
 
-.. [Inaba2007] T. Inaba, N.Tsunekawa, T.iHirano, T.Yoshihiro, H.Kashiwagi, F.Sato. "Density functional calculation of the electronic structure on insulin hexamer", Chem. Phys. Lett., 434, 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
+.. [Inaba2007] T. Inaba, N.Tsunekawa, T.Hirano, T.Yoshihiro, H.Kashiwagi, F.Sato. "Density functional calculation of the electronic structure on insulin hexamer", Chem. Phys. Lett., 434, 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
 .. [Chiba2013] K.Chiba, T.Hirano, F.Sato, M.Okamoto, "Clarification of the role of protein in carbonmonoxy myoglobin by investigating electronic states", Int. J. Quant. Chem., 113, 2345-2354 (2013); https://doi.org/10.1002/qua.24459
 
 .. [Hirano2014] T.Hirano, F.Sato, "A third-generation density-functional-theory-based method for calculating canonical molecular orbitals of large molecules", Phys. Chem. Chem. Phys., 16, 14496-14503 (2014); https://doi.org/10.1039/C3CP55514C

@@ -158,10 +158,10 @@ Gが最大になる :math:`\gamma` を探し出す。
 参考文献
 ===================
 
-.. [ref:Kashiwagi1] H. Kashiwagi, H. Iwai, K. Tokieda, M. Era, T. Sumita, T. Yoshihiro F. Sato, "Convergence process with quasi-canonical localized orbital in all-electron SCF calculation on proteins", Mol. Phys., 101(1-2), 81-86, (2002); https://doi.org/10.1080/0026897021000026854
+.. [ref:Kashiwagi1] H. Kashiwagi, H. Iwai, K. Tokieda, M. Era, T. Sumita, T. Yoshihiro F. Sato, "Convergence process with quasi-canonical localized orbital in all-electron SCF calculation on proteins", Mol. Phys., 101(1-2), 81-86, (2003); https://doi.org/10.1080/0026897021000026854
 .. [ref:Pipek] J. Pipek, P.G. Mezey, "A fast intrinsic localization procedure applicable for ab initio and semiempirical linear combination of atomic orbital wave functions", J. Chem. Phys., 90(9), 4916-4926 (1989); https://doi.org/10.1063/1.456588
 .. [ref:Nishino] N. Nishino-Uemura, T. Hirano, F. Sato, "Study of the quasicanonical localized orbital method based on protein structures", J. Chem. Phys. 127(18), 184106 (2007); https://doi.org/10.1063/1.2786998
 .. [ref:Inaba1] T. Inaba, S. Tahara, N. Nisikawa, H. Kashiwagi, F. Sato, "All-electron density functional calculation on insulin with quasi-canonical localized orbitals", J. Comput. Chem., 26(10), 987-993 (2005); https://doi.org/10.1002/jcc.20239
-.. [ref:Inaba2] T. Inaba, N. Tsunekawa, T. Hirano, T. Yoshihiro, H. Kashiwagi, F. Sato, "Density functional calculation of the electronic structure on insulin hexamer", Chem. Phy. Lett., 434(4-6), 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
+.. [ref:Inaba2] T. Inaba, N. Tsunekawa, T. Hirano, T. Yoshihiro, H. Kashiwagi, F. Sato, "Density functional calculation of the electronic structure on insulin hexamer", Chem. Phys. Lett., 434(4-6), 331-335 (2007); https://doi.org/10.1016/j.cplett.2006.12.024
 
 

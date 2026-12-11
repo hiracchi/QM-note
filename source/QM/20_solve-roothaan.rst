@@ -202,7 +202,7 @@ Mulliken電荷の計算や各種収束法の選択により、行列積の利用
 参考文献
 =============================
 
-.. [ref:orb-cut] T. Inaba, F. Sato, J. Chem. Phys., 28, p.984 (2007)
+.. [ref:orb-cut] T. Inaba, F. Sato, J. Comput. Chem., 28, p.984 (2007)
 .. [ref:Carlson] B.C. Carlson, J.M. Keller, "Orthogonalization Procedures and the Localization of Wannier Functions", Phys. Rev. 105, 102 (1957); https://doi.org/10.1103/PhysRev.105.102
 .. [ref:Kashiwagi] H. Kashiwagi, F. Sasaki, "A generalization of the löwdin orthogonalization", Int. J. Quant. Chem. Symp., 7, 515-520 (1973); https://doi.org/10.1002/qua.560070758
 
