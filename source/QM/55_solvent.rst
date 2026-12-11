@@ -13,7 +13,7 @@ Poisson方程式
 
 .. math::
 
-    \delta \phi = - \frac{\rho}{\epsilon_{0}}
+    \Delta \phi = - \frac{\rho}{\epsilon_{0}}
 
 
 手法

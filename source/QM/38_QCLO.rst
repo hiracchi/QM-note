@@ -117,7 +117,7 @@ LO計算
 .. math::
     :label: G-value-2
 
-    G(\phi^{'}_{i}, \phi^{'}_{j}) = G(\phi_{i}, \phi_{j}) + A_{ij} + (A_{ij^{2} + B_{ij}^{2}})^{1/2} \cos{4 (\gamma - \alpha)}
+    G(\phi^{'}_{i}, \phi^{'}_{j}) = G(\phi_{i}, \phi_{j}) + A_{ij} + (A_{ij}^{2} + B_{ij}^{2})^{1/2} \cos{4 (\gamma - \alpha)}
 
 .. math::
 
