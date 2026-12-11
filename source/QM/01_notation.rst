@@ -65,10 +65,8 @@
 
 .. math::
 
-    \begin{align}
     \nabla &:= (\frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z}) \\
            &= \boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}
-    \end{align}
 
 
 
@@ -81,7 +79,6 @@
 
 .. math::
 
-    \begin{align}
     \Delta &:= \nabla^{2} \\
        &= (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) \\
        &= (\frac{\partial^{2}}{\partial x^{2}}, \frac{\partial^{2}}{\partial y^{2}}, \frac{\partial^{2}}{\partial z^{2}}) \\
@@ -89,7 +86,6 @@
         + \boldsymbol{ji} \frac{\partial}{\partial y} \frac{\partial}{\partial x} + \boldsymbol{j}^{2} \frac{\partial^{2}}{\partial y^{2}} + \boldsymbol{jl} \frac{\partial}{\partial y} \frac{\partial}{\partial z} 
         + \boldsymbol{ki} \frac{\partial}{\partial z} \frac{\partial}{\partial x} + \boldsymbol{kj} \frac{\partial}{\partial z} \frac{\partial}{\partial y} + \boldsymbol{k}^{2} \frac{\partial^{2}}{\partial l^{2}} \\
        &= \frac{\partial^{2}}{\partial x^{2}} + \frac{\partial^{2}}{\partial y^{2}} + \frac{\partial^{2}}{\partial z^{2}}
-    \end{align}
 
 
 

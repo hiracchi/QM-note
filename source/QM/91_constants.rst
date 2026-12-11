@@ -34,11 +34,9 @@
 
 .. math::
 
-    \begin{align}
     E_h &= 4.3597447222071(85) \times 10^{-18} \ \mathrm{J} \\
         &= 4.3597447222071(85) \times 10^{-18} \ \mathrm{J} \ / \ 0.624150934 \times 10^{19} \ \mathrm{J eV^{-1}} = 27.211 \ \mathrm{eV} \\
         &= 4.3597447222071(85) \times 10^{-18} \ \mathrm{J} \ / \ 4.184 \mathrm{J kcal^{-1}} \times 6.02214076 \times 10^{23} \mathrm{mol^{-1}} = 627.51 \mathrm{kcal mol^{-1}}
-    \end{align}
 
 
 

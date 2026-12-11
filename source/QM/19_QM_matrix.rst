@@ -198,14 +198,13 @@ https://risalc.info/src/unitary-Hermite-exponential.html
 
 .. math::
 
-    \begin{split}
     & V^{\dagger} U V \\
     &=
     \begin{pmatrix}
     \sum_{k=0}^{\infty}{\frac{1}{k!} \left( i \theta_{1} \right)^{k}} & 0                                                               & \cdots & 0 \\
-    0                                                               & \sum_{k=0}^{\inf}{\frac{1}{k!} \left( i \theta_{2} \right)^{k}} & \cdots & 0 \\
+    0                                                               & \sum_{k=0}^{\infty}{\frac{1}{k!} \left( i \theta_{2} \right)^{k}} & \cdots & 0 \\
     \vdots                                                          & \vdots                                                          & \ddots & \vdots \\
-    0                                                               & 0                                                               & \cdots & \sum_{k=0}^{\inf}{\frac{1}{k!} \left( i \theta_{n} \right)^{k}} \\
+    0                                                               & 0                                                               & \cdots & \sum_{k=0}^{\infty}{\frac{1}{k!} \left( i \theta_{n} \right)^{k}} \\
     \end{pmatrix} 
     \\
     &= \sum_{k=0}^{\infty} {\frac{i^{k}}{k!}}
@@ -215,7 +214,6 @@ https://risalc.info/src/unitary-Hermite-exponential.html
     \vdots         & \vdots         & \ddots & \vdots \\
     0              & 0              & \cdots & \theta_{n}^{k} \\
     \end{pmatrix} 
-    \end{split}
 
 
 となる。
