@@ -51,6 +51,13 @@ TeX Live は Docker イメージ（`mise.toml` の `TEXLIVE_IMAGE`、初期値�
 `main` ブランチに push すると、GitHub Actions (`.github/workflows/pages.yml`) が HTML 版と PDF 版をビルドし、GitHub Pages に公開します。
 初回のみ、リポジトリの Settings → Pages → Source で「GitHub Actions」を選択してください。
 
+`main` 以外のブランチに push した場合は、ビルドだけを行い公開はしません。PDF のビルドが通るかをローカルに TeX を入れずに確認できます。
+ビルドに失敗すると、ログ (`build/*.log`、`build/latex/QM-note.log`) が artifact として 7 日間保存されます。
+
+```sh
+gh run download <run-id> -n build-logs
+```
+
 ## Markdown で書く
 
 `source/QM/` または `source/QC/` に `.md` ファイルを置くと、`.rst` と同様にファイル名順で目次へ取り込まれます。

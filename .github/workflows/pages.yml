@@ -1,24 +1,22 @@
-name: Deploy to GitHub Pages
+name: Build and deploy to GitHub Pages
 
+# どのブランチでも HTML と PDF をビルドして確認し、公開は main のときだけ行う
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # TeX Live はローカルと同じく Docker イメージ (mise.toml の TEXLIVE_IMAGE) を使う
       - name: Install Graphviz
@@ -26,7 +24,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends graphviz
 
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
 
       - name: Install Python dependencies
         run: mise run setup
@@ -34,16 +32,33 @@ jobs:
       - name: Build HTML and PDF
         run: mise run site
 
-      - uses: actions/upload-pages-artifact@v3
+      # 失敗したら gh run download でログを取得できるようにする
+      - name: Upload build logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: |
+            build/*.log
+            build/latex/QM-note.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/html
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
