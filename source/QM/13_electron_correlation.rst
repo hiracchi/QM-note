@@ -47,8 +47,8 @@ Hartree-Fock波動関数 :math:`\Psi_{0}` を参照波動関数とし、
 
 .. math::
 
-    \Phi_{0} = c_{0}|\Psi_{0} \rangle + \sum_{ai}{c^{i}_{a} | \Psi^{i}_{a}} \rangle + \sum_{a<b \\ i<j}{c^{ij}_{ab} | \Psi^{ij}_{ab}} \rangle 
-    + \sum_{a<b<c \\ i<j<k}{c^{ijk}_{abc} | \Psi^{ijk}_{abc}} \rangle + \sum_{i<j<k<l \\ r<s<t<u}{c^{ijkl}_{abcd} | \Psi^{ijkl}_{abcd}} \rangle + \cdots
+    \Phi_{0} = c_{0}|\Psi_{0} \rangle + \sum_{ai}{c^{i}_{a} | \Psi^{i}_{a}} \rangle + \sum_{\substack{a<b \\ i<j}}{c^{ij}_{ab} | \Psi^{ij}_{ab}} \rangle 
+    + \sum_{\substack{a<b<c \\ i<j<k}}{c^{ijk}_{abc} | \Psi^{ijk}_{abc}} \rangle + \sum_{\substack{i<j<k<l \\ r<s<t<u}}{c^{ijkl}_{abcd} | \Psi^{ijkl}_{abcd}} \rangle + \cdots
 
 
 .. math::
