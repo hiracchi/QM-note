@@ -359,9 +359,9 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
 
 .. math::
 
-    F | \Psi \rangle &=& | \Psi \rangle \epsilon \\
-    \epsilon &=& (\epsilon_{ij}) \\
-    \Psi \rangle &=& 
+    F | \Psi \rangle &= | \Psi \rangle \epsilon \\
+    \epsilon &= (\epsilon_{ij}) \\
+    | \Psi \rangle &= 
     \left(
     \begin{array}{c}
     \psi_{1} \\
