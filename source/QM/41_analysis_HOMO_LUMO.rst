@@ -61,18 +61,18 @@ Klopmanの反応性予測
 -------------------
 
 G. Klopman は半経験的分子軌道法による摂動法を用いて化学反応性を予測した [ref:2]_。
-:math:`\Delta E` は、反応初期において2つの化学種の相互作用により安定化される場合の安定化の大きさを示す。
-:math:`\Delta E` が大きいと活性化エネルギーの低下に寄与し、反応速度が大きくなる。
+:math:`\Delta E` は、反応初期における2つの化学種の相互作用によるエネルギー変化であり、負の値が安定化をあらわす。
+:math:`|\Delta E|` が大きい(安定化が大きい)と活性化エネルギーの低下に寄与し、反応速度が大きくなる。
 
 .. math::
 
-    \Delta E = - \frac{q_{nucleophile} q_{electrophile}}{\epsilon_{0} R} 
+    \Delta E = - \frac{q_{nucleophile} q_{electrophile}}{\varepsilon R} 
     + \frac{2 (C_{nucleophile} C_{electrophile} \beta_{nucleophile, electrophile})^{2}}{\epsilon_{HOMO (nucleophile)} - \epsilon_{LUMO (electrophile)}}
 
 
 ここで
 :math:`q_{nucleophile}` 、 :math:`q_{electrophile}` は求核剤、求電子剤の反応点の全電荷、
-:math:`\epsilon_{0}` は反応点局部の比誘電率、
+:math:`\varepsilon` は反応点局部の比誘電率、
 :math:`R` は反応点間の距離、
 :math:`C_{nucleophile}` 、 :math:`C_{electrophile}` は求核剤、求電子剤の分子軌道の係数、
 :math:`\epsilon_{HOMO (nucleophile)}` 、 :math:`\epsilon_{LUMO (electrophile)}` は求核剤のHOMO、求電子剤のLUMOの軌道エネルギー、

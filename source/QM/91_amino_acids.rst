@@ -82,7 +82,7 @@
     "ヒスチジン", "HIS (HID)", "H", |hid|
     "ヒスチジン", "HIS (HIE)", "H", |hie|
     "ヒスチジン", "HIS (HIP)", "H", |hip|
-    "アスパラギン", "ASN", "N", |asp|
+    "アスパラギン", "ASN", "N", |asn|
     "グルタミン", "GLN", "Q", |gln|
     "セリン", "SER", "S", |ser|
     "トレオニン", "THR", "T", |thr|

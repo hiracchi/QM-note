@@ -15,12 +15,12 @@ FMO2法 [ref:Tanaka1]_ において、
 
 .. math::
 
-    \hat{H}_{I} = \sum_{i \in I} \left\{ -\frac{1}{2}\delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{J \ne I}^{N_{f}} d\pmb{r}'\frac{\rho_{J}(\pmb{r})}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
+    \hat{H}_{I} = \sum_{i \in I} \left\{ -\frac{1}{2}\Delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{J \ne I}^{N_{f}} \int d\pmb{r}'\frac{\rho_{J}(\pmb{r}')}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
     + \sum_{i \in I} \sum_{j > i \in I}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
 
 .. math::
 
-    \hat{H}_{IJ} = \sum_{i \in I,J} \left\{ -\frac{1}{2}\delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{K \ne I,J}^{N_{f}} d\pmb{r}'\frac{\rho_{K}(\pmb{r})}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
+    \hat{H}_{IJ} = \sum_{i \in I,J} \left\{ -\frac{1}{2}\Delta_{i} -\sum_{A}\frac{Z_{A}}{|\pmb{r}_{i} - \pmb{R}_{A}|} + \sum_{K \ne I,J}^{N_{f}} \int d\pmb{r}'\frac{\rho_{K}(\pmb{r}')}{|\pmb{r}_{i}-\pmb{r}'|} \right\} 
     + \sum_{i \in I,J} \sum_{j > i \in I,J}\frac{1}{|\pmb{r}_{i}-\pmb{r}_{j}|}
 
 ここで :math:`I, J, K` はフラグメントをあらわし、 :math:`\rho_{J}(\pmb{r})` はフラグメント :math:`J` に含まれる電子の座標 :math:`\pmb{r}'` 上での電子密度をあらわす。
@@ -39,7 +39,7 @@ FMO2法では、全体の電子のエネルギーと電子密度は以下のよ�
 
     E \approx \sum_{I>J}E_{IJ} - (N_{f} - 2)\sum_{I}E_{I}
 
-    \rho_{\pmb{r}} \approx \sum_{I>J}\rho_{IJ}(\pmb{r}) - (N_{f} - 2)\sum_{I}\rho(\pmb{r})
+    \rho(\pmb{r}) \approx \sum_{I>J}\rho_{IJ}(\pmb{r}) - (N_{f} - 2)\sum_{I}\rho_{I}(\pmb{r})
 
 
 閉殻系のHartree-Fock-Roothaan方程式は以下のようになる。

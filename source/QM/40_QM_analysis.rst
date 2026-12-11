@@ -7,7 +7,7 @@
 
 .. math::
 
-    P^{\sigma}_{pq} = 2 \sum_{i}^{N_{occ.}} C^{\sigma}_{pi} C^{\sigma *}_{qi}
+    P^{\sigma}_{pq} = \sum_{i}^{N_{occ.}^{\sigma}} C^{\sigma}_{pi} C^{\sigma *}_{qi}
 
 
 電荷密度行列
@@ -30,9 +30,12 @@
 各MOごとのAOの割合
 ==================
 
+2つのAO :math:`\phi_{1}, \phi_{2}` からなるMO :math:`\psi = C_{1}\phi_{1} + C_{2}\phi_{2}` において、
+AO :math:`\phi_{1}` の割合(Mulliken の分割による)は次のようになる。
+
 .. math::
 
-    \frac{C_{1} S_{12} C_{2}}{{C_{1}}^{2} + 2 C_{1}C_{2} + {C_{2}}^{2}}
+    \frac{{C_{1}}^{2} + C_{1} C_{2} S_{12}}{{C_{1}}^{2} + 2 C_{1} C_{2} S_{12} + {C_{2}}^{2}}
 
 
 電子数解析
@@ -65,7 +68,7 @@ Mulliken population
 
     N_{AB} = \sum_{p \in A}\sum_{q \in B} P_{pq} S_{pq}
 
-:math:`N_{AB} > 0` なら結合軸あり、:math:`N_{AB} < 0` なら結合軸なしと判断する。
+:math:`N_{AB} > 0` なら結合性、:math:`N_{AB} < 0` なら反結合性と判断する。
 
 
 Löwdin population
@@ -128,11 +131,11 @@ ESPの誤差が最小となる原子電荷を求めれば良い。
     \sum_{i}^{N_{grid}}\sum_{B}^{N_{atom}} \frac{q_{B}}{r_{iA} r_{iB}} + \lambda' &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}} 
     \qquad (\lambda' = \frac{1}{2} \lambda)
 
-また :math:`\frac{\partial \lambda}{\partial q_{A}} = 0` より
+また :math:`\frac{\partial Z}{\partial \lambda} = 0` より
 
 .. math::
 
-    \frac{\partial \lambda}{\partial q_{A}} = \sum_{A}^{N_{atom}} q_{A} - Q_{total} = 0
+    \frac{\partial Z}{\partial \lambda} = \sum_{A}^{N_{atom}} q_{A} - Q_{total} = 0
 
 
 以上より
@@ -144,7 +147,7 @@ ESPの誤差が最小となる原子電荷を求めれば良い。
     \alpha_{1, 1}         & \alpha_{1, 2}         & \ldots & \alpha_{1, N_{atom}}          & 1 \\
     \alpha_{2, 1}         & \alpha_{2, 2}         & \ldots & \alpha_{2, N_{atom}}          & 1 \\
     \vdots                & \vdots                & \ddots & \vdots                        & 1 \\
-    \alpha_{N_{atom}, 1}  & \alpha_{N_{atom}, 2}  & \ldots & \alpha_{N_{atom}, N_{alpha}}  & 1 \\
+    \alpha_{N_{atom}, 1}  & \alpha_{N_{atom}, 2}  & \ldots & \alpha_{N_{atom}, N_{atom}}  & 1 \\
     1                     & 1                     & \ldots & 1                             & 0 \\
     \end{array}
     \right)
@@ -153,8 +156,8 @@ ESPの誤差が最小となる原子電荷を求めれば良い。
     q_{1}   \\
     q_{2} \\
     \vdots  \\
-    1_{N_{atom}}   \\
-    \lambda \\
+    q_{N_{atom}}   \\
+    \lambda' \\
     \end{array}
     \right)
     = 
@@ -163,7 +166,7 @@ ESPの誤差が最小となる原子電荷を求めれば良い。
     \beta_{1}      \\
     \beta_{2}      \\
     \vdots \\
-    \beta_{N_{alpha}}      \\
+    \beta_{N_{atom}}      \\
     Q_{total}      \\
     \end{array}
     \right)
@@ -171,7 +174,7 @@ ESPの誤差が最小となる原子電荷を求めれば良い。
 
 .. math::
 
-    \alpha_{A, B} &= \sum_{i}^{N_{grid}}\sum_{B}^{N_{atom}} \frac{1}{r_{iA} r_{iB}}
+    \alpha_{A, B} &= \sum_{i}^{N_{grid}} \frac{1}{r_{iA} r_{iB}}
 
     \beta_{A} &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}}
 
@@ -198,14 +201,15 @@ ESP評価関数 :math:`\chi_{esp}^{2}` に制限関数 :math:`\chi_{restrained}^
 
 .. math::
 
-    \chi_{restrained}^{2} = \sum_{A}^{N_{atom}} (q_{A} - q_{0A})^{2}
+    \chi_{restrained}^{2} = a \sum_{A}^{N_{atom}} (q_{A} - q_{0A})^{2}
 
-一方、調和型は以下の通り。
+一方、双曲型は以下の通り。
 
 .. math::
 
-    \chi_{restrained}^{2} = \sum_{A}^{N_{atom}} \left\{ (q_{A} - q_{0A})^{2} + b^{2} \right\}^{1/2} - b
+    \chi_{restrained}^{2} = a \sum_{A}^{N_{atom}} \left[ \left\{ (q_{A} - q_{0A})^{2} + b^{2} \right\}^{1/2} - b \right]
 
+ここで :math:`a` は制限の強さをあらわす重み、 :math:`q_{0A}` は制限の目標値(通常は0)である。
 
 したがって、RESP電荷を求めるには、以下の関数の最小値を求めれば良い。
 
@@ -219,18 +223,18 @@ ESP評価関数 :math:`\chi_{esp}^{2}` に制限関数 :math:`\chi_{restrained}^
 
 .. math::
 
-    \alpha_{A,B} &= \sum_{i}^{N_{grid}}\sum_{B}^{N_{atom}} \frac{1}{r_{iA} r_{iB}} + 2 \delta_{A,B}
+    \alpha_{A,B} &= \sum_{i}^{N_{grid}} \frac{1}{r_{iA} r_{iB}} + a \delta_{A,B}
 
-    \beta_{A} &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}} + 2 q_{0A}
+    \beta_{A} &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}} + a q_{0A}
 
 
-双極型では
+双曲型では
 
 .. math::
 
-    \alpha_{A,B} &= \sum_{i}^{N_{grid}}\sum_{B}^{N_{atom}} \frac{1}{r_{iA} r_{iB}} + \delta_{A,B} \frac{1}{\sqrt{(q_{A} - q_{0A})^{2} + b^{2}} }
+    \alpha_{A,B} &= \sum_{i}^{N_{grid}} \frac{1}{r_{iA} r_{iB}} + \delta_{A,B} \frac{a}{2\sqrt{(q_{A} - q_{0A})^{2} + b^{2}} }
 
-    \beta_{A} &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}} + \frac{q_{0A}}{\sqrt{(q_{A} - q_{0A})^{2} + b^{2}} }
+    \beta_{A} &= \sum_{i}^{N_{grid}} \frac{V_{i}}{r_{iA}} + \frac{a q_{0A}}{2\sqrt{(q_{A} - q_{0A})^{2} + b^{2}} }
 
 
 ESP電荷の評価方法
@@ -238,7 +242,7 @@ ESP電荷の評価方法
 
 .. math::
 
-    RRMS = \sqrt{ \frac{\sum_{i}^{N_{grid}} (V_{i} - \hat{V}_{2})^2 }{ \sum_{i}^{N_{grid}} V_{i}^{2}} }
+    RRMS = \sqrt{ \frac{\sum_{i}^{N_{grid}} (V_{i} - \hat{V}_{i})^2 }{ \sum_{i}^{N_{grid}} V_{i}^{2}} }
 
 
 
