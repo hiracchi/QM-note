@@ -74,5 +74,6 @@ latex_elements = {
     "pointsize": "10pt",
     "preamble": r"""
 \usepackage{bm}
+\usepackage[version=4]{mhchem}
 """,
 }

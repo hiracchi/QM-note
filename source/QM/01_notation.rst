@@ -159,7 +159,6 @@ Russel-Saunders結合(Russel-Saunders coupling)
 
 .. math::
 
-   \require{mhchem}
    \ce{E + S <=> ES -> ES* -> E + P}
 
 
