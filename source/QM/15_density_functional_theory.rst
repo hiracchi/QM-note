@@ -186,8 +186,8 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 
 .. math::
 
-    E^{C(VWN) P,F}(\rho) = A_{P, F} \left\{ ln{\frac{x^{2}}{X_{P, F}(x)}} + \frac{2b_{P, F}}{Q_{P, F}} \tan^{-1}{\frac{Q_{P,F}}{2x + b_{P,F}}} \\
-    - \frac{b_{P,F} a_{P, F}}{X_{P, F}(a_{P,F})} \left[ ln\frac{(x - a_{P,F})^{2}}{X_{P,F}(x)} + \frac{2(b_{P,F} + 2a_{P,F})}{Q_{P,F}} \tan^{-1}{\frac{Q_{P,F}}{2x + b_{P,F}}} \right] \right\}
+    E^{C(VWN) P,F}(\rho) = A_{P, F} \left\{ ln{\frac{x^{2}}{X_{P, F}(x)}} + \frac{2b_{P, F}}{Q_{P, F}} \tan^{-1}{\frac{Q_{P,F}}{2x + b_{P,F}}} \right. \\
+    \left. - \frac{b_{P,F} a_{P, F}}{X_{P, F}(a_{P,F})} \left[ ln\frac{(x - a_{P,F})^{2}}{X_{P,F}(x)} + \frac{2(b_{P,F} + 2a_{P,F})}{Q_{P,F}} \tan^{-1}{\frac{Q_{P,F}}{2x + b_{P,F}}} \right] \right\}
 
 .. math::
 
