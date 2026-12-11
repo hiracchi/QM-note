@@ -21,16 +21,15 @@ SCF繰り返し計算のフローチャート
 分子積分をSCF繰り返し計算前にファイルなどに保存し、
 SCF繰り返し計算中は保存された値を読み込んで積分値を利用するものである。
 
-.. blockdiag::
+.. graphviz::
 
-    blockdiag {
-        orientation = portrait
-        node_width = 320;  // default value is 128
+    digraph scf_gen1 {
+        node [shape = box, width = 4.5];
 
-        "start" [shape = flowchart.terminator];
-        "converged?" [shape = flowchart.condition];
-        "end" [shape = flowchart.terminator];
-        "calculate and store ERIs to files" [color = "#ffc0cb", textcolor="#000000"];
+        "start" [shape = oval];
+        "converged?" [shape = diamond];
+        "end" [shape = oval];
+        "calculate and store ERIs to files" [style = filled, fillcolor = "#ffc0cb"];
 
         "start" -> "calculate core Hamiltonian" 
         -> "calculate and store ERIs to files" 
@@ -45,16 +44,15 @@ SCF繰り返し計算中は保存された値を読み込んで積分値を利�
 第2世代は一般にはDirect法とよばれ、現在主流として使われている。
 SCF繰り返し計算中にオンデマンドに分子積分を計算し、Fock行列を作成するものである。
 
-.. blockdiag::
+.. graphviz::
 
-    blockdiag {
-        orientation = portrait
-        node_width = 320;  // default value is 128
+    digraph scf_gen2 {
+        node [shape = box, width = 4.5];
 
-        "start" [shape = flowchart.terminator];
-        "converged?" [shape = flowchart.condition];
-        "end" [shape = flowchart.terminator];
-        "calculate ERIs and build J and K" [color = "#ffc0cb", textcolor="#000000"];
+        "start" [shape = oval];
+        "converged?" [shape = diamond];
+        "end" [shape = oval];
+        "calculate ERIs and build J and K" [style = filled, fillcolor = "#ffc0cb"];
 
         "start" -> "calculate core Hamiltonian" 
         -> "setup density matrix"
@@ -72,18 +70,17 @@ SCF繰り返し計算中にオンデマンドに分子積分を計算し、Fock�
 SCF繰り返し計算前に、4中心積分をCholeskyベクトルの形で保存し、
 SCF繰り返し計算中はCholeskyベクトルから行列演算のみでRoothaan方程式を解くものである。
 
-.. blockdiag::
+.. graphviz::
 
-    blockdiag {
-        orientation = portrait
-        node_width = 320;  // default value is 128
+    digraph scf_gen3 {
+        node [shape = box, width = 4.5];
 
-        "start" [shape = flowchart.terminator];
-        "converged?" [shape = flowchart.condition];
-        "end" [shape = flowchart.terminator];
-        "calculate and store ERIs as Cholesky vectors" [color = "#ffc0cb", textcolor="#000000"];
-        "build J and K by using the Cholesky vectors" [color = "#ffc0cb", textcolor="#000000"];
-        "calculate XC by grid-free method" [color = "#ffc0cb", textcolor="#000000"];
+        "start" [shape = oval];
+        "converged?" [shape = diamond];
+        "end" [shape = oval];
+        "calculate and store ERIs as Cholesky vectors" [style = filled, fillcolor = "#ffc0cb"];
+        "build J and K by using the Cholesky vectors" [style = filled, fillcolor = "#ffc0cb"];
+        "calculate XC by grid-free method" [style = filled, fillcolor = "#ffc0cb"];
 
         "start" -> "calculate core Hamiltonian" 
         -> "calculate and store ERIs as Cholesky vectors" 

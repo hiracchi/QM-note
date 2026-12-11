@@ -135,15 +135,14 @@ Kohn-Sham行列 :math:`F` を作る、入力としてのLCAO係数行列 :math:`
 10. LCAO行列から密度行列やエネルギー、その他物理量を計算する。
 11. 収束の判定を行う。収束した場合は、繰り返し計算を終了する。収束しなかった場合は、新しい電子密度を作成して6に戻る。
 
-.. blockdiag::
+.. graphviz::
 
-    blockdiag {
-        orientation = portrait
-        node_width = 256;  // default value is 128
+    digraph scf {
+        node [shape = box, width = 3.5];
 
-        "start" [shape = flowchart.terminator];
-        "converged?" [shape = flowchart.condition];
-        "end" [shape = flowchart.terminator];
+        "start" [shape = oval];
+        "converged?" [shape = diamond];
+        "end" [shape = oval];
 
         "start" -> "calculate core Hamiltonian" -> "calculate and store ERIs" -> "setup density matrix"
         -> "use stored ERIs to calculate J and K" -> "calculate XC by grid-based integration" -> "construct the Kohn-Sham matrix" -> "solve FC=SCe"

@@ -2,72 +2,72 @@
 アミノ酸
 =============================
 
-.. |asp| image:: amino_acids/ASP.svg
+.. |asp| image:: amino_acids/ASP.*
    :width: 120px
 
 
-.. |glu| image:: amino_acids/GLU.svg
+.. |glu| image:: amino_acids/GLU.*
    :width: 120px
 
 
-.. |lys| image:: amino_acids/LYS.svg
+.. |lys| image:: amino_acids/LYS.*
    :width: 120px
 
-.. |arg| image:: amino_acids/ARG.svg
+.. |arg| image:: amino_acids/ARG.*
    :width: 120px
 
-.. |hid| image:: amino_acids/HID.svg
+.. |hid| image:: amino_acids/HID.*
    :width: 120px
 
-.. |hie| image:: amino_acids/HIE.svg
+.. |hie| image:: amino_acids/HIE.*
    :width: 120px
 
-.. |hip| image:: amino_acids/HIP.svg
+.. |hip| image:: amino_acids/HIP.*
    :width: 120px
 
-.. |asn| image:: amino_acids/ASN.svg
+.. |asn| image:: amino_acids/ASN.*
    :width: 120px
 
-.. |gln| image:: amino_acids/GLN.svg
+.. |gln| image:: amino_acids/GLN.*
    :width: 120px
 
-.. |ser| image:: amino_acids/SER.svg
+.. |ser| image:: amino_acids/SER.*
    :width: 120px
 
-.. |thr| image:: amino_acids/THR.svg
+.. |thr| image:: amino_acids/THR.*
    :width: 120px
 
-.. |tyr| image:: amino_acids/TYR.svg
+.. |tyr| image:: amino_acids/TYR.*
    :width: 120px
 
-.. |pro| image:: amino_acids/PRO.svg
+.. |pro| image:: amino_acids/PRO.*
    :width: 120px
 
-.. |phe| image:: amino_acids/PHE.svg
+.. |phe| image:: amino_acids/PHE.*
    :width: 120px
 
-.. |ala| image:: amino_acids/ALA.svg
+.. |ala| image:: amino_acids/ALA.*
    :width: 120px
 
-.. |val| image:: amino_acids/VAL.svg
+.. |val| image:: amino_acids/VAL.*
    :width: 120px
 
-.. |leu| image:: amino_acids/LEU.svg
+.. |leu| image:: amino_acids/LEU.*
    :width: 120px
 
-.. |ile| image:: amino_acids/ILE.svg
+.. |ile| image:: amino_acids/ILE.*
    :width: 120px
 
-.. |met| image:: amino_acids/MET.svg
+.. |met| image:: amino_acids/MET.*
    :width: 120px
 
-.. |trp| image:: amino_acids/TRP.svg
+.. |trp| image:: amino_acids/TRP.*
    :width: 120px
 
-.. |gly| image:: amino_acids/GLY.svg
+.. |gly| image:: amino_acids/GLY.*
    :width: 120px
 
-.. |cys| image:: amino_acids/CYS.svg
+.. |cys| image:: amino_acids/CYS.*
    :width: 120px
 
 
