@@ -149,9 +149,8 @@ Slater行列式の線形結合
     = - \Psi(\cdots, \pmb{x}_{j}, \cdots, \pmb{x}_{i}, \cdots, \pmb{x}_{N_{elec}})
 
 
-ここで、全電子のSchrödinger方程式 :eq:`schrodinger-eq-elec-1` は線形演算子のみで表される線型方程式である。
-線型方程式は、その解の線形結合も同じ方程式を満たす(重ね合わせの原理)。
-したがって、式 :eq:`schrodinger-eq-elec-1` の解はSlater行列式の線型結合であらわされる。
+1電子軌道の完全系から作ったSlater行列式の全体は、反対称な多電子関数の完全系をなす。
+したがって、式 :eq:`schrodinger-eq-elec-1` の解はSlater行列式の線型結合であらわすことができる。
 
 .. math::
     :label: slater-determinant-1
@@ -194,7 +193,7 @@ Slaterは多電子系の波動関数を次のような行列式で表現した(S
     \end{cases}
 
 ここで :math:`\phi^{\alpha}_{ki}(r)` 、 :math:`\phi^{\beta}_{ki}(r)` は空間軌道、
-:math:`\alpha(\omega)` 、   :math:`\beta(\omega)` はスピン軌道である。
+:math:`\alpha(\omega)` 、   :math:`\beta(\omega)` はスピン関数である。
 
 このような波動関数を試行関数として
 
@@ -309,13 +308,13 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
 
 .. math::
 
-    F|\psi_{i} \rangle = \sum_{\epsilon_ji} | \psi_{i} \rangle
+    F|\psi_{i} \rangle = \sum_{j} \epsilon_{ji} | \psi_{j} \rangle
 
 .. math::
 
     F = h + \sum_{j}^{N_{elec}} \{ J(j) - K(j) \}
 
-ここで :math:`F` はFock演算子とよばれる。また :math:`J(j)` 、 :math:`K(j)` はそれぞれ原子核
+ここで :math:`F` はFock演算子とよばれる。また :math:`J(j)` 、 :math:`K(j)` はそれぞれクーロン演算子、交換演算子とよばれ、
 
 .. math::
 
@@ -337,7 +336,7 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
 
 .. math::
 
-    \sum_{i}^{N_{elec}} = \sum_{i}^{N_{elec}} \{ -\frac{1}{2} \Delta(i) - \sum_{A}^{N_{atom}}\frac{Z_{A}}{| r_{i} - R_{A}|} \}
+    \sum_{i}^{N_{elec}} h(i) = \sum_{i}^{N_{elec}} \{ -\frac{1}{2} \Delta(i) - \sum_{A}^{N_{atom}}\frac{Z_{A}}{| r_{i} - R_{A}|} \}
 
 
 この電子密度を用いると、以下のHartree-Fock方程式が得られる。
@@ -349,11 +348,11 @@ Hartree-Fock方程式はHartree-Fockエネルギー期待値 :eq:`hartree-fock-e
 
 .. math::
 
-    F = - \frac{1}{2} \Delta - \sum_{A}^{N_{atom}}\frac{Z_{A}}{|r - R_{A}|} + \int \frac{\rho(x')}{|r-r'|} dx + \mu_{X} \\
+    F = - \frac{1}{2} \Delta - \sum_{A}^{N_{atom}}\frac{Z_{A}}{|r - R_{A}|} + \int \frac{\rho(x')}{|r-r'|} dx' + \mu_{X} \\
     \mu_{X}\phi_{i}(x) = - \int\frac{\rho(x,x') \phi_{i}(x')}{|r-r'|}dx'
 
 ここで、Fock演算子から得られる物理量(固有値)は実数であるという要請から、Fock演算子はエルミート演算子である。
-つまり波動関数のユニタリ変換に対して不変である。
+また、Fock演算子は密度行列 :math:`\rho(x, x')` を通じてのみ軌道に依存し、 :math:`\rho(x, x')` は占有軌道どうしのユニタリ変換に対して不変であるため、Fock演算子もこの変換に対して不変である。
 
 Hartree-Fock方程式 :eq:`hartree-fock-eq` 
 
@@ -430,7 +429,7 @@ Hartree-Fock方程式 :eq:`hartree-fock-eq`
 
 .. math::
 
-    \rho^{\sigma} = \sum_{i}^{N_{elec, \alpha}} \phi^{\sigma}_{i}(r) \phi^{\sigma *}_{i}(r') \\
+    \rho^{\sigma}(r, r') = \sum_{i}^{N_{elec, \sigma}} \phi^{\sigma}_{i}(r) \phi^{\sigma *}_{i}(r') \\
     \rho(r, r') = \rho^{\alpha}(r, r') + \rho^{\beta}(r, r') \\
     \rho(r) \equiv \rho(r, r) = \rho^{\alpha}(r) + \rho^{\beta}(r)
 

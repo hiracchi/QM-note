@@ -78,17 +78,14 @@
 すなわち、 ナブラ( :math:`\nabla` )により偏微分作用素を項とするベクトルが得られる。
 
 
-ラプラシアン(:math:`\Delta`)は :math:`\nabla` の二乗と定義される。
+ラプラシアン(:math:`\Delta`)は :math:`\nabla` どうしの内積と定義される。
 
 
 .. math::
 
-    \Delta &:= \nabla^{2} \\
-       &= (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) \\
-       &= (\frac{\partial^{2}}{\partial x^{2}}, \frac{\partial^{2}}{\partial y^{2}}, \frac{\partial^{2}}{\partial z^{2}}) \\
-       &= \boldsymbol{i}^{2} \frac{\partial^{2}}{\partial x^{2}} + \boldsymbol{ij} \frac{\partial}{\partial x} \frac{\partial}{\partial y} + \boldsymbol{ik} \frac{\partial}{\partial x} \frac{\partial}{\partial z}
-        + \boldsymbol{ji} \frac{\partial}{\partial y} \frac{\partial}{\partial x} + \boldsymbol{j}^{2} \frac{\partial^{2}}{\partial y^{2}} + \boldsymbol{jl} \frac{\partial}{\partial y} \frac{\partial}{\partial z} 
-        + \boldsymbol{ki} \frac{\partial}{\partial z} \frac{\partial}{\partial x} + \boldsymbol{kj} \frac{\partial}{\partial z} \frac{\partial}{\partial y} + \boldsymbol{k}^{2} \frac{\partial^{2}}{\partial l^{2}} \\
+    \Delta &:= \nabla \cdot \nabla = \nabla^{2} \\
+       &= (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) \cdot (\boldsymbol{i}\frac{\partial}{\partial x} + \boldsymbol{j}\frac{\partial}{\partial y} + \boldsymbol{k}\frac{\partial}{\partial z}) \\
+       &= (\boldsymbol{i} \cdot \boldsymbol{i}) \frac{\partial^{2}}{\partial x^{2}} + (\boldsymbol{j} \cdot \boldsymbol{j}) \frac{\partial^{2}}{\partial y^{2}} + (\boldsymbol{k} \cdot \boldsymbol{k}) \frac{\partial^{2}}{\partial z^{2}} \qquad (\boldsymbol{i} \cdot \boldsymbol{j} = \boldsymbol{j} \cdot \boldsymbol{k} = \boldsymbol{k} \cdot \boldsymbol{i} = 0) \\
        &= \frac{\partial^{2}}{\partial x^{2}} + \frac{\partial^{2}}{\partial y^{2}} + \frac{\partial^{2}}{\partial z^{2}}
 
 
@@ -120,7 +117,7 @@ Russell-Saunders結合(Russell-Saunders coupling)
 分子の項の記号
 --------------
 
-分子軌道を占有している電子の軌道角運動量の和である全軌道角運動量 :math:`M_{L}` の可能な値を計算する。
+分子軌道を占有している電子の軌道角運動量の和(全軌道角運動量)の分子軸方向の成分 :math:`M_{L}` の可能な値を計算する。
 
 .. math::
 
@@ -141,7 +138,7 @@ Russell-Saunders結合(Russell-Saunders coupling)
 
 .. math::
 
-    ^{2S+1}|M_{L}|
+    ^{2S+1}\Lambda \qquad (\Lambda = |M_{L}|)
 
 であらわされる。
 左上付き添字 :math:`2S+1` はスピン多重度で、

@@ -37,12 +37,12 @@
     K = \frac{m\pmb{v}^{2}}{2} = \frac{(m\pmb{v})^{2}}{2m} = \frac{\pmb{p}^{2}}{2m}
 
 
-量子力学における対応する運動量演算子 :math:`\hat{K}` は、次のように書き換えられる。
+量子力学における対応する運動エネルギー演算子 :math:`\hat{K}` は、次のように書き換えられる。
 
 
 .. math::
 
-    \hat{K} = \frac{(-i\hbar\nabla)^{2}}{2m} = -\frac{\hbar}{2m}\nabla^{2}
+    \hat{K} = \frac{(-i\hbar\nabla)^{2}}{2m} = -\frac{\hbar^{2}}{2m}\nabla^{2}
 
 
 
@@ -92,8 +92,8 @@ Hamilton演算子(Hamiltonian) :math:`\hat{\pmb{H}}` は、外場がない場合
     \hat{\pmb{H}} = &-\sum_{A}^{N_{atom}}{\frac{\hbar^{2}}{2M_{A}} \Delta(\pmb{R}_{A})} 
                             -\sum_{i}^{N_{elec}}{\frac{\hbar^{2}}{2m} \Delta(\pmb{r}_{i})}  \\
                            &-\sum_{i}^{N_{elec}}\sum_{A}^{N_{atom}}{\frac{Z_{A} e^{2}}{|\pmb{r}_{i} - \pmb{R}_{A}|}}
-                            -\sum_{i}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{e^{2}}{|\pmb{r}_{i} - \pmb{r}_{j}|}}
-                            -\sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}}{\frac{Z_{A}Z_{B} e^{2}}{|\pmb{R}_{A} - \pmb{R}_{B}|}}
+                            +\sum_{i}^{N_{elec}}\sum_{j>i}^{N_{elec}}{\frac{e^{2}}{|\pmb{r}_{i} - \pmb{r}_{j}|}}
+                            +\sum_{A}^{N_{atom}}\sum_{B>A}^{N_{atom}}{\frac{Z_{A}Z_{B} e^{2}}{|\pmb{R}_{A} - \pmb{R}_{B}|}}
 
 
 ここで、:math:`N_{atom}` 、:math:`N_{elec}` はそれぞれ原子核、電子の総数をあらわす。
@@ -120,7 +120,7 @@ Hamilton演算子の各項は、時間に依存しないため、全波動関数
     \hat{\pmb{H}} \Psi(\pmb{r}, \pmb{R}) f(t) = i\hbar\frac{\partial}{\partial t} \Psi(\pmb{r}, \pmb{R}) f(t)
 
 
-演算に関与しない部分(左辺は時間に依存する関数 :math:`f(t)` 、左辺は座標に依存する関数 :math:`\Psi(\pmb{r}, \pmb{R})` )はくくり出すことができる。
+演算に関与しない部分(左辺は時間に依存する関数 :math:`f(t)` 、右辺は座標に依存する関数 :math:`\Psi(\pmb{r}, \pmb{R})` )はくくり出すことができる。
 
 
 .. math::
@@ -158,7 +158,7 @@ Hamilton演算子の各項は、時間に依存しないため、全波動関数
 同様に、:eq:`time-independent Schrödinger equation 4` において、 :math:`\pmb{r}, \pmb{R}` が一定であれば左辺は定数になる。これを定数 :math:`E` とすると
 
 .. math::
-    :label: time-independent Schrödinger equation
+    :label: time-dependent-factor
 
     \frac{i\hbar}{f(t)} \frac{\partial}{\partial t} f(t) = E
 
@@ -168,15 +168,15 @@ Hamilton演算子の各項は、時間に依存しないため、全波動関数
 
 .. math::
 
-    \frac{\partial}{\partial t} f(t) = E f(t)
+    i\hbar \frac{\partial}{\partial t} f(t) = E f(t)
 
-が得られる。なお、 :math:`f(t) = f(0) e^{-i(E/h)t}` はこの方程式を満たす。実際に代入してみると
+が得られる。なお、 :math:`f(t) = f(0) e^{-i(E/\hbar)t}` はこの方程式を満たす。実際に代入してみると
 
 .. math::
 
     i\hbar \frac{\partial}{\partial t} (f(0) e^{-i(E/\hbar)t}) = i\hbar \frac{-iE}{\hbar} f(0) e^{-i(E/\hbar)t} = E f(0) e^{-i(E/\hbar)t} = E f(t)
 
-となり、:math:`f(t) = f(0) e^{-i(E/h)t}` は :eq:`time-independent Schrödinger equation` を満たすことがわかる。
+となり、:math:`f(t) = f(0) e^{-i(E/\hbar)t}` は :eq:`time-dependent-factor` を満たすことがわかる。
 
 以上から、波動関数 :math:`\Phi(\pmb{r}, \pmb{R}; t)` は次のようにあらわすことができる。
 

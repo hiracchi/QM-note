@@ -69,7 +69,7 @@ Kohn-Sham理論は密度汎関数理論に基づく計算法として広く用�
 
     & T[\rho] = \sum_{i=1}^{N_{elec}} \langle \Psi[\rho] | -\frac{1}{2}\Delta(i) | \Psi[\rho] \rangle \\
     & T_{s}[\rho] = \sum_{i=1}^{N_{elec}} \langle \phi[\rho] | -\frac{1}{2}\Delta(i) | \phi[\rho] \rangle \\
-    & E_{ne}[\rho] = \sum_{A=1}^{N_{atom}} \int \frac{\rho(r) Z_{A}}{|r - R_{A}|} dr 
+    & E_{ne}[\rho] = - \sum_{A=1}^{N_{atom}} \int \frac{\rho(r) Z_{A}}{|r - R_{A}|} dr 
     \equiv \int V_{ne}(r) \rho(r) dr \\
     & V_{ee}[\rho] = \sum_{i=1}^{N_{elec}} \sum_{j>i}^{N_{elec}} \langle \Psi[\rho] |\frac{1}{|r_{i} - r_{j}|}| \Psi[\rho] \rangle \\
     & J[\rho] = \frac{1}{2} \int \rho(r) |\frac{1}{|r - r'|}| \rho(r') drdr'
@@ -112,13 +112,13 @@ Kohn-Sham方程式は、Slater行列式の規格直交条件のもと、
 
 .. math::
 
-    \left[ -\frac{1}{2} -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int \frac{\rho(r)}{|r-r'|} dr + \mu_{XC} \right]\phi_{i}(r) = \epsilon_{i}\phi_{i}(r)
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int \frac{\rho(r')}{|r-r'|} dr' + \mu_{XC} \right]\phi_{i}(r) = \epsilon_{i}\phi_{i}(r)
 
 :math:`\alpha` スピン、 :math:`\beta` スピンの方程式を分離する場合は、
 
 .. math::
 
-    \left[ -\frac{1}{2} -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int \frac{\rho(r)}{|r-r'|} dr + \mu_{XC}^{\sigma} \right]\phi_{i}^{\sigma}(r) = \epsilon_{i}^{\sigma}\phi_{i}^{\sigma}(r)
+    \left[ -\frac{1}{2}\Delta -\sum_{A}^{N_{atom}}\frac{Z_{A}}{|r-R_{A}|} + \int \frac{\rho(r')}{|r-r'|} dr' + \mu_{XC}^{\sigma} \right]\phi_{i}^{\sigma}(r) = \epsilon_{i}^{\sigma}\phi_{i}^{\sigma}(r)
 
 として得られる(非制限Kohn-Sham方程式; unrestricted KS)。
 Kohn-Sham方程式は正準Hartree-Fock方程式と同様に解くことができる。
@@ -152,7 +152,7 @@ Kohn-Sham-Roothaan法における全エネルギーは以下のようにして�
 
 .. math::
 
-    E = \sum_{pq}P_{pq}h_{pq} + \sum_{pqrs}P_{pq}P_{rs} \langle pq|rs \rangle + E_{XC} + \sum_{A=1}^{N_{atom}}\sum_{B>A}^{N_{atom}}\frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
+    E = \sum_{pq}P_{pq}h_{pq} + \frac{1}{2} \sum_{pqrs}P_{pq}P_{rs} \langle pq|rs \rangle + E_{XC} + \sum_{A=1}^{N_{atom}}\sum_{B>A}^{N_{atom}}\frac{Z_{A} Z_{B}}{|R_{A} - R_{B}|}
 
 
 交換相関汎関数
@@ -227,29 +227,16 @@ Kohn-Sham理論のシミュレーション精度は、交換相関汎関数の�
 
     x^{\sigma} = \frac{\sqrt{\gamma^{\sigma \sigma}}}{\rho^{\sigma \frac{4}{3}}} 
 
-この場合、
+この場合、 :math:`\gamma^{\alpha \alpha} = \left( \rho^{\alpha \frac{4}{3}} x^{\alpha} \right)^{2}` 、 :math:`\gamma^{\beta \beta} = \left( \rho^{\beta \frac{4}{3}} x^{\beta} \right)^{2}` である。
+一方、 :math:`\gamma^{\alpha \beta}` はCauchy-Schwarzの不等式により
 
 .. math::
 
-    x^{\alpha}x^{\beta} 
-    &= \frac{\sqrt{\gamma^{\alpha \alpha}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\beta \beta}}}{\rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\alpha}\left(\boldsymbol{r}\right)} 
-    \sqrt{\nabla\rho^{\beta}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)}}
-    {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)} 
-    \sqrt{\nabla\rho^{\alpha}\left(\boldsymbol{r}\right) \cdot \nabla \rho^{\beta}\left(\boldsymbol{r}\right)}}
-    {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
-    &= \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\beta \frac{4}{3}}} 
+    \left| \gamma^{\alpha \beta} \right| \leq \sqrt{\gamma^{\alpha \alpha}} \sqrt{\gamma^{\beta \beta}} = \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha} x^{\beta}
 
-であるので
-
-.. math::
-
-    \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta} &= \sqrt{\gamma^{\alpha \beta}} \sqrt{\gamma^{\alpha \beta}} \\
-    \sqrt{\gamma^{\alpha \beta}} &= \sqrt{\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta}} \\
-    \gamma^{\alpha \beta} &= \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta} \\
-
-と読み替える。
+を満たすだけで、等号が成り立つのは :math:`\nabla \rho^{\alpha}` と :math:`\nabla \rho^{\beta}` が同じ向きのときに限られる。
+したがって :math:`x^{\alpha}` 、 :math:`x^{\beta}` だけからは :math:`\gamma^{\alpha \beta}` は決まらず、
+:math:`\gamma^{\alpha \beta}` を含む汎関数(LYPなど)では別に計算する必要がある。
 
 GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88交換汎関数)がよく用いられている [ref:Becke1988]_ 。
 
@@ -259,11 +246,11 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
 .. math::
 
-    \frac{\partial f^{B88}}{\partial \rho^{\alpha}} = \frac{4}{3} \rho^{\sigma \frac{1}{3}} \left\{ g^{B88}(x^{\sigma}) - x^{\sigma} g'^{B88}(x^{\sigma}) \right\}
+    \frac{\partial f^{B88}}{\partial \rho^{\sigma}} = \frac{4}{3} \rho^{\sigma \frac{1}{3}} \left\{ g^{B88}(x^{\sigma}) - x^{\sigma} g'^{B88}(x^{\sigma}) \right\}
 
 .. math::
 
-    \frac{\partial f^{B88}}{\partial \gamma^{\alpha \alpha}} = \frac{1}{2} \frac{g'^{B88}(x^{\sigma})}{\sqrt{\gamma^{\sigma \sigma} }}
+    \frac{\partial f^{B88}}{\partial \gamma^{\sigma \sigma}} = \frac{1}{2} \frac{g'^{B88}(x^{\sigma})}{\sqrt{\gamma^{\sigma \sigma} }}
 
 .. math::
 
@@ -273,7 +260,7 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
     g'^{B88}(x) = \frac{6b^{2}x^{2} \left\{  \frac{x}{\sqrt{x^{2}+1}} + \sinh^{-1} x \right\} -2bx\left( 1+6bx \sinh^{-1}x \right) } {\left( 1+6bx \sinh^{-1} x \right)^{2}}
 
-また、GGAの交換エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数) [ref:Lee1988]_ が広く用いられている。
+また、GGAの相関エネルギー汎関数としては、Lee-Yang-Parrの相関エネルギー汎関数(LYP相関汎関数) [ref:Lee1988]_ が広く用いられている。
 
 .. math::
 
@@ -285,15 +272,15 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
 .. math::
 
-    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\alpha}}{\rho} \right\} - \rho^{\beta^{2}} \right]
+    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\alpha}}{\rho} \right\} - \left( \rho^{\beta} \right)^{2} \right]
 
 .. math::
 
-    \frac{\partial f^{LYP}}{\partial \gamma^{\beta  \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\beta }}{\rho}  \right\} - \rho^{\alpha^{2}} \right]
+    \frac{\partial f^{LYP}}{\partial \gamma^{\beta  \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 1-3\delta(\rho) -\left\{ \delta(\rho) - 11 \right\}\frac{\rho^{\beta }}{\rho}  \right\} - \left( \rho^{\alpha} \right)^{2} \right]
 
 .. math::
 
-    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \left\{ 47 - 7\delta(\rho) \right\} -\frac{4}{3}\rho^{2} \right]
+    \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \beta }} = -ab\omega(\rho) \left[ \frac{1}{9} \rho^{\alpha} \rho^{\beta} \left\{ 47 - 7\delta(\rho) \right\} -\frac{4}{3}\rho^{2} \right]
 
 .. math::
 
@@ -310,7 +297,7 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
     \frac{\partial f^{LYP}}{\partial \rho^{\alpha}} = -\frac{4a}{1+d\rho^{-1/3}} \frac{\rho^{\alpha} \rho^{\beta}}{\rho} 
     \left( \frac{1}{3} \frac{d\rho^{-4/3}}{1+d\rho^{-1/3}} +\frac{1}{\rho^{\alpha}} -\frac{1}{\rho} \right) \\
-    -2^{11/3} \frac{3}{10}\left(3\pi^{2}\right)^{2/3} ab \left\{ \omega'(\rho) \rho^{\alpha} \rho^{\beta} \right( \rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \left) +\omega(\rho) \rho^{\beta}\left( \frac{11}{3}\rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \right) \right\} \\
+    -2^{11/3} \frac{3}{10}\left(3\pi^{2}\right)^{2/3} ab \left\{ \omega'(\rho) \rho^{\alpha} \rho^{\beta} \left( \rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \right) +\omega(\rho) \rho^{\beta}\left( \frac{11}{3}\rho^{\alpha \frac{8}{3}} + \rho^{\beta \frac{8}{3}} \right) \right\} \\
     +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\alpha \alpha}}\gamma^{\alpha \alpha}
     +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\alpha \beta }}\gamma^{\alpha \beta }
     +\frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial\gamma^{\beta  \beta }}\gamma^{\beta  \beta }
@@ -319,15 +306,16 @@ GGAの交換エネルギー汎関数としては、Beckeの交換汎関数(B88�
 
     \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\alpha \alpha}} =
     \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}}
-    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\alpha}}{\rho} \right\} \right]
-    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\alpha}}{\rho} \right) \delta'(\rho) + \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\}
+    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\alpha}}{\rho} \right\}
+    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\alpha}}{\rho} \right) \delta'(\rho) + \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\} \right]
 
 .. math::
 
-    \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\alpha \alpha}} =
-    \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\alpha \alpha}}
-    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\alpha}}{\rho} \right\} \right]
-    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\alpha}}{\rho} \right) \delta'(\rho) + \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\}
+    \frac{\partial^{2} f^{LYP}}{\partial \rho^{\alpha} \partial \gamma^{\beta \beta}} =
+    \frac{\omega'(\rho)}{\omega(\rho)} \frac{\partial f^{LYP}}{\partial \gamma^{\beta \beta}}
+    -ab\omega(\rho) \left[ \frac{1}{9}\rho^{\beta} \left\{ 1-3\delta(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho} \right\}
+    -\frac{1}{9}\rho^{\alpha}\rho^{\beta} \left\{ \left( 3+\frac{\rho^{\beta}}{\rho} \right) \delta'(\rho) - \left\{ \delta(\rho) -11 \right\} \frac{\rho^{\beta}}{\rho^{2}} \right\}
+    -2\rho^{\alpha} \right]
 
 .. math::
 
@@ -358,7 +346,9 @@ B3LYPは :math:`A` 、 :math:`B` 、:math:`C` の3つの経験的パラメータ
 
 .. math::
 
-    E^{XC(B3LYP)}[\rho] = A E^{X(S)} + (1-A) E^{X(HF)} + B E^{X(B88)} + C E^{C(LYP)} + (1-C) E^{C(VWN)}
+    E^{XC(B3LYP)}[\rho] = A E^{X(S)} + (1-A) E^{X(HF)} + B \Delta E^{X(B88)} + C E^{C(LYP)} + (1-C) E^{C(VWN)}
+
+ここで :math:`\Delta E^{X(B88)}` はB88交換汎関数のうちSlater交換に対する勾配補正の部分をあらわす。
 
 
 

@@ -39,29 +39,16 @@ HF法にはない電子相関を取り込み、MP2法より少しシミュレー
 
     x^{\sigma} = \frac{\sqrt{\gamma^{\sigma \sigma}}}{\rho^{\sigma \frac{4}{3}}} 
 
-この場合、
+この場合、 :math:`\gamma^{\alpha \alpha} = \left( \rho^{\alpha \frac{4}{3}} x^{\alpha} \right)^{2}` 、 :math:`\gamma^{\beta \beta} = \left( \rho^{\beta \frac{4}{3}} x^{\beta} \right)^{2}` である。
+一方、 :math:`\gamma^{\alpha \beta}` はCauchy-Schwarzの不等式により
 
 .. math::
 
-    x^{\alpha}x^{\beta} 
-    &= \frac{\sqrt{\gamma^{\alpha \alpha}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\beta \beta}}}{\rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\alpha}\left(\pmb{r}\right)} 
-    \sqrt{\nabla\rho^{\beta}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)}}
-    {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
-    &= \frac{ \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)} 
-    \sqrt{\nabla\rho^{\alpha}\left(\pmb{r}\right) \cdot \nabla \rho^{\beta}\left(\pmb{r}\right)}}
-    {\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}}} \\
-    &= \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\alpha \frac{4}{3}}} \frac{\sqrt{\gamma^{\alpha \beta}}}{\rho^{\beta \frac{4}{3}}} 
+    \left| \gamma^{\alpha \beta} \right| \leq \sqrt{\gamma^{\alpha \alpha}} \sqrt{\gamma^{\beta \beta}} = \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha} x^{\beta}
 
-であるので
-
-.. math::
-
-    \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta} &= \sqrt{\gamma^{\alpha \beta}} \sqrt{\gamma^{\alpha \beta}} \\
-    \sqrt{\gamma^{\alpha \beta}} &= \sqrt{\rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta}} \\
-    \gamma^{\alpha \beta} &= \rho^{\alpha \frac{4}{3}} \rho^{\beta \frac{4}{3}} x^{\alpha}x^{\beta} \\
-
-と読み替える。
+を満たすだけで、等号が成り立つのは :math:`\nabla \rho^{\alpha}` と :math:`\nabla \rho^{\beta}` が同じ向きのときに限られる。
+したがって :math:`x^{\alpha}` 、 :math:`x^{\beta}` だけからは :math:`\gamma^{\alpha \beta}` は決まらず、
+:math:`\gamma^{\alpha \beta}` を含む汎関数(LYPなど)では別に計算する必要がある。
 
 Kohn-Sham-Roothaan方程式において、
 局所密度近似(local density approximation; LDA)を含む密度勾配近似(generalized gradient approximation; GGA)の交換相関項は
