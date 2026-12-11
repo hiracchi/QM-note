@@ -122,10 +122,10 @@ LO計算
 .. math::
 
     \left\{
-    \begin{array}{l}
+    \begin{aligned}
     \sin 4\alpha &=  B_{ij} / (A_{ij}^{2} + B_{ij}^{2})^{1/2} \\
     \cos 4\alpha &= -A_{ij} / (A_{ij}^{2} + B_{ij}^{2})^{1/2}
-    \end{array}
+    \end{aligned}
     \right.
 
 
