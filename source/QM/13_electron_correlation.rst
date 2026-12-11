@@ -95,7 +95,7 @@ Hartree-Fock波動関数 :math:`\Psi_{0}` を参照波動関数とし、
 .. math::
 
     H_{CI} = \left( 
-    \begin{array}
+    \begin{array}{cccccc}
     \langle \Psi_{0} | \mathcal{H} | \Psi_{0} \rangle & 0                                   & \langle \Psi_{0} | \mathcal{H} | D \rangle & 0                                   & 0                                   & \cdots \\
                                                       & \langle S | \mathcal{H} | S \rangle & \langle S | \mathcal{H} | D \rangle        & \langle S | \mathcal{H} | T \rangle & 0                                   & \cdots \\
                                                       &                                     & \langle D | \mathcal{H} | D \rangle        & \langle D | \mathcal{H} | T \rangle & \langle D | \mathcal{H} | Q \rangle & \cdots \\
