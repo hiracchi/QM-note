@@ -1,62 +1,61 @@
 電荷平衡法
 ==========
 
-電荷平衡法 (charge equilibration method; QEq法)は、
-原子のエネルギーを部分電荷の関数として表現し、実験で得られたイオン化ポテンシャルや電子親和力、
-原子軌道の広がりをパラメータとして用いて、簡便に原子の部分電荷を計算する方法である。
-原子のエネルギーをTaylor展開する。
+電荷平衡法(charge equilibration method; QEq法) [ref:Rappe1991]_ は、分子内の各原子の部分電荷を、
+原子の電気陰性度とハードネス、および原子間の静電相互作用から簡便に決める方法である。
+量子化学計算を行わずに電荷を求められるため、分子力場や分子動力学計算で用いられる。
+
+
+原子のエネルギーの電荷依存性
+-----------------------------
+
+原子Aの電荷を :math:`Q_{A}` とし、原子のエネルギーを中性( :math:`Q_{A} = 0` )のまわりで2次まで展開する。
 
 .. math::
 
-    E_{A}(Q_{A}) = E_{A0} + Q_{A}\left(\frac{\partial E_{A}}{\partial Q_{A}} \right)  
-    + \frac{1}{2}Q_{A}^{2}\left(\frac{\partial^{2} E_{A}}{\partial Q_{A}^{2}} \right) + \cdots
+    E_{A}(Q_{A}) \approx E_{A}^{0} + \chi_{A}^{0} Q_{A} + \frac{1}{2} J_{AA}^{0} Q_{A}^{2}
 
-:math:`E_{A0}` は電荷が無いときの原子 :math:`A` のエネルギーをあらわす。
-これを第3項までで近似し、:math:`Q_{A}=1, -1` を代入すると次の2式が得られる。
-
-.. math::
-
-    E_{A}(+1) = E_{A0} + \left( \frac{\partial E_{A}}{\partial Q_{A}}  \right) + \frac{1}{2}\left( \frac{\partial^{2} E_{A}}{\partial Q_{A}^{2}} \right) \\
-    E_{A}(-1) = E_{A0} - \left( \frac{\partial E_{A}}{\partial Q_{A}}  \right) + \frac{1}{2}\left( \frac{\partial^{2} E_{A}}{\partial Q_{A}^{2}} \right)
-
-連立して解くと
+:math:`Q_{A} = +1, -1` のときのエネルギーはそれぞれ陽イオン、陰イオンのエネルギーなので、
+イオン化エネルギー :math:`IP_{A} = E_{A}(+1) - E_{A}(0)` と電子親和力 :math:`EA_{A} = E_{A}(0) - E_{A}(-1)` を用いると、
+展開係数は次のように決まる。
 
 .. math::
 
-    \left( \frac{\partial E_{A}}{\partial Q_{A}}  \right) 
-    = \frac{1}{2} \left[\left\{ E_{A}(+1) - E_{A0} \right\} + \left\{ E_{A0} - E_{A}(-1) \right\} \right] 
-    = \frac{1}{2} (IP + EA) = \chi_{A}^{0}
+    \chi_{A}^{0} = \frac{1}{2} \left( IP_{A} + EA_{A} \right), \qquad J_{AA}^{0} = IP_{A} - EA_{A}
+
+:math:`\chi_{A}^{0}` はMullikenの電気陰性度、 :math:`J_{AA}^{0}` は原子のハードネス(同じ原子上の電子間反発の大きさ)に対応する。
+
+
+分子のエネルギーと電荷の決定
+-----------------------------
+
+:math:`N` 個の原子からなる分子のエネルギーを、各原子のエネルギーと原子間の静電相互作用の和で近似する。
 
 .. math::
 
-    \left( \frac{\partial^{2} E_{A}}{\partial Q_{A}^{2}} \right) 
-    = \left\{ E_{A}(+1) - E_{A0} \right\} - \left\{ E_{A0} - E_{A}(-1) \right\} 
-    = IP - EA = J_{AA}^{0}
+    E(Q_{1}, \cdots, Q_{N}) = \sum_{A} \left( E_{A}^{0} + \chi_{A}^{0} Q_{A} + \frac{1}{2} J_{AA}^{0} Q_{A}^{2} \right) + \sum_{A<B} J_{AB} Q_{A} Q_{B}
+
+ここで :math:`J_{AB}` は原子A、B上の電荷分布の間のクーロン相互作用である。
+近距離では点電荷どうしの :math:`1/R_{AB}` では大きすぎるため、各原子の電荷分布をSlater型関数であらわして計算した、
+遮蔽されたクーロン積分を用いる。遠距離では :math:`J_{AB}` は :math:`1/R_{AB}` に近づく。
+
+原子Aの電気陰性度(電子に対する化学ポテンシャル)
 
 .. math::
 
-    E_{A}(+1) - E_{A0} = IP \\
-    E_{A0} - E_{A}(-1) = EA
+    \chi_{A} = \frac{\partial E}{\partial Q_{A}} = \chi_{A}^{0} + J_{AA}^{0} Q_{A} + \sum_{B \neq A} J_{AB} Q_{B}
 
-ここで :math:`IP` はイオン化ポテンシャル、 :math:`EA` は電子親和力である。
-また、 :math:`\frac{1}{2} (IP + EA)` はMullikenの電気陰性度 :math:`\chi_{A}^{0}` 、
-:math:`IP-EA` はハードネス :math:`J_{AA}^{0}` である。
-
-原子数 :math:`N` の分子のエネルギー :math:`E` を、原子のエネルギーと原子間のクーロンエネルギーの相互作用の和で近似する。
+がすべての原子で等しくなったとき、電荷は平衡に達する(電気陰性度均等化の原理)。
+すなわち、分子全体の電荷を :math:`Q_{total}` として
 
 .. math::
 
-    E(Q_{1} \cdots Q_{N}) = \sum_{A} (E_{A0} + \chi_{A}^{0}Q_{A} + \frac{1}{2}Q_{A}^{2}J_{AA}^{0}) + \sum_{A<B}{Q_{A} Q_{B} J_{AB}}
+    \chi_{1} = \chi_{2} = \cdots = \chi_{N}, \qquad \sum_{A} Q_{A} = Q_{total}
 
-:math:`J_{AB}` は原子A, B間のクーロン積分である。これを書き直して
-
-.. math::
-
-    E(Q_{1} \cdots Q_{N}) = \sum_{A} (E_{A0} + \chi_{A}^{0}Q_{A} ) + \frac{1}{2}\sum_{A,B}{Q_{A} Q_{B} J_{AB}}
+を満たす :math:`Q_{A}` を求める。これは :math:`N` 個の未知数に対する連立一次方程式であり、簡単に解くことができる。
 
 
 参考文献
 --------
 
-- A.K.Rappe, W.A.Goddard III, J. Phys. Chem., 95, 3358-3363 (1991).
-
+.. [ref:Rappe1991] A.K. Rappé, W.A. Goddard III, "Charge equilibration for molecular dynamics simulations", J. Phys. Chem., 95(8), 3358-3363 (1991); https://doi.org/10.1021/j100161a070
