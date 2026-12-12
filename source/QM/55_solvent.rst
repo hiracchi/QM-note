@@ -22,20 +22,18 @@ Poisson方程式
 Polarizable Continuum Model (PCM) [ref:PCM_review]_
 ---------------------------------------------------
 
-The Polarizable Continuum Model (PCM) using the integral equation formalism variant (IEFPCM) is the default SCRF method. 
-This method creates the solute cavity via a set of overlapping spheres. 
-
-It was initially devised by Tomasi and coworkers and Pascual-Ahuir and coworkers [Miertus81, Miertus82, Pascual-Ahuir94], 
-and it has been further developed in Gaussian by the Tomasi, Barone and Mennucci groups as well as Gaussian, Inc. researchers and collaborators [Cossi96, Barone97, Cances97, Mennucci97, Mennucci97a, Barone98, Cossi98, Barone98a, Cammi99, Cossi99, Tomasi99, Cammi00, Cossi00, Cossi01, Cossi01a, Cossi02, Cossi03, Cammi09, Cammi10, Scalmani10, Lipparini10, Caricato12b].
-
-The model of Chipman [Chipman00] is closely related to this method [Cances01].
+分極連続体モデル(polarizable continuum model; PCM)は、溶質を原子を中心とする重なり合った球の集まりでできた空孔(cavity)の中に置き、
+溶媒を誘電率で特徴づけられる連続誘電体として扱う方法である。
+溶質の電荷分布によって空孔表面に誘起される分極電荷を求め、その静電ポテンシャルを溶質のハミルトニアンに加えて自己無撞着に解く(自己無撞着反応場; SCRF)。
+積分方程式の形式を用いた IEF-PCM (integral equation formalism PCM) が広く用いられている。
 
 
 SMD [ref:SMD]_
 -----------------------------
 
-Gaussian also offers the SMD variation of IEFPCM of Truhlar and workers [Marenich09] via the SMD option. 
-This is the recommended choice for computing ΔG of solvation.
+SMD は Truhlar らによる溶媒和モデルで、IEF-PCM による静電的な寄与に、
+空孔の形成・分散相互作用・溶媒構造の変化などの非静電的な寄与(原子ごとの表面張力に基づく項)を加えたものである。
+溶媒和自由エネルギーを求める目的でよく用いられる。
 
 
 

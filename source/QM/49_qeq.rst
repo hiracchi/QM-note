@@ -59,5 +59,4 @@
 --------
 
 - A.K.Rappe, W.A.Goddard III, J. Phys. Chem., 95, 3358-3363 (1991).
-- 柏木研, 96 住田豊洲
 

@@ -81,7 +81,7 @@ Ridge 回帰を用いる場合には、目的に適切なRidge パラメータ :
 :math:`\ell_{1}` 制約付き最小2乗法
 ====================================
 
-:math:`\ell_{１}` 制約付き最小2乗法(Lasso回帰)は、
+:math:`\ell_{１}` 制約付き最小2乗法(Lasso回帰) [ref:LASSO]_ は、
 最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` に、
 ベクトル :math:`\pmb{q}` の :math:`\ell_{1}` ノルム :math:`||\pmb{q}||_{1}` を正則化項として加えた、
 目的関数 :math:`\pmb{J}_{Lasso}(\pmb{q})` を最小化する方法である。
@@ -95,7 +95,7 @@ Lasso 回帰を用いると係数の多くがスパースになる性質があ�
 
 Lassoパラメータ :math:`\lambda_{Lasso}` もまた正則化項のバランスをとるパラメータである。
 :math:`\ell_{1}` ノルムは原点で微分ができないので、解析的に解を求めることは難しい。
-Lasso回帰の解を効率よく求めるアルゴリズム [ref:LASSO]_ が開発された。
+Lasso回帰の解を効率よく求めるアルゴリズムが開発されている。
 :math:`\ell_{1}` ノルムを微分可能な2次関数で抑えてLasso回帰の解を求める。
 
 .. math::
@@ -144,4 +144,4 @@ Lasso回帰の解を効率よく求めるアルゴリズム [ref:LASSO]_ が開�
 参考文献
 ===========
 
-.. [ref:LASSO] 
+.. [ref:LASSO] R. Tibshirani, "Regression Shrinkage and Selection via the Lasso", J. R. Stat. Soc. B, 58(1), 267-288 (1996); https://doi.org/10.1111/j.2517-6161.1996.tb02080.x

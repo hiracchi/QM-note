@@ -161,13 +161,7 @@ delocalization energy matrixとよばれる。
     \psi{'}_{l} &= \sum_{k=1}^{t}{V_{kl} \psi_{k}}
 
 
-memo
-----
-
-
-
 参考文献
 --------
 
 - J. Am. Chem. Soc. 1981,103, 196-197
-- 柏木研, 93, 岩井裕美

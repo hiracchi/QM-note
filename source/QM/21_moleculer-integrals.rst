@@ -88,7 +88,7 @@ Gauss型関数の性質
 Obara-Saika法
 -----------------------------------------------------------------------
 
-分子積分の計算方法として様々な方法が知られているが、
+分子積分の計算方法として様々な方法(McMurchie-Davidson法 [ref:McMurchie1]_ 、Rys求積法 [Ref:4]_ [Ref:5]_ など)が知られているが、
 よく利用されている計算方法の一つはObara-Saika法 [ref:Obara1]_ [ref:Obara2]_ であり、
 その改良版も多数開発されている [ref:Gill1]_ [ref:Gill2]_ [ref:Gill3]_。
 積分が漸化式で書かれているため、
@@ -185,7 +185,7 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 -----------------------------------------------------------------------
 
 
-:math:`F_{m}(T)` は補助積分とよばれる。
+:math:`F_{m}(T)` は補助積分(Boys関数)とよばれる [Ref:1]_ 。
 
 .. math::
 
@@ -230,7 +230,7 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
     F_{0}(T) \approx \frac{1}{2} \frac{\pi^{1/2}}{T^{1/2}}
 
-と近似する [Ref:3]_ 。
+と近似する [ref:McMurchie1]_ 。
 :math:`F_{m}(T)` に部分積分を行うと、漸化式
 
 .. math::
@@ -249,16 +249,7 @@ Gauss型関数を微分すると、軌道角運動量の量子数が1つ大き�
 
     F_{m+1}(T) \approx \frac{1}{2T}(2m+1)F_{m}(T)
 
-と近似できる [Ref:3]_ 。
-
-
-
-McMurchie−Davidson法
------------------------------
-
-
-Rys-quadrature法
------------------------------
+と近似できる [ref:McMurchie1]_ 。
 
 
 カットオフ法
@@ -328,12 +319,10 @@ occ-RI-K法
 .. [ref:Reine] S. Reine, T. Helgaker, R. Lindh, "Multi-electron integrals", Comput. Mol. Sci., 2, 290-303 (2012); https://doi.org/10.1002/wcms.78
 .. [Ref:1] S. F. Boys, Proc. R. Soc. London Ser. A 200, 542 (1950).
 .. [Ref:2] V. R. Saunders, in Computational Techniques in Quantum Chemistry and Molecular Physics, edited by G. H. F. Diercksen, B. T. Sutcliffe, and A. Veillard (D. Reidel, Dordrecht, 1975), p. 347.
-.. [Ref:3] L. E. McMurchie and E. R. Davidson, J. Comput. Phys. 26, 218 (1978).
 .. [Ref:4] H. F. King and M. Dupuis, J. Comput. Phys. 21, 144 (1976).
 .. [Ref:5] M. Dupuis, J. Rys, and H. F. King, J. Chem. Phys. 65, 111(1976).
 .. [ref:McMurchie1] L.E. McMurchie, E.R. Davidson, "One- and two-electron integrals over cartesian gaussian functions", J. Comput. Phys., 26(2), 218-231 (1978); https://doi.org/10.1016/0021-9991(78)90092-X
 .. [ref:Head-Gordon1] M. Head-Gordon. J. A. Pople, "A method for two‐electron Gaussian integral and integral derivative evaluation using recurrence relations", J. Chem. Phys. 89(9), 5777-5786 (1988); https://doi.org/10.1063/1.455553
-.. [ref:7] P. M. W. Gill, M. Head-Gordon, and J. A. Pople, J. Phys. Chem. 94, 5564 (1990).
 .. [ref:Obara1] S. Obara, A. Saika, "Efficient recursive computation of molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 84(7), 3963-3974 (1986); https://doi.org/10.1063/1.450106
 .. [ref:Obara2] S. Obara, A. Saika, "General recurrence formulas for molecular integrals over Cartesian Gaussian functions", J. Chem. Phys. 89(3), 1540-1559 (1988); https://doi.org/10.1063/1.455717
 .. [ref:Gill1] P.M.W. Gill, M. Head-Gordon, J.A. Pople, "Efficient computation of two-electron - repulsion integrals and their nth-order derivatives using contracted Gaussian basis sets", J. Phys. Chem., 94, 14, 5564–5572 (1990); https://doi.org/10.1021/j100377a031

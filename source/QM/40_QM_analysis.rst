@@ -274,7 +274,7 @@ GAPT
 参考文献
 ==============
 
-.. [ref:yamaki] D. Yamaki, "Analysis method for comparison of two similar molecules using natural orbitals of the difference density matrix: application to substituent effects", https://doi.org/10.1080/00268976.2014.951702
+.. [ref:yamaki] D. Yamaki, "Analysis method for comparison of two similar molecules using natural orbitals of the difference density matrix: application to substituent effects", Mol. Phys., 113(3-4), 342-347 (2015); https://doi.org/10.1080/00268976.2014.951702
 .. [ref:MK] U.C. Singh, P. A. Kollman; “An Approach to Computing Electrostatic Charges for Molecules”; J. Comput. Chem. 5 (1984) 129-145.
 .. [ref:CHELPG] C. M. Breneman, K. B. Wiberg; “Determining Atom-Centered Monopoles from Molecular Electrostatic Potentials. The Need for High Sampling Density in Formamide Conformational Analysis”; J. Comput. Chem. 11 (1990) 361-373
 .. [ref:RESP] C.I. Bayly, P. Cieplak, W.D. Cornell, P.A. Kollman, "A Well-Behaved Electrostatic Potential Based Method Using Charge Restraints for Deriving Atomic Charges: The RESP Model", J. Phys. Chem. 1993, 97, 10269-10280.

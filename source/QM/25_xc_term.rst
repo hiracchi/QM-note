@@ -376,11 +376,6 @@ grid法でのエネルギー微分
     + coef_az * (dxdz * rao + dx * rdz);
 
 
-DeepMindによる交換相関項の作成 [ref:Kirkpatrick2021]_
------------------------------------------------------------------------
-
-
-
 参考文献
 --------
 
@@ -394,4 +389,3 @@ DeepMindによる交換相関項の作成 [ref:Kirkpatrick2021]_
 .. [ref:Glaesemann1999] K.R. Glaesemann, M.S. Gordon, "Evaluation of gradient corrections in grid-free density functional theory", J. Chem. Phys. 110, 6580 (1999); https://doi.org/10.1063/1.478559
 .. [ref:Glaesemann2000] K.R. Glaesemann, M.S. Gordon, "Auxiliary basis sets for grid-free density functional theory", J. Chem. Phys. 112, 10738 (2000); https://doi.org/10.1063/1.481763
 .. [ref:Nakajima2006] T. Nakajima, K. Hirao, "A dual-level approach to density-functional theory", J. Chem. Phys., 124, 184108 (2006); https://doi.org/10.1063/1.2198529
-.. [ref:Kirkpatrick2021] J. Kirkpatrick, B. McMorrow, D.H.P. Turban, A.L. Gaunt,J.S. Spencer, A.G.D.G. Matthews, A.Obika, L.Thiry, M.Fortunato, D.Pfau, L.R. Castellanos, S.Petersen, A.W.R. Nelson, P. Kohli, P. Mori-Sánchez, D. Hassabis, A.J. Cohen, "Pushing the frontiers of density functionals by solving the fractional electron problem", Science, 374(6573), 1385-1389 (2021), https://doi.org/10.1126/science.abj6511

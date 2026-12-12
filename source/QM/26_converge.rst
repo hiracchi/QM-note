@@ -64,6 +64,8 @@ Anderson法
 
     \pmb{X}^{(n)} = \pmb{u}^{(n-1)} + b^{(n-1)} (\pmb{v}^{(n)} - \pmb{u}^{(n-1)} )
 
+ここで :math:`b^{(n-1)}` ( :math:`0 < b^{(n-1)} \leq 1` ) は、新旧の値を混合する割合をあらわすパラメータ(ダンピング係数)である。
+
 
 DIIS法
 ===============================================================================
@@ -238,7 +240,7 @@ level shift法
 :math:`\pmb{L}` をレベルシフト演算子、 :math:`\beta_{i}` をレベルシフト値とよぶ。
 
 
-R.Carbo, J.A.Hernandez, F.Sanz, Chem. Phys. Lett., 47, p.581 (1980).
+R. Carbó, J.A. Hernández, F. Sanz, "Unconditional convergence in SCF theory: a general level shift technique", Chem. Phys. Lett., 47, 581-583 (1977); https://doi.org/10.1016/0009-2614(77)85046-X
 
 
 Pseudo-Fractional Occupation Number Method (pFON)
