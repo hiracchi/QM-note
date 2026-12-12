@@ -2,146 +2,110 @@
 線形回帰法
 ==============
 
+:math:`n` 個のデータについて、 :math:`p` 個の説明変数(特徴量)から目的変数を予測する線形のモデルを考える。
+:math:`i` 番目のデータの説明変数を :math:`i` 行目に並べた :math:`n \times p` 行列を :math:`\pmb{X}` (計画行列)、
+目的変数を並べた :math:`n` 次元ベクトルを :math:`\pmb{y}` 、回帰係数を :math:`p` 次元ベクトル :math:`\pmb{q}` とすると、
+モデルによる予測値は :math:`\pmb{X}\pmb{q}` である。
+
+
 最小2乗法
 ==============
 
-訓練出力 :math:`\pmb{y}` (n次元縦ベクトル) と
-モデルの出力 :math:`\pmb{X}\pmb{q}` との
-2乗誤差 :math:`\pmb{J}_{LS} (\pmb{q})` を目的関数としてこれを最小とする係数 :math:`\hat{\pmb{q}}` を推定する回帰法である。
-2乗誤差が残差 :math:`\pmb{y} - \pmb{X}\pmb{q}` の :math:`\ell_{2}` ノルムであることから :math:`\ell_{2}` 損失最小化学習ともよばれる.
-
-ここで :math:`\pmb{X}` は計画行列とよばれる :math:`n \times p` の行列である。
-また、:math:`\mathrm{argmin}` (argument of the minimum) は 関数値が最小となる定義域を返す。
+予測値と実測値の差(残差)の2乗和
 
 .. math::
 
-    \pmb{J}_{LS}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q})
+    J_{LS}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) = \| \pmb{y} - \pmb{X}\pmb{q} \|_{2}^{2}
 
-    \hat{\pmb{q}}_{LS} = \mathrm{argmin}_{q} \left(\pmb{J}_{LS}(\pmb{q}) \right)
-
-解 :math:`\hat{\pmb{q}}_{LS}` は目的関数 :math:`\pmb{J}_{LS}(\pmb{q})` を :math:`\pmb{q}` で偏微分することで解析的に求められる。
+を最小にする :math:`\pmb{q}` を求める。 :math:`J_{LS}` を :math:`\pmb{q}` で微分して0とおくと
 
 .. math::
 
-    \frac{\partial \pmb{J}_{LS}(\pmb{q})}{\partial \pmb{q}} &= \frac{\partial \left\{ (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) \right\} }{\partial \pmb{q}} \\
-    &= 2 \left( \pmb{q}^{T} \pmb{X}^{T} \pmb{X} - \pmb{y}^{T} \pmb{X} \right) = 0
+    \frac{\partial J_{LS}}{\partial \pmb{q}} = -2 \pmb{X}^{T} (\pmb{y} - \pmb{X}\pmb{q}) = \pmb{0}
 
-したがって
+より、正規方程式
 
 .. math::
 
-    \pmb{q}^{T} \pmb{X}^{T} \pmb{X} = \pmb{y}^{T} \pmb{X}
+    \pmb{X}^{T} \pmb{X} \pmb{q} = \pmb{X}^{T} \pmb{y}
 
-    \pmb{X}^{T} \pmb{X} \pmb{q}= \pmb{X}^{T} \pmb{y}
+が得られる。 :math:`\pmb{X}^{T} \pmb{X}` が正則であれば、解は次のようになる。
 
-    \pmb{q}= (\pmb{X}^{T} \pmb{X} )^{-1} \pmb{X}^{T} \pmb{y} 
+.. math::
+
+    \hat{\pmb{q}}_{LS} = (\pmb{X}^{T} \pmb{X})^{-1} \pmb{X}^{T} \pmb{y}
 
 
-
-:math:`\ell_{2}` 制約付き最小2乗法
+Ridge回帰( :math:`\ell_{2}` 正則化)
 ====================================
 
-最小2乗法は過学習(over learning)に陥る恐れがある。
-そこで、最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` に、
-ベクトル :math:`\pmb{q}` の :math:`\ell_{2}` ノルム :math:`||\pmb{q}||^{2}` を正則化項として加え、
-過学習を避けた :math:`\ell_{2}` 制約付き最小2乗法(Ridge回帰)が知られている。
+説明変数の数が多い場合や、説明変数どうしの相関が強い場合、最小2乗法の解は訓練データに過剰に適合しやすい(過学習)。
+そこで、係数が大きくなりすぎないように、係数の大きさに応じた罰則(正則化項)を目的関数に加える。
+係数の :math:`\ell_{2}` ノルムの2乗を加えたものがRidge回帰である。
 
 .. math::
 
-    \pmb{J}_{Ridge}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) + \lambda_{Ridge} ||\pmb{q}||^{2}
+    J_{Ridge}(\pmb{q}) = \| \pmb{y} - \pmb{X}\pmb{q} \|_{2}^{2} + \lambda \| \pmb{q} \|_{2}^{2} \qquad (\lambda > 0)
 
-    \hat{\pmb{q}}_{Ridge} = \mathrm{argmin}_{q} \left(\pmb{J}_{Ridge}(\pmb{q}) \right)
-
-:math:`\lambda_{Ridge} (> 0)` は Ridgeパラメータとよばれ、
-最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` と正則化項 :math:`||\pmb{q}||^{2}` のバランスを取る。
-
-Ridge回帰の解 :math:`\hat{\pmb{q}}_{Ridge}` は最小2乗法と同様に目的関数 :math:`\pmb{J}_{Ridge}(\pmb{q})` を
-:math:`\pmb{q}` で偏微分することで解析的に得られる。
+:math:`\lambda` は正則化の強さを決めるパラメータ(ハイパーパラメータ)で、交差検証などで決める。
+最小2乗法と同様に微分して0とおくと
 
 .. math::
 
-    \frac{\partial \pmb{J}_{Ridge}(\pmb{q})}{\partial \pmb{q}} 
-    &= \frac{\partial \left\{ \left( \pmb{y} - \pmb{X}\pmb{q} \right)^{T} \left( \pmb{y} - \pmb{X}\pmb{q} \right) \right\} }{\partial \pmb{q}} 
-    + \lambda_{Ridge} \frac{\partial ||\pmb{q}||^{2}}{\partial \pmb{q}} \\
-    &= 2 \left( \pmb{q}^{T} \pmb{X}^{T} \pmb{X} - \pmb{y}^{T} \pmb{X} + \lambda_{Ridge} \pmb{q}^{T} \right) = 0
+    (\pmb{X}^{T} \pmb{X} + \lambda \pmb{I}) \pmb{q} = \pmb{X}^{T} \pmb{y}
+
+となり、解は次のようになる。
 
 .. math::
 
-    \pmb{q}^{T} \pmb{X}^{T} \pmb{X} + \lambda_{Ridge} \pmb{q}^{T} = \pmb{y}^{T} \pmb{X}
+    \hat{\pmb{q}}_{Ridge} = (\pmb{X}^{T} \pmb{X} + \lambda \pmb{I})^{-1} \pmb{X}^{T} \pmb{y}
 
-    \pmb{X}^{T} \pmb{X} \pmb{q} + \lambda_{Ridge} \pmb{q} = \pmb{X}^{T} \pmb{y}
-
-    \pmb{q}= (\pmb{X}^{T} \pmb{X} + \lambda_{Ridge} \pmb{I} )^{-1} \pmb{X}^{T} \pmb{y} 
-
-Ridge回帰の解 :math:`\hat{\pmb{q}}_{Ridge}` はRidgeパラメータ :math:`\lambda_{Ridge}` に影響される。
-Ridgeパラメータ :math:`\lambda_{Ridge}` は一意に決まらないので、
-Ridge 回帰を用いる場合には、目的に適切なRidge パラメータ :math:`\lambda_{Ridge}` を決めることが重要である。
+:math:`\lambda > 0` であれば :math:`\pmb{X}^{T} \pmb{X} + \lambda \pmb{I}` は常に正則なので、解は安定に求まる。
 
 
-:math:`\ell_{1}` 制約付き最小2乗法
+Lasso回帰( :math:`\ell_{1}` 正則化)
 ====================================
 
-:math:`\ell_{１}` 制約付き最小2乗法(Lasso回帰) [ref:LASSO]_ は、
-最小2乗法の目的関数 :math:`\pmb{J}_{LS} (\pmb{q})` に、
-ベクトル :math:`\pmb{q}` の :math:`\ell_{1}` ノルム :math:`||\pmb{q}||_{1}` を正則化項として加えた、
-目的関数 :math:`\pmb{J}_{Lasso}(\pmb{q})` を最小化する方法である。
-Lasso 回帰を用いると係数の多くがスパースになる性質がある。
+正則化項に係数の :math:`\ell_{1}` ノルムを用いたものがLasso回帰である [ref:LASSO]_ 。
 
 .. math::
 
-    \pmb{J}_{Lasso}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) + \lambda_{Lasso} ||\pmb{q}||_{1}
+    J_{Lasso}(\pmb{q}) = \| \pmb{y} - \pmb{X}\pmb{q} \|_{2}^{2} + \lambda \| \pmb{q} \|_{1}
+    = \| \pmb{y} - \pmb{X}\pmb{q} \|_{2}^{2} + \lambda \sum_{j=1}^{p} |q_{j}|
 
-    \hat{\pmb{q}}_{Lasso} = \mathrm{argmin}_{q} \left(\pmb{J}_{Lasso}(\pmb{q}) \right)
+Lasso回帰では多くの係数がちょうど0になる(解がスパースになる)ため、重要な説明変数を選び出す効果がある。
+:math:`|q_{j}|` は :math:`q_{j} = 0` で微分できないので、解を式の形で直接書くことはできず、数値的に求める。
 
-Lassoパラメータ :math:`\lambda_{Lasso}` もまた正則化項のバランスをとるパラメータである。
-:math:`\ell_{1}` ノルムは原点で微分ができないので、解析的に解を求めることは難しい。
-Lasso回帰の解を効率よく求めるアルゴリズムが開発されている。
-:math:`\ell_{1}` ノルムを微分可能な2次関数で抑えてLasso回帰の解を求める。
-
-.. math::
-
-    \frac{q_{j}^{2}}{2 c_{j}} + \frac{c_{j}}{2} \geq |q_{j}| \qquad (c_{j} > 0)
+解法の一つに、 :math:`|q_{j}|` を2次関数で上から抑えて、繰り返し解く方法がある。
+任意の :math:`c_{j} > 0` について、相加平均と相乗平均の関係から
 
 .. math::
 
-    \tilde{\pmb{J}}_{Lasso}(\pmb{q}) \geq \pmb{J}_{Lasso}(\pmb{q})
+    |q_{j}| \leq \frac{q_{j}^{2}}{2 c_{j}} + \frac{c_{j}}{2}
+
+が成り立ち、等号は :math:`c_{j} = |q_{j}|` のときに成り立つ。
+そこで、 :math:`n` 回目の解 :math:`\pmb{q}^{(n)}` を用いて :math:`c_{j} = |q^{(n)}_{j}|` とおいた関数
 
 .. math::
 
-    \tilde{\pmb{J}}_{Lasso}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) 
-    + \lambda_{Lasso} \sum_{j}^{N}\left( \frac{q_{j}^{2}}{2 c_{j}} + \frac{c_{j}}{2} \right)
+    \tilde{J}(\pmb{q}) = \| \pmb{y} - \pmb{X}\pmb{q} \|_{2}^{2} + \lambda \sum_{j=1}^{p} \left( \frac{q_{j}^{2}}{2 |q^{(n)}_{j}|} + \frac{|q^{(n)}_{j}|}{2} \right)
 
-これを繰り返し解く。
-ここで :math:`\pmb{q}^{(n)}` を :math:`n` 回目の解とする。
-:math:`c_{j} = |{q}_{j}^{(n)}|` のとき :math:`\tilde{\pmb{J}}_{Lasso}(\pmb{q}) = \pmb{J}_{Lasso}(\pmb{q})` が成り立つ。
-:math:`{q}^{(n)}_{j} = 0` のとき :math:`{q}^{(n+1)}_{j} = 0` とする。
-
-一般逆 :math:`q_{j}^{\dagger}` 
+を最小化する。 :math:`\tilde{J}` は :math:`\pmb{q}` の2次関数なので、Ridge回帰と同様に
 
 .. math::
 
-    q_{j}^{\dagger} = 
-    \left\{
-    \begin{array}{ll}
-    \frac{1}{q_{j}} & (q_{j} \neq 0)\\
-    0 & (q_{j} = 0)
-    \end{array}
-    \right.
+    \pmb{q}^{(n+1)} = \left( \pmb{X}^{T} \pmb{X} + \frac{\lambda}{2} \pmb{W}^{(n)} \right)^{-1} \pmb{X}^{T} \pmb{y},
+    \qquad \pmb{W}^{(n)} = \mathrm{diag} \left( \frac{1}{|q^{(n)}_{1}|}, \cdots, \frac{1}{|q^{(n)}_{p}|} \right)
 
-
-を用いると :math:`\tilde{\pmb{J}}_{Lasso}(\pmb{q})` は
-
-.. math::
-
-    \tilde{\pmb{J}}_{Lasso}(\pmb{q}) = (\pmb{y} - \pmb{X}\pmb{q})^{T} (\pmb{y} - \pmb{X}\pmb{q}) 
-    + \lambda_{Lasso} \sum_{j}^{N}\left( \frac{q_{j}^{2}}{2}|q_{j}^{\dagger}| + \frac{|q_{j}|}{2} \right)
-
-とあらわすことができる。
-これは微分可能なため、解析的に解を求めることができる。
-
+で解を更新できる。これを収束するまで繰り返す。
+:math:`\tilde{J}(\pmb{q}) \geq J_{Lasso}(\pmb{q})` かつ :math:`\tilde{J}(\pmb{q}^{(n)}) = J_{Lasso}(\pmb{q}^{(n)})` なので、
+繰り返しのたびに :math:`J_{Lasso}` は増加しない。
+なお、 :math:`q^{(n)}_{j} = 0` となった成分は以後0に固定し、その成分を除いて計算する。
 
 
 参考文献
 ===========
+
+- 杉山将, 『イラストで学ぶ機械学習』, 講談社 (2013).
 
 .. [ref:LASSO] R. Tibshirani, "Regression Shrinkage and Selection via the Lasso", J. R. Stat. Soc. B, 58(1), 267-288 (1996); https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
