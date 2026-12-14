@@ -34,7 +34,7 @@ Mullikenの電気陰性度は以下の式から得られる。
 
     \chi_{M}^{A} = (IP + EA) /2 = | \epsilon_{HOMO} + \epsilon_{LUMO} | / 2
 
-Paulingの電気陰性度とMullikenの電気陰性度の換算式 [ref:1]_ は
+Paulingの電気陰性度とMullikenの電気陰性度の換算式 [ref:Shriver2001]_ は
 
 .. math::
     
@@ -60,7 +60,7 @@ HSAB理論における硬さ :math:`\eta` は次式で得られる。
 Klopmanの反応性予測
 -------------------
 
-G. Klopman は半経験的分子軌道法による摂動法を用いて化学反応性を予測した [ref:2]_。
+G. Klopman は半経験的分子軌道法による摂動法を用いて化学反応性を予測した [ref:Klopman1974]_。
 :math:`\Delta E` は、反応初期における2つの化学種の相互作用によるエネルギー変化であり、負の値が安定化をあらわす。
 :math:`|\Delta E|` が大きい(安定化が大きい)と活性化エネルギーの低下に寄与し、反応速度が大きくなる。
 
@@ -82,5 +82,5 @@ G. Klopman は半経験的分子軌道法による摂動法を用いて化学反
 参考文献
 --------
 
-.. [ref:1] Shriver & Atkins (2001), p.47
-.. [ref:2] G.Klopman, Chemical Reactivity and Reaction Paths, Wiley (NewYork, 1974)
+.. [ref:Shriver2001] Shriver & Atkins (2001), p.47
+.. [ref:Klopman1974] G.Klopman, Chemical Reactivity and Reaction Paths, Wiley (NewYork, 1974)

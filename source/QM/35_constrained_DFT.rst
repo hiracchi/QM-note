@@ -1,6 +1,8 @@
 constrained DFT法
 =================
 
+constrained DFT法では、電子密度に次の制約条件を課して計算を行う [ref:Wu2006]_ 。
+
 
 .. math::
     :label: eq1
@@ -54,5 +56,5 @@ Kohn-Shamスキームでは、 :math:`E[\rho]` は以下のように求められ
 参考文献
 --------
 
-.. [ref:1] Q. Wu and T. Van Voorhis, JCTC, 2, 765-774, (2006).
+.. [ref:Wu2006] Q. Wu and T. Van Voorhis, JCTC, 2, 765-774, (2006).
 

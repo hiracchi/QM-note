@@ -30,7 +30,8 @@ source_suffix = {
 
 language = "ja"
 
-# sample.ipynb は書き方の見本、QC/91_qiskit-test1.ipynb は QC/20_qiskit_env.ipynb の下書きなので公開しない
+# sample.ipynb は書き方の見本、QC/91_qiskit-test1.ipynb は QC/20_qiskit_env.ipynb の下書き、
+# QM/44_interaction_analysis.rst は執筆中のメモなので公開しない
 exclude_patterns = [
     "_build",
     "Thumbs.db",
@@ -38,6 +39,7 @@ exclude_patterns = [
     "**.ipynb_checkpoints",
     "sample.ipynb",
     "QC/91_qiskit-test1.ipynb",
+    "QM/44_interaction_analysis.rst",
 ]
 
 

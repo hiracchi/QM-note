@@ -133,7 +133,7 @@ Voronoi多面体は以下のようにして作ることができる。
 このままでは、領域境界の重みが階段状になってしまうため
 連続性が失われ、計算精度に問題がある。
 
-そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:Becke1988]_ 。
+そこでBeckeは :math:`s(\mu_{AB})` を滑らかな関数に変更した(ファジーセル法) [ref:Becke1988-grid]_ 。
 
 .. math::
 
@@ -257,8 +257,8 @@ AZ法の基底関数には、Roothaan方程式で使う基底関数が用いら�
 
 
 
-交換子 [ref:1]_
-^^^^^^^^^^^^^^^
+交換子 [ref:Glaesemann1999]_
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 :math:`x` は無次元の量で以下の式で与えられる。
 
@@ -380,9 +380,8 @@ grid法でのエネルギー微分
 --------
 
 .. [ref:Sousa2007] S.F. Sousa, P.A. Fernandes, M.J. Ramos, "General Performance of Density Functionals", J. Phys. Chem. A, 111, 42, 10439–10452 (2007); https://doi.org/10.1021/jp0734474
-.. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98(7), 5612-5626 (1993); https://doi.org/10.1063/1.464906
 .. [ref:Satoko1984] C. Satoko, "Force and virial formula in the linear combination of atomic orbitals Xα method and its application to oxygen chemisorption on the Al(111) and Mg(0001) surfaces", Phys. Rev. B, 30(4), 1754-1764 (1984); https://doi.org/10.1103/PhysRevB.30.1754
-.. [ref:Becke1988] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88(4), 2547-2553 (1988); https://doi.org/10.1063/1.454033
+.. [ref:Becke1988-grid] A.D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys., 88(4), 2547-2553 (1988); https://doi.org/10.1063/1.454033
 .. [ref:Zheng1993] Y.C. Zheng, J. Almlöf, "Density functionals without meshes and grids", Chem. Phys. Lett., 214(3-4), 397-401 (1993); https://doi.org/10.1016/0009-2614(93)85656-9
 .. [ref:Zheng1996] Y.C. Zheng, J. Almlöf, "A grid-free DFT implementation of non-local functionals and analytical energy derivatives", J. Mol. Struct. (Theochem), 388, 277-284 (1996); https://doi.org/10.1016/S0166-1280(96)80040-6
 .. [ref:Glaesemann1998] K.R. Glaesemann, M.S. Gordon, "Investigation of a grid-free density functional theory (DFT) approach", J. Chem. Phys., 108, 9959-9969 (1998); https://doi.org/10.1063/1.476494

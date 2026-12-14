@@ -60,7 +60,7 @@ gh run download <run-id> -n build-logs
 
 ## Markdown で書く
 
-`source/QM/` または `source/QC/` に `.md` ファイルを置くと、`.rst` と同様にファイル名順で目次へ取り込まれます。
+`source/unix/`、`source/QM/`、または `source/QC/` に `.md` ファイルを置くと、`.rst` と同様にファイル名順で目次へ取り込まれます。
 
 ````md
 # 見出し

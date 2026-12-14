@@ -31,6 +31,18 @@ GAMESS
 https://www.msg.chem.iastate.edu/gamess/
 
 
+Q-Chem
+-----------------------------------------------------------------------
+
+https://manual.q-chem.com/5.4/
+
+
+Quantum ESPRESSO
+-----------------------------------------------------------------------
+
+https://www.quantum-espresso.org/
+
+
 Modeling
 =======================================================================
 
@@ -71,3 +83,12 @@ Facio
 -----------------------------------------------------------------------
 
 http://zzzfelis.sakura.ne.jp/index.html
+
+
+Database
+=======================================================================
+
+American Mineralogist Crystal Structure Database (AMCSD)
+-----------------------------------------------------------------------
+
+http://rruff.geo.arizona.edu/AMS/amcsd.php

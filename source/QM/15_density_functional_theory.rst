@@ -375,7 +375,7 @@ meta-GGA
 .. [ref:Dirac1930] P.A.M. Dirac, "Note on Exchange Phenomena in the Thomas Atom", Math. Proc. Camb. Phil. Soc., 26(3), 376-385 (1930); https://doi.org/10.1017/S0305004100016108
 .. [ref:Slater1951] J.C. Slater, "A Simplification of the Hartree-Fock Method", Phys. Rev., 81(3), 385-390 (1951); https://doi.org/10.1103/PhysRev.81.385
 .. [ref:Vosko1980] S.H. Vosko, L. Wilk, M. Nusair, "Accurate spin-dependent electron liquid correlation energies for local spin density calculations: a critical analysis", Can. J. Phys., 58(8), 1200-1211 (1980); https://doi.org/10.1139/p80-159
-.. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98, 5612 (1993); https://doi.org/10.1063/1.464906
+.. [ref:Johnson1993] B.G. Johnson, P.M.W. Gill, J.A. Pople, "The performance of a family of density functional methods", J. Chem. Phys., 98(7), 5612-5626 (1993); https://doi.org/10.1063/1.464906
 .. [ref:Becke1988] A.D. Becke, "Density-functional exchange-energy approximation with correct asymptotic behavior", Phys. Rev. A, 38(6), 3098-3100 (1988); https://doi.org/10.1103/PhysRevA.38.3098
 .. [ref:Lee1988] C. Lee, W. Yang, R.G. Parr, "Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density", Phys. Rev. B, 37(2), 785-789 (1988); https://doi.org/10.1103/PhysRevB.37.785
 .. [ref:Becke1993] A.D. Becke, "Density‐functional thermochemistry. III. The role of exact exchange", J. Chem. Phys., 98(7), 5648-5652 (1993); https://doi.org/10.1063/1.464913
