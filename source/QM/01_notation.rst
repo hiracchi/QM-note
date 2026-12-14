@@ -1,6 +1,9 @@
 .. raw:: latex
 
    \part{量子化学}
+   % 章番号を HTML と同じく 1 から振り直す。リンク先の重複を避けるため hyperref 用の番号も分ける
+   \setcounter{chapter}{0}
+   \renewcommand{\theHchapter}{QM.\arabic{chapter}}
 
 =====================
 記号と物理定数 
