@@ -19,10 +19,11 @@ jobs:
       - uses: actions/checkout@v7
 
       # TeX Live はローカルと同じく Docker イメージ (mise.toml の TEXLIVE_IMAGE) を使う
-      - name: Install Graphviz
+      # Graphviz の図に日本語を描くため、日本語フォントも入れる
+      - name: Install Graphviz and Japanese fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends graphviz
+          sudo apt-get install -y --no-install-recommends graphviz fonts-noto-cjk
 
       - uses: jdx/mise-action@v5
 
