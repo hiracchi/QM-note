@@ -34,20 +34,37 @@
 .. code-block:: text
 
     ~/projects/
-    └── 2026_insulin-igf1r/            # プロジェクト(年_テーマ)
-        ├── README.md                  # 目的、経緯、各ディレクトリの説明
-        ├── structures/                # 元の構造(PDB など)。原則として変更しない
-        ├── models/                    # 計算用に加工した構造
-        ├── calc/                      # 計算
-        │   ├── 01_opt_b3lyp_631gd/    # 1つの計算につき1つのディレクトリ
-        │   │   ├── README.md          # この計算の目的と条件、結果の要点
-        │   │   ├── input.inp          # 入力ファイル
-        │   │   ├── job.sh             # Slurm のジョブスクリプト
-        │   │   └── output.log         # 出力ファイル
+    └── 2026_insulin-igf1r/
+        ├── README.md
+        ├── structures/
+        ├── models/
+        ├── calc/
+        │   ├── 01_opt_b3lyp_631gd/
+        │   │   ├── README.md
+        │   │   ├── input.inp
+        │   │   ├── job.sh
+        │   │   └── output.log
         │   └── 02_sp_wb97xd_def2tzvp/
-        ├── analysis/                  # 解析のスクリプトと、その結果
-        ├── figures/                   # 発表や論文に使う図
-        └── scripts/                   # このプロジェクトで共通に使うスクリプト
+        ├── analysis/
+        ├── figures/
+        └── scripts/
+
+それぞれの役割は次のとおりである。
+
+- ``2026_insulin-igf1r/`` : プロジェクトのディレクトリ。名前は「年_テーマ」とする
+- ``README.md`` : 研究の目的、経緯、各ディレクトリの説明
+- ``structures/`` : 元の構造(PDB など)。原則として変更しない
+- ``models/`` : 計算用に加工した構造
+- ``calc/`` : 計算。1つの計算につき1つのディレクトリ(例: ``01_opt_b3lyp_631gd/`` )を作り、その中に次のファイルを置く
+
+  - ``README.md`` : この計算の目的と条件、結果の要点
+  - ``input.inp`` : 入力ファイル
+  - ``job.sh`` : Slurm のジョブスクリプト
+  - ``output.log`` : 出力ファイル
+
+- ``analysis/`` : 解析のスクリプトと、その結果
+- ``figures/`` : 発表や論文に使う図
+- ``scripts/`` : このプロジェクトで共通に使うスクリプト
 
 ポイントは次のとおりである。
 
@@ -211,27 +228,3 @@ Slurm のジョブスクリプトでは、たとえば次のように書く。
 .. code-block:: console
 
     $ rsync -av server:~/projects/2026_insulin-igf1r/ ~/backup/2026_insulin-igf1r/
-
-
-演習
-========================================
-
-上の構成例と同じ形のディレクトリを、コマンドで作る。
-``mkdir -p`` は、途中のディレクトリもまとめて作る。
-``{a,b,c}`` の部分(波括弧展開)は、bash と zsh のどちらでも ``a`` 、 ``b`` 、 ``c`` の3つに展開される。
-
-.. code-block:: console
-
-    $ mkdir -p ~/projects/2026_practice/{structures,models,calc,analysis,figures,scripts}
-    $ mkdir -p ~/projects/2026_practice/calc/01_opt_b3lyp_631gd
-    $ cd ~/projects/2026_practice
-    $ ls
-    analysis  calc  figures  models  scripts  structures
-
-ディレクトリの木構造は ``tree`` コマンドで表示できる。標準では入っていないことが多いので、必要ならインストールする。
-
-.. code-block:: console
-
-    $ sudo apt install tree     # Ubuntu
-    $ brew install tree         # macOS (Homebrew)
-    $ tree ~/projects/2026_practice
