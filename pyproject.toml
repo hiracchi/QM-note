@@ -1,0 +1,19 @@
+[project]
+name = "qm-note"
+version = "0.1.0"
+description = "量子化学のノート(私家版)"
+requires-python = ">=3.13"
+dependencies = [
+    "sphinx",
+    "myst-parser",
+    "nbsphinx",
+    "ipython",
+]
+
+[dependency-groups]
+dev = [
+    "sphinx-autobuild",
+]
+
+[tool.uv]
+package = false

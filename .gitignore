@@ -1,0 +1,8 @@
+.python-version
+.direnv/*
+.envrc
+.vscode/*
+
+build/*
+source/.ipynb_checkpoints/*
+.venv/
