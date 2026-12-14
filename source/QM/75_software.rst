@@ -14,7 +14,7 @@ https://proteindf.github.io/
 Abinit-MP
 -----------------------------------------------------------------------
 
-http://www.cenav.org/abinit-mp-open_ver-1-rev-10/
+http://www.cenav.org/
 
 
 
@@ -34,7 +34,8 @@ https://www.msg.chem.iastate.edu/gamess/
 Q-Chem
 -----------------------------------------------------------------------
 
-https://manual.q-chem.com/5.4/
+- 公式サイト: https://www.q-chem.com/
+- マニュアル: https://manual.q-chem.com/
 
 
 Quantum ESPRESSO
@@ -49,7 +50,7 @@ Modeling
 packmol
 -----------------------------------------------------------------------
 
-http://leandro.iqm.unicamp.br/m3g/packmol/download.shtml
+https://m3g.github.io/packmol/
 
 GUI
 =======================================================================
@@ -82,7 +83,7 @@ https://winmostar.com/
 Facio
 -----------------------------------------------------------------------
 
-http://zzzfelis.sakura.ne.jp/index.html
+https://zzzfelis.sakura.ne.jp/
 
 
 Database
@@ -91,4 +92,4 @@ Database
 American Mineralogist Crystal Structure Database (AMCSD)
 -----------------------------------------------------------------------
 
-http://rruff.geo.arizona.edu/AMS/amcsd.php
+https://rruff.geo.arizona.edu/AMS/amcsd.php

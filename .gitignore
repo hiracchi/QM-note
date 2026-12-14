@@ -6,3 +6,4 @@
 build/*
 source/.ipynb_checkpoints/*
 .venv/
+docs/review-*.md
