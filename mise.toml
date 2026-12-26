@@ -1,0 +1,45 @@
+[tools]
+python = "3.13"
+uv = "latest"
+pandoc = "latest"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+# PDF のビルドに使う TeX Live の Docker イメージ
+TEXLIVE_IMAGE = "texlive/texlive:latest"
+
+[tasks.setup]
+description = "Python の依存パッケージをインストールする"
+run = "uv sync"
+
+[tasks.html]
+description = "HTML をビルドする (警告は build/warnings-html.log にも保存)"
+run = "sphinx-build -M html source build -E -w build/warnings-html.log"
+
+[tasks.serve]
+description = "ライブリロード付きでローカルプレビューする"
+run = "sphinx-autobuild --port 8001 --open-browser source build/html"
+
+[tasks.latex]
+description = "LaTeX ソースを生成する (警告は build/warnings-latex.log にも保存)"
+run = "sphinx-build -M latex source build -E -w build/warnings-latex.log"
+
+[tasks.pdf]
+description = "Docker の TeX Live で PDF をビルドする (出力は build/pdf.log にも保存)"
+depends = ["latex"]
+# PIPESTATUS を使うため bash で実行する (Ubuntu の sh は dash で PIPESTATUS がない)
+shell = "bash -c"
+run = 'docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/build/latex:/work" -w /work "$TEXLIVE_IMAGE" make all-pdf 2>&1 | tee build/pdf.log; exit ${PIPESTATUS[0]}'
+
+[tasks.site]
+description = "HTML と PDF をビルドし、PDF を HTML サイトに同梱する"
+# html と latex は build/doctrees を共有するので並列に走らせず順番に実行する
+run = [
+    "mise run html",
+    "mise run pdf",
+    "cp build/latex/QM-note.pdf build/html/QM-note.pdf",
+]
+
+[tasks.clean]
+description = "ビルド成果物を削除する"
+run = "rm -rf build"
